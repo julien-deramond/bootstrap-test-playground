@@ -6,9 +6,12 @@
 //   issues and pull requests of its "Reported upstream" comments) are all fixed
 //   on main moves to `upstream-fixed` and is closed. Fixed means a pull
 //   request merged, or an issue closed as completed by a commit or with a
-//   merged pull request linked to close it, whose commit is in main. An item closed without a fix gets a comment for a human.
+//   merged pull request linked to close it, whose commit is in main. An item closed without a fix gets a comment for a human,
+//   and so does a merged pull request whose description mentions the issue without a closing keyword, as in "Addresses the
+//   Range portions of owner/repo#n" (scripts/lib/mentions.mjs).
 // - an open `upstream` issue that a twbs/bootstrap issue or pull request links
-//   to moves to `upstream-reported`. One updated since --since whose title and
+//   to moves to `upstream-reported`, unless it's a pull request that doesn't
+//   say it fixes it: that one is a possible match. One updated since --since whose title and
 //   description share its keywords gets a comment as a possible match: a human
 //   decides.
 // - each reproduction's page follows its tracking issue's label, as the sweep
@@ -27,6 +30,7 @@ import { fileURLToPath } from 'node:url'
 import {
   LABEL_STATUS, UPSTREAM_LABELS, listReproductions, needsRefs, readReproductionMeta, reportedRefs, syncReproduction
 } from './lib/repro-status.mjs'
+import { mentionOf } from './lib/mentions.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const UPSTREAM = 'twbs/bootstrap'
@@ -81,8 +85,9 @@ function landed(sha) {
   return inBranch.get(sha)
 }
 
-// { number, kind, title, state: 'open' | 'fixed' | 'unfixed' | 'unclear', fixes: [{ pr, sha }], reason }
-function upstreamStatus(number) {
+// { number, kind, title, state: 'open' | 'fixed' | 'unfixed' | 'unclear' | 'partial', fixes: [{ pr, sha }], reason }
+// for the tracking issue `tracked` of this repository.
+function upstreamStatus(number, tracked) {
   const item = gh(['api', `repos/${UPSTREAM}/issues/${number}`])
   const base = { number, kind: item.pull_request ? 'pull request' : 'issue', title: item.title }
   if (item.state === 'open') {
@@ -93,6 +98,18 @@ function upstreamStatus(number) {
     const pr = gh(['api', `repos/${UPSTREAM}/pulls/${number}`])
     if (!pr.merged) {
       return { ...base, state: 'unfixed', reason: 'closed without merging' }
+    }
+
+    // A pull request that mentions the issue without a closing keyword may
+    // leave part of it: only one that says it fixes it (or doesn't mention
+    // it, linked by hand) closes it.
+    const mention = mentionOf(pr.body, repo, tracked)
+    if (mention === 'partial' || mention === 'mention') {
+      return {
+        ...base,
+        state: 'partial',
+        reason: `merged, but its description ${mention === 'partial' ? 'says it only addresses part of this issue' : 'mentions this issue without a closing keyword'}`
+      }
     }
 
     return landed(pr.merge_commit_sha) ?
@@ -240,7 +257,7 @@ for (const issue of reported) {
     continue
   }
 
-  const statuses = refs.map(upstreamStatus)
+  const statuses = refs.map(number => upstreamStatus(number, issue.number))
   const show = status => `${UPSTREAM}#${status.number} (${status.kind})`
   const showFix = fix => fix.pr ? `${UPSTREAM}#${fix.pr} (${UPSTREAM}@${fix.sha})` : `${UPSTREAM}@${fix.sha}`
   if (statuses.every(status => status.state === 'fixed')) {
@@ -276,7 +293,7 @@ for (const issue of reported) {
 
   const lines = statuses.map(status => `- ${show(status)}: ${status.state === 'fixed' ? `fixed in ${status.fixes.map(showFix).join(', ')}` : status.reason}`)
   const body = [
-    'The weekly status sweep found every upstream item of this issue closed, but not all of them fixed:',
+    'The weekly status sweep found every upstream item of this issue closed, but not all of them fixing it:',
     '',
     ...lines,
     '',
@@ -299,7 +316,10 @@ for (const issue of unreported) {
   const links = list(`repos/${repo}/issues/${issue.number}/timeline?per_page=100`)
     .filter(event => event.event === 'cross-referenced' && event.source?.issue?.repository?.full_name === UPSTREAM)
     .map(event => event.source.issue)
-  const link = links.find(item => !commented(comments, `reported:${item.number}`))
+  // A pull request that doesn't say it fixes the issue ("Addresses the Range
+  // portions of …") is a possible match: it may only fix part of it.
+  const partOf = item => Boolean(item.pull_request) && mentionOf(item.body, repo, issue.number) !== 'fix'
+  const link = links.find(item => !partOf(item) && !commented(comments, `reported:${item.number}`))
   if (link) {
     const body = [
       `Reported upstream: ${UPSTREAM}#${link.number}`,
@@ -314,9 +334,14 @@ for (const issue of unreported) {
 
   // Possible matches, shown as code: a mention would cross-reference this
   // issue on twbs/bootstrap for what may not be the same bug.
-  const matches = candidates
-    .map(item => ({ item, keywords: shared(issue, item) }))
-    .filter(({ item, keywords }) => keywords && !commented(comments, `match:${item.number}`))
+  const partLinks = links.filter(partOf).map(item => ({ item, partial: true }))
+  const matches = [
+    ...partLinks,
+    ...candidates
+      .filter(item => partLinks.every(match => match.item.number !== item.number))
+      .map(item => ({ item, keywords: shared(issue, item) }))
+  ]
+    .filter(({ item, keywords, partial }) => (partial || keywords) && !commented(comments, `match:${item.number}`))
   if (matches.length === 0) {
     continue
   }
@@ -324,7 +349,7 @@ for (const issue of unreported) {
   const body = [
     'The weekly status sweep found upstream items that may be this bug (not linked, so they don\'t cross-reference this issue):',
     '',
-    ...matches.map(({ item, keywords }) => `- \`${UPSTREAM}#${item.number}\` (${item.pull_request ? 'pull request' : 'issue'}, ${item.state}): ${item.title.replaceAll('`', '')}. Shared keywords: ${keywords.join(', ')}.`),
+    ...matches.map(({ item, keywords, partial }) => `- \`${UPSTREAM}#${item.number}\` (${item.pull_request ? 'pull request' : 'issue'}, ${item.state}): ${item.title.replaceAll('`', '')}. ${partial ? 'It links to this issue without saying it fixes it, so it may only fix part of it.' : `Shared keywords: ${keywords.join(', ')}.`}`),
     '',
     `If one is, follow step 2 of [Upstream issue tracking](${TRACKING}) and comment "Reported upstream: ${UPSTREAM}#<n>", or step 3 if it fixed it.`,
     ...matches.map(({ item }) => marker(`match:${item.number}`))
