@@ -36,6 +36,7 @@
           <a href="/kitchen-sink/components-button.html">Button</a>
           <a href="/kitchen-sink/components-card.html">Cards</a>
           <a href="/kitchen-sink/components-carousel.html">Carousel</a>
+          <a href="/kitchen-sink/components-chips.html">Chips</a>
           <a href="/kitchen-sink/components-close-button.html">Close button</a>
           <a href="/kitchen-sink/components-collapse.html">Collapse</a>
           <a href="/kitchen-sink/components-dialog.html">Dialog</a>
@@ -59,7 +60,6 @@
         <p class="mb-1 fg-3">Forms</p>
         <p class="d-flex flex-wrap gap-2 mb-3">
           <a href="/kitchen-sink/forms-checkbox.html">Checkbox</a>
-          <a href="/kitchen-sink/forms-chips.html">Chips</a>
           <a href="/kitchen-sink/forms-combobox.html">Combobox</a>
           <a href="/kitchen-sink/forms-datepicker.html" aria-current="page" class="fw-bold">Datepicker</a>
           <a href="/kitchen-sink/forms-field.html">Field</a>
@@ -81,106 +81,150 @@
       <nav class="mb-5" aria-label="On this page" data-playground-chrome>
         <p class="d-flex flex-wrap gap-2 mb-0">
           <a href="#overview">Overview</a>
-          <a href="#with-form-field">With form field</a>
-          <a href="#with-icon-2">With icon</a>
-          <a href="#min-max-dates">Min &amp; Max dates</a>
+          <a href="#date-range">Date range</a>
           <a href="#multiple-dates">Multiple dates</a>
           <a href="#multiple-months">Multiple months</a>
-          <a href="#date-range">Date range</a>
-          <a href="#multi-month-date-range">Multi-month date range</a>
+          <a href="#date-presets">Date presets</a>
+          <a href="#input-with-calendar-button">Input with calendar button</a>
+          <a href="#date-of-birth">Date of birth</a>
+          <a href="#input">Input</a>
+          <a href="#sizing">Sizing</a>
+          <a href="#min-max-dates">Min &amp; Max dates</a>
           <a href="#first-day-of-week">First day of week</a>
           <a href="#placement">Placement</a>
-          <a href="#button-trigger-2">Button trigger</a>
           <a href="#inline-mode-4">Inline mode</a>
           <a href="#inherited-from-parent">Inherited from parent</a>
           <a href="#datepicker-only-theme">Datepicker-only theme</a>
+          <a href="#form-submission">Form submission</a>
+          <a href="#advanced-configuration">Advanced configuration</a>
         </p>
       </nav>
 
       <div class="bd-kitchen-sink-section" role="group" aria-labelledby="overview">
         <h2 class="h5" id="overview" data-playground-chrome>Overview</h2>
         <div class="bd-example">
-          <label for="datepicker1" class="form-label">Datepicker</label>
-          <input type="text" class="form-control w-12" id="datepicker1" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose date…">
-        </div>
-      </div>
-
-      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="with-form-field">
-        <h2 class="h5" id="with-form-field" data-playground-chrome>With form field</h2>
-        <div class="bd-example">
-          <div class="form-field">
-            <label for="datepicker2" class="form-label">Datepicker field</label>
-            <input type="text" class="form-control w-12" id="datepicker2" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose date…">
-            <div class="form-text">
-              We’ll never share your email with anyone else.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="with-icon">
-        <h2 class="h5" id="with-icon" data-playground-chrome>With icon</h2>
-        <div class="bd-example">
-          <label for="datepickerIconStart" class="form-label">Select date</label>
-          <div class="form-control form-adorn w-12">
-            <div class="form-adorn-icon">
-              <svg class="bi" width="16" height="16"><use href="#calendar-week" /></svg>
-            </div>
-              <input type="text" class="form-ghost" id="datepickerIconStart" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose date…">
-          </div>
-        </div>
-      </div>
-
-      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="with-icon-2">
-        <h2 class="h5" id="with-icon-2" data-playground-chrome>With icon</h2>
-        <div class="bd-example">
-          <label for="datepickerIconEnd" class="form-label">Select date</label>
-          <div class="form-control form-adorn form-adorn-end w-12">
-            <div class="form-adorn-icon">
-              <svg class="bi" width="16" height="16"><use href="#calendar-week" /></svg>
-            </div>
-            <input type="text" class="form-ghost" id="datepickerIconEnd" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose date…">
-          </div>
-        </div>
-      </div>
-
-      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="min-max-dates">
-        <h2 class="h5" id="min-max-dates" data-playground-chrome>Min &amp; Max dates</h2>
-        <div class="bd-example">
-          <label for="datepickerMinMax" class="form-label">Event date (2026 only)</label>
-          <input type="text" class="form-control w-12" id="datepickerMinMax" data-bs-toggle="datepicker" autocomplete="off" data-bs-date-min="2026-01-01" data-bs-date-max="2026-12-31" placeholder="Select a date in 2026">
-        </div>
-      </div>
-
-      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="multiple-dates">
-        <h2 class="h5" id="multiple-dates" data-playground-chrome>Multiple dates</h2>
-        <div class="bd-example">
-          <label for="datepicker3" class="form-label">Select multiple dates</label>
-          <input type="text" class="form-control" id="datepicker3" data-bs-toggle="datepicker" autocomplete="off" data-bs-selection-mode="multiple" placeholder="Select date range…">
-        </div>
-      </div>
-
-      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="multiple-months">
-        <h2 class="h5" id="multiple-months" data-playground-chrome>Multiple months</h2>
-        <div class="bd-example">
-          <label for="datepickerMultiMonth" class="form-label">Select date range</label>
-          <input type="text" class="form-control" id="datepickerMultiMonth" data-bs-toggle="datepicker" autocomplete="off" data-bs-selection-mode="multiple-ranged" data-bs-display-months-count="2" placeholder="Select start and end dates">
+          <button type="button" class="btn-solid theme-primary justify-content-start" id="datepicker1" aria-labelledby="datepicker1Label datepicker1Value" data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}' data-bs-toggle="datepicker">
+            <span class="visually-hidden" id="datepicker1Label">Appointment date</span>
+            <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+            <span id="datepicker1Value" data-bs-datepicker-display>Choose a date…</span>
+          </button>
         </div>
       </div>
 
       <div class="bd-kitchen-sink-section" role="group" aria-labelledby="date-range">
         <h2 class="h5" id="date-range" data-playground-chrome>Date range</h2>
         <div class="bd-example">
-          <label for="datepicker4" class="form-label">Select date range</label>
-          <input type="text" class="form-control" id="datepicker4" data-bs-toggle="datepicker" autocomplete="off" data-bs-selection-mode="multiple-ranged" data-bs-selected-dates='["2026-06-10", "2026-06-18"]' placeholder="Select start and end dates…">
+          <button type="button" class="btn-outline theme-secondary max-w-100 justify-content-start" style="inline-size: 17rem;" id="datepicker4" aria-labelledby="datepicker4Label datepicker4Value" data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}' data-bs-toggle="datepicker" data-bs-selection-mode="multiple-ranged" data-bs-selected-dates='["2026-06-10", "2026-06-18"]'>
+            <span class="visually-hidden" id="datepicker4Label">Date range</span>
+            <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+            <span id="datepicker4Value" data-bs-datepicker-display data-bs-datepicker-end-placeholder="MM/DD/YYYY">MM/DD/YYYY – MM/DD/YYYY</span>
+          </button>
         </div>
       </div>
 
-      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="multi-month-date-range">
-        <h2 class="h5" id="multi-month-date-range" data-playground-chrome>Multi-month date range</h2>
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="multiple-dates">
+        <h2 class="h5" id="multiple-dates" data-playground-chrome>Multiple dates</h2>
         <div class="bd-example">
-          <label for="datepickerRangeTwoMonths" class="form-label">Select date range</label>
-          <input type="text" class="form-control" id="datepickerRangeTwoMonths" data-bs-toggle="datepicker" autocomplete="off" data-bs-selection-mode="multiple-ranged" data-bs-display-months-count="2" data-bs-selected-dates='["2026-06-25", "2026-07-08"]' placeholder="Select start and end dates…">
+          <button type="button" class="btn-outline theme-secondary max-w-100 justify-content-start" style="inline-size: 16rem;" id="datepicker3" aria-labelledby="datepicker3Label datepicker3Value" data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}' data-bs-toggle="datepicker" data-bs-selection-mode="multiple">
+            <span class="visually-hidden" id="datepicker3Label">Selected dates</span>
+            <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+            <span id="datepicker3Value" data-bs-datepicker-display>Choose dates</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="multiple-months">
+        <h2 class="h5" id="multiple-months" data-playground-chrome>Multiple months</h2>
+        <div class="bd-example">
+          <button type="button" class="btn-outline theme-secondary max-w-100 justify-content-start" style="inline-size: 17rem;" id="datepickerMultiMonth" aria-labelledby="datepickerMultiMonthLabel datepickerMultiMonthValue" data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}' data-bs-toggle="datepicker" data-bs-selection-mode="multiple-ranged" data-bs-display-months-count="2">
+            <span class="visually-hidden" id="datepickerMultiMonthLabel">Travel dates</span>
+            <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+            <span id="datepickerMultiMonthValue" data-bs-datepicker-display data-bs-datepicker-end-placeholder="MM/DD/YYYY">MM/DD/YYYY – MM/DD/YYYY</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="date-presets">
+        <h2 class="h5" id="date-presets" data-playground-chrome>Date presets</h2>
+        <div class="bd-example">
+          <div class="d-flex flex-column align-items-start gap-2" id="datepickerPresets">
+            <span class="form-label mb-0" id="datepickerPresetLabel">Report dates</span>
+            <button type="button" class="btn-outline theme-secondary max-w-100 justify-content-start" style="inline-size: 17rem;" id="datepickerPresetTrigger" data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}' data-bs-toggle="datepicker" data-bs-selection-mode="multiple-ranged" aria-labelledby="datepickerPresetLabel datepickerPresetDisplay">
+              <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+              <span id="datepickerPresetDisplay" data-bs-datepicker-display>MM/DD/YYYY – MM/DD/YYYY</span>
+            </button>
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Report date presets">
+              <button type="button" class="btn-outline btn-sm theme-secondary" data-datepicker-preset="1">Today</button>
+              <button type="button" class="btn-outline btn-sm theme-secondary" data-datepicker-preset="7">Last 7 days</button>
+              <button type="button" class="btn-outline btn-sm theme-secondary" data-datepicker-preset="30">Last 30 days</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="input-with-calendar-button">
+        <h2 class="h5" id="input-with-calendar-button" data-playground-chrome>Input with calendar button</h2>
+        <div class="bd-example">
+          <div class="form-field">
+            <label for="datepickerToggleInput" class="form-label">Departure date</label>
+            <div class="form-control form-adorn max-w-100" style="inline-size: 16rem;">
+              <input type="text" class="form-ghost" id="datepickerToggleInput" name="departure" data-bs-toggle="datepicker" data-bs-toggle-element="#datepickerToggleButton" data-bs-show-on-focus="false" data-bs-locale="en-GB" aria-describedby="datepickerToggleHelp" autocomplete="off" placeholder="DD/MM/YYYY">
+              <button type="button" class="btn-icon" id="datepickerToggleButton" aria-label="Choose departure date">
+                <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+              </button>
+            </div>
+            <div class="form-text" id="datepickerToggleHelp">Enter DD/MM/YYYY, or use the calendar button.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="date-of-birth">
+        <h2 class="h5" id="date-of-birth" data-playground-chrome>Date of birth</h2>
+        <div class="bd-example">
+          <div class="form-field">
+            <label for="datepickerBirthday" class="form-label">Date of birth</label>
+            <div class="form-control form-adorn max-w-100" style="inline-size: 16rem;">
+              <input type="text" class="form-ghost" id="datepickerBirthday" name="birthday" value="1990-06-15" data-bs-toggle="datepicker" data-bs-toggle-element="#datepickerBirthdayButton" data-bs-show-on-focus="false" data-bs-locale="en-GB" data-bs-date-min="1900-01-01" data-bs-vcp-options='{"disableDatesFuture": true}' aria-describedby="datepickerBirthdayHelp" autocomplete="bday" placeholder="DD/MM/YYYY">
+              <button type="button" class="btn-icon" id="datepickerBirthdayButton" aria-label="Choose date of birth">
+                <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+              </button>
+            </div>
+            <div class="form-text" id="datepickerBirthdayHelp">Enter DD/MM/YYYY. Use the calendar heading to move across years.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="input">
+        <h2 class="h5" id="input" data-playground-chrome>Input</h2>
+        <div class="bd-example">
+          <div class="form-field">
+            <label for="datepicker2" class="form-label">Appointment date</label>
+            <input type="text" class="form-control w-12" id="datepicker2" data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}' aria-describedby="datepicker2Help" data-bs-toggle="datepicker" autocomplete="off" placeholder="MM/DD/YYYY">
+            <div class="form-text" id="datepicker2Help">Enter a date or choose one from the calendar.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="sizing">
+        <h2 class="h5" id="sizing" data-playground-chrome>Sizing</h2>
+        <div class="bd-example">
+          <label for="datepickerSmall" class="form-label">Small</label>
+          <input type="text" class="form-control form-control-sm w-12" id="datepickerSmall" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose date…">
+
+          <label for="datepickerDefault" class="form-label mt-3">Default</label>
+          <input type="text" class="form-control w-12" id="datepickerDefault" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose date…">
+
+          <label for="datepickerLarge" class="form-label mt-3">Large</label>
+          <input type="text" class="form-control form-control-lg w-12" id="datepickerLarge" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose date…">
+        </div>
+      </div>
+
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="min-max-dates">
+        <h2 class="h5" id="min-max-dates" data-playground-chrome>Min &amp; Max dates</h2>
+        <div class="bd-example">
+          <button type="button" class="btn-outline theme-secondary" id="datepickerMinMax" data-bs-toggle="datepicker" data-bs-date-min="2026-01-01" data-bs-date-max="2026-12-31">
+            <span data-bs-datepicker-display>Choose a date in 2026…</span>
+          </button>
         </div>
       </div>
 
@@ -188,14 +232,14 @@
         <h2 class="h5" id="first-day-of-week" data-playground-chrome>First day of week</h2>
         <div class="bd-example">
           <label for="datepicker6" class="form-label">Week starts on Sunday</label>
-          <input type="text" class="form-control w-12" id="datepicker6" data-bs-toggle="datepicker" autocomplete="off" data-bs-first-weekday="0" placeholder="Select a date">
+          <input type="text" class="form-control w-12" id="datepicker6" data-bs-toggle="datepicker" autocomplete="off" data-bs-first-weekday="0" placeholder="Select a date…">
         </div>
       </div>
 
       <div class="bd-kitchen-sink-section" role="group" aria-labelledby="placement">
         <h2 class="h5" id="placement" data-playground-chrome>Placement</h2>
         <div class="bd-example">
-          <div class="d-flex gap-3">
+          <div class="d-flex flex-wrap gap-3">
             <div>
               <label for="datepickerLeft" class="form-label">Left aligned</label>
               <input type="text" class="form-control" id="datepickerLeft" data-bs-toggle="datepicker" autocomplete="off" data-bs-placement="left" placeholder="Left">
@@ -209,26 +253,6 @@
               <input type="text" class="form-control" id="datepickerRight" data-bs-toggle="datepicker" autocomplete="off" data-bs-placement="right" placeholder="Right">
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="button-trigger">
-        <h2 class="h5" id="button-trigger" data-playground-chrome>Button trigger</h2>
-        <div class="bd-example">
-          <button type="button" class="btn-outline theme-secondary" data-bs-toggle="datepicker">
-            <svg class="bi" width="16" height="16"><use href="#calendar-week" /></svg>
-            <span data-bs-datepicker-display>Select date</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="button-trigger-2">
-        <h2 class="h5" id="button-trigger-2" data-playground-chrome>Button trigger</h2>
-        <div class="bd-example">
-          <button type="button" class="btn-outline theme-secondary" data-bs-toggle="datepicker" data-bs-selection-mode="multiple-ranged">
-            <svg class="bi" width="16" height="16"><use href="#calendar-week" /></svg>
-            <span data-bs-datepicker-display>Last 7 days</span>
-          </button>
         </div>
       </div>
 
@@ -280,6 +304,39 @@
         <div class="bd-example">
           <label for="datepickerTheme" class="form-label">Light input, dark datepicker</label>
           <input type="text" class="form-control w-12" id="datepickerTheme" data-bs-toggle="datepicker" autocomplete="off" data-bs-datepicker-theme="dark" placeholder="Select a date">
+        </div>
+      </div>
+
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="form-submission">
+        <h2 class="h5" id="form-submission" data-playground-chrome>Form submission</h2>
+        <div class="bd-example">
+          <form>
+            <div class="form-field w-12">
+              <label for="datepickerSubmit" class="form-label">Departure date</label>
+              <input type="text" class="form-control" id="datepickerSubmit" name="departure" value="2026-10-05" data-bs-toggle="datepicker" data-bs-locale="en-GB" autocomplete="off">
+            </div>
+            <div class="d-flex gap-2 mt-3">
+              <button type="submit" class="btn-solid theme-primary">Submit</button>
+              <button type="reset" class="btn-outline theme-secondary">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="advanced-configuration">
+        <h2 class="h5" id="advanced-configuration" data-playground-chrome>Advanced configuration</h2>
+        <div class="bd-example">
+          <button type="button" class="btn-outline theme-secondary" id="datepickerActions" data-bs-toggle="datepicker" aria-labelledby="datepickerActionsLabel datepickerActionsValue">
+            <span class="visually-hidden" id="datepickerActionsLabel">Appointment date</span>
+            <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+            <span id="datepickerActionsValue" data-bs-datepicker-display>Choose a date…</span>
+          </button>
+          <template id="datepickerActionsTemplate">
+            <div class="d-grid grid-cols-2 gap-2 mt-3">
+              <button type="button" class="btn-solid theme-secondary btn-sm" data-datepicker-action="today">Today</button>
+              <button type="button" class="btn-text theme-secondary btn-sm" data-datepicker-action="clear">Clear</button>
+            </div>
+          </template>
         </div>
       </div>
     </main>

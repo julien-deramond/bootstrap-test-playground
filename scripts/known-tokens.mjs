@@ -13,8 +13,7 @@
 export default [
   // Read without a fallback, never defined
 
-  { kind: 'undefined', issue: 8, tokens: ['--font-weight-base'] },
-  { kind: 'undefined', issue: 9, tokens: ['--nav-link-font-weight', '--range-track-box-shadow'] },
+  { kind: 'undefined', issue: 9, tokens: ['--nav-link-font-weight'] },
   {
     kind: 'undefined', issue: 182, configs: ['brand'], tokens: ['--info-bg', '--info-fg-emphasis', '--secondary-fg']
   },
@@ -105,9 +104,13 @@ export default [
     kind: 'unused', configs: ['weights'], reason: 'the weight the config adds to $font-weights, for users (the .fw-black utility uses the raw value)', tokens: ['--font-weight-black']
   },
   { kind: 'unused', reason: 'read by Bootstrap’s JavaScript (NavOverflow)', pattern: /^--breakpoint-/ },
+  {
+    kind: 'unused',
+    reason: 'read by Bootstrap’s JavaScript (Menu): Sass writes `--bs-menu-stack-submenus` whatever the prefix, which is the name the JavaScript reads',
+    tokens: ['--menu-stack-submenus', '--bs-menu-stack-submenus']
+  },
   { kind: 'unused', reason: 'generated from the color maps and the theme API, for users', tokens: ['--bg-inherit', '--fg-inherit', '--theme-base'] },
   { kind: 'unused', reason: 'the shadcn config sets --btn-font-weight directly', tokens: ['--btn-input-font-weight'] },
-  { kind: 'unused', issue: 4, tokens: ['--check-border-radius'] },
   {
     kind: 'unused', issue: 202, configs: ['color-modes-custom'], tokens: ['--btn-focus-border-color', '--btn-focus-box-shadow']
   },
@@ -158,11 +161,16 @@ export default [
   },
   { kind: 'unused', issue: 422, tokens: ['--menu-spacer'] },
   { kind: 'unused', issue: 423, tokens: ['--check-active-bg', '--check-active-border-color'] },
+  { kind: 'unused', issue: 508, tokens: ['--drawer-inline'] },
+  {
+    kind: 'unused', configs: ['partial'], reason: 'the chip tokens a combobox sets on its chips, and the config leaves the chip partial out', tokens: ['--chip-border-radius', '--chip-dismiss-size', '--chip-gap', '--chip-height', '--chip-padding-x']
+  },
 
   // Defined on a component, read on an unrelated selector
 
   { kind: 'foreign', reason: '.page-link sits inside .pagination', pattern: /^--pagination-/ },
   { kind: 'foreign', reason: '.combobox-toggle is also a .form-control', tokens: ['--control-padding-x'] },
-  { kind: 'foreign', reason: '.combobox-search sits inside the combobox’s .menu', tokens: ['--menu-bg', '--menu-padding-x'] },
+  { kind: 'foreign', reason: '.combobox-search sits inside the combobox’s .menu', tokens: ['--menu-bg', '--menu-padding-x', '--menu-padding-y'] },
+  { kind: 'foreign', reason: '.combobox-placeholder sits inside .combobox-toggle, which is also a .form-control', tokens: ['--control-placeholder-color'] },
   { kind: 'foreign', reason: 'Range’s value bubble is also a .tooltip', tokens: ['--tooltip-arrow-height'] }
 ]

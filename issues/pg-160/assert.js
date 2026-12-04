@@ -1,8 +1,8 @@
 // Fixed when the components that start from a `load` listener on `window` have an
 // instance after Bootstrap is imported once the page has loaded, without any
 // `getOrCreateInstance()` call. This page imports Bootstrap 100 ms after
-// `window.load` and nothing replays the event. The chip input and the range are
-// controls: their data APIs run once the document is parsed, so they already work.
+// `window.load` and nothing replays the event. The range is a control: its data
+// API runs once the document is parsed, so it already works.
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
 
 export async function assert() {
@@ -14,9 +14,6 @@ export async function assert() {
     },
     {
       name: 'scrollspy', element: '[data-bs-spy="scroll"]', Component: bootstrap.ScrollSpy, expected: true
-    },
-    {
-      name: 'chips (control)', element: '[data-bs-chips]', Component: bootstrap.Chips, expected: false
     },
     {
       name: 'range (control)', element: '.form-range', Component: bootstrap.Range, expected: false

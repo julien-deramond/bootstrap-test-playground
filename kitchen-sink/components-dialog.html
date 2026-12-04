@@ -36,6 +36,7 @@
           <a href="/kitchen-sink/components-button.html">Button</a>
           <a href="/kitchen-sink/components-card.html">Cards</a>
           <a href="/kitchen-sink/components-carousel.html">Carousel</a>
+          <a href="/kitchen-sink/components-chips.html">Chips</a>
           <a href="/kitchen-sink/components-close-button.html">Close button</a>
           <a href="/kitchen-sink/components-collapse.html">Collapse</a>
           <a href="/kitchen-sink/components-dialog.html" aria-current="page" class="fw-bold">Dialog</a>
@@ -59,7 +60,6 @@
         <p class="mb-1 fg-3">Forms</p>
         <p class="d-flex flex-wrap gap-2 mb-3">
           <a href="/kitchen-sink/forms-checkbox.html">Checkbox</a>
-          <a href="/kitchen-sink/forms-chips.html">Chips</a>
           <a href="/kitchen-sink/forms-combobox.html">Combobox</a>
           <a href="/kitchen-sink/forms-datepicker.html">Datepicker</a>
           <a href="/kitchen-sink/forms-field.html">Field</a>
@@ -103,9 +103,9 @@
             Open dialog
           </button>
 
-          <dialog class="dialog" id="exampleDialog">
+          <dialog class="dialog" id="exampleDialog" aria-labelledby="exampleDialogLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Dialog title</h1>
+              <h1 class="dialog-title" id="exampleDialogLabel">Dialog title</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -126,9 +126,9 @@
             Open dialog
           </button>
 
-          <dialog class="dialog" id="invokerDialog">
+          <dialog class="dialog" id="invokerDialog" aria-labelledby="invokerDialogLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Invoker Commands</h1>
+              <h1 class="dialog-title" id="invokerDialogLabel">Invoker Commands</h1>
               <button type="button" class="btn-close" commandfor="invokerDialog" command="close" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -148,9 +148,9 @@
             Open dark dialog
           </button>
 
-          <dialog class="dialog" id="exampleDialogDark" data-bs-theme="dark"><!-- [!code highlight] -->
+          <dialog class="dialog" id="exampleDialogDark" aria-labelledby="exampleDialogDarkLabel" data-bs-theme="dark"><!-- [!code highlight] -->
             <div class="dialog-header">
-              <h1 class="dialog-title">Dark dialog title</h1>
+              <h1 class="dialog-title" id="exampleDialogDarkLabel">Dark dialog title</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -171,9 +171,9 @@
             Open static backdrop dialog
           </button>
 
-          <dialog class="dialog" id="staticBackdropDialog">
+          <dialog class="dialog" id="staticBackdropDialog" aria-labelledby="staticBackdropDialogLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Static backdrop</h1>
+              <h1 class="dialog-title" id="staticBackdropDialogLabel">Static backdrop</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -193,9 +193,9 @@
             Open dialog
           </button>
 
-          <dialog class="dialog not-prose" id="dialogWithComponents">
+          <dialog class="dialog not-prose" id="dialogWithComponents" aria-labelledby="dialogWithComponentsLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Overlays inside dialogs</h1>
+              <h1 class="dialog-title" id="dialogWithComponentsLabel">Overlays inside dialogs</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -250,9 +250,9 @@
             Instant dialog
           </button>
 
-          <dialog class="dialog dialog-instant" id="instantDialog">
+          <dialog class="dialog dialog-instant" id="instantDialog" aria-labelledby="instantDialogLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Instant dialog</h1>
+              <h1 class="dialog-title" id="instantDialogLabel">Instant dialog</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -273,9 +273,9 @@
             Slide down dialog
           </button>
 
-          <dialog class="dialog dialog-slide-down" id="slideDownDialog">
+          <dialog class="dialog dialog-slide-down" id="slideDownDialog" aria-labelledby="slideDownDialogLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Slide down dialog</h1>
+              <h1 class="dialog-title" id="slideDownDialogLabel">Slide down dialog</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -296,9 +296,9 @@
             Slide up dialog
           </button>
 
-          <dialog class="dialog dialog-slide-up" id="slideUpDialog">
+          <dialog class="dialog dialog-slide-up" id="slideUpDialog" aria-labelledby="slideUpDialogLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Slide up dialog</h1>
+              <h1 class="dialog-title" id="slideUpDialogLabel">Slide up dialog</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -319,9 +319,9 @@
             Launch scrollable body dialog
           </button>
 
-          <dialog class="dialog dialog-scrollable" id="scrollableBodyDialog"><!-- [!code highlight] -->
+          <dialog class="dialog dialog-scrollable" id="scrollableBodyDialog" aria-labelledby="scrollableBodyDialogLabel"><!-- [!code highlight] -->
             <div class="dialog-header">
-              <h1 class="dialog-title">Scrollable body</h1>
+              <h1 class="dialog-title" id="scrollableBodyDialogLabel" tabindex="-1" autofocus>Scrollable body</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -349,9 +349,9 @@
             Open first dialog
           </button>
 
-          <dialog class="dialog" id="swapDialog1">
+          <dialog class="dialog" id="swapDialog1" aria-labelledby="swapDialog1Label">
             <div class="dialog-header">
-              <h1 class="dialog-title">First dialog</h1>
+              <h1 class="dialog-title" id="swapDialog1Label">First dialog</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -363,9 +363,9 @@
             </div>
           </dialog>
 
-          <dialog class="dialog" id="swapDialog2">
+          <dialog class="dialog" id="swapDialog2" aria-labelledby="swapDialog2Label">
             <div class="dialog-header">
-              <h1 class="dialog-title">Second dialog</h1>
+              <h1 class="dialog-title" id="swapDialog2Label">Second dialog</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -386,9 +386,9 @@
             Open non-modal dialog
           </button>
 
-          <dialog class="dialog" id="nonModalDialog">
+          <dialog class="dialog" id="nonModalDialog" aria-labelledby="nonModalDialogLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Non-modal dialog</h1>
+              <h1 class="dialog-title" id="nonModalDialogLabel">Non-modal dialog</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -420,9 +420,9 @@
             Small dialog
           </button>
 
-          <dialog class="dialog dialog-2xl" id="exampleDialog2xl">
+          <dialog class="dialog dialog-2xl" id="exampleDialog2xl" aria-labelledby="exampleDialog2xlLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Extra extra large dialog</h1>
+              <h1 class="dialog-title" id="exampleDialog2xlLabel">Extra extra large dialog</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -430,9 +430,9 @@
             </div>
           </dialog>
 
-          <dialog class="dialog dialog-xl" id="exampleDialogXl">
+          <dialog class="dialog dialog-xl" id="exampleDialogXl" aria-labelledby="exampleDialogXlLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Extra large dialog</h1>
+              <h1 class="dialog-title" id="exampleDialogXlLabel">Extra large dialog</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -440,9 +440,9 @@
             </div>
           </dialog>
 
-          <dialog class="dialog dialog-lg" id="exampleDialogLg">
+          <dialog class="dialog dialog-lg" id="exampleDialogLg" aria-labelledby="exampleDialogLgLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Large dialog</h1>
+              <h1 class="dialog-title" id="exampleDialogLgLabel">Large dialog</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -450,9 +450,9 @@
             </div>
           </dialog>
 
-          <dialog class="dialog" id="exampleDialogMd">
+          <dialog class="dialog" id="exampleDialogMd" aria-labelledby="exampleDialogMdLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Medium (default) dialog</h1>
+              <h1 class="dialog-title" id="exampleDialogMdLabel">Medium (default) dialog</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -460,9 +460,9 @@
             </div>
           </dialog>
 
-          <dialog class="dialog dialog-sm" id="exampleDialogSm">
+          <dialog class="dialog dialog-sm" id="exampleDialogSm" aria-labelledby="exampleDialogSmLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Small dialog</h1>
+              <h1 class="dialog-title" id="exampleDialogSmLabel">Small dialog</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -479,9 +479,9 @@
             Fullscreen dialog
           </button>
 
-          <dialog class="dialog dialog-fullscreen" id="exampleDialogFullscreen">
+          <dialog class="dialog dialog-fullscreen" id="exampleDialogFullscreen" aria-labelledby="exampleDialogFullscreenLabel">
             <div class="dialog-header">
-              <h1 class="dialog-title">Fullscreen dialog</h1>
+              <h1 class="dialog-title" id="exampleDialogFullscreenLabel">Fullscreen dialog</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">
@@ -501,9 +501,9 @@
             Fullscreen below lg
           </button>
 
-          <dialog class="dialog lg-down:dialog-fullscreen" id="exampleDialogFullscreenLg"><!-- [!code highlight] -->
+          <dialog class="dialog lg-down:dialog-fullscreen" id="exampleDialogFullscreenLg" aria-labelledby="exampleDialogFullscreenLgLabel"><!-- [!code highlight] -->
             <div class="dialog-header">
-              <h1 class="dialog-title">Fullscreen below lg</h1>
+              <h1 class="dialog-title" id="exampleDialogFullscreenLgLabel">Fullscreen below lg</h1>
               <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="dialog-body">

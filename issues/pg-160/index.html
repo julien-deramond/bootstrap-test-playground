@@ -54,7 +54,7 @@
         <h2 class="h5">Steps to reproduce</h2>
         <ol>
           <li>Open this page. Its script waits for <code>window.load</code> plus 100&nbsp;ms, then calls <code>import('bootstrap')</code>, as a lazily loaded chunk or a late-hydrated island would. The playground's shared <code>main.js</code> isn't loaded, because it replays <code>DOMContentLoaded</code> and <code>load</code> after its own dynamic import.</li>
-          <li>Check whether the autoplaying carousel and the scrollspy have an instance (<code>getInstance()</code>) without any <code>getOrCreateInstance()</code> call. The chip input and the range are controls: their data APIs run once the document is parsed, so they must have one.</li>
+          <li>Check whether the autoplaying carousel and the scrollspy have an instance (<code>getInstance()</code>) without any <code>getOrCreateInstance()</code> call. The range is a control: its data API runs once the document is parsed, so it must have one.</li>
         </ol>
         <div class="row g-3">
           <div class="md:col-6">
@@ -83,13 +83,7 @@
              the attribute when the markup needs the whole page (a fixed navbar,
              a page-level theme). -->
         <div data-playground-repro>
-          <div class="chip-input" data-bs-chips>
-            <label class="chip-input-label" for="skillsInput">Skills (control):</label>
-            <span class="chip">JavaScript</span>
-            <input type="text" class="form-ghost" id="skillsInput" placeholder="Add more…">
-          </div>
-
-          <div class="mt-4">
+          <div>
             <label for="range1" class="form-label">Range (control)</label>
             <div class="form-range">
               <input type="range" class="form-range-input" id="range1">

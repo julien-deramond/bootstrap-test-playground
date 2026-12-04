@@ -12,11 +12,10 @@ Category: shape
 
 ## Pages to check
 
-- [Datepicker](../../kitchen-sink/forms-datepicker.html) and [Checkbox](../../kitchen-sink/forms-checkbox.html), the known gaps below
+- [Datepicker](../../kitchen-sink/forms-datepicker.html) and [Checkbox](../../kitchen-sink/forms-checkbox.html), which used to stay rounded
 - [Input group](../../kitchen-sink/forms-input-group.html), [Button group](../../kitchen-sink/components-button-group.html) and [OTP input](../../kitchen-sink/forms-otp-input.html), whose joined corners depend on the radius rules
 - [Card](../../kitchen-sink/components-card.html) and [List group](../../kitchen-sink/components-list-group.html)
 
 ## Known gaps
 
-- [#174](https://github.com/julien-deramond/bootstrap-test-playground/issues/174): the datepicker's day buttons keep `var(--radius-5)`.
-- [#4](https://github.com/julien-deramond/bootstrap-test-playground/issues/4): the checkbox keeps its hard-coded `33%`.
+None known.

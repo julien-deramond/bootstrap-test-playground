@@ -13,13 +13,12 @@ Category: typography
 
 ## Pages to check
 
-- [Checkbox](../../kitchen-sink/forms-checkbox.html), [Radio](../../kitchen-sink/forms-radio.html), [Switch](../../kitchen-sink/forms-switch.html) and [Datepicker](../../kitchen-sink/forms-datepicker.html), the known gaps below
+- [Checkbox](../../kitchen-sink/forms-checkbox.html), [Radio](../../kitchen-sink/forms-radio.html) and [Switch](../../kitchen-sink/forms-switch.html), the known gap below, and [Datepicker](../../kitchen-sink/forms-datepicker.html), whose calendar text follows the type scale
 - [Input group](../../kitchen-sink/forms-input-group.html), [Pagination](../../kitchen-sink/components-pagination.html) and [Floating labels](../../kitchen-sink/forms-floating-labels.html), for heights
-- [Chips](../../kitchen-sink/forms-chips.html) and [Avatar](../../kitchen-sink/components-avatar.html), which keep their sizes
+- [Combobox chips](../../kitchen-sink/forms-combobox.html#multiple-selections-as-chips) and [Avatar](../../kitchen-sink/components-avatar.html), which keep their sizes
 - [Checkout](../../pages/checkout.html), on a full page
 
 ## Known gaps
 
-- [#185](https://github.com/julien-deramond/bootstrap-test-playground/issues/185): the datepicker's days, weekdays and header keep 12px and 16px.
 - [#188](https://github.com/julien-deramond/bootstrap-test-playground/issues/188): checks, radios and switches sit 1.5px to 2px above the center of their label (the large size 1.5px below).
 - [#262](https://github.com/julien-deramond/bootstrap-test-playground/issues/262): the stepper's *Overflow* example scrolls at 1280px, and its `.stepper-overflow` can't be reached from the keyboard.

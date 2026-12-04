@@ -36,6 +36,7 @@
           <a href="/kitchen-sink/components-button.html">Button</a>
           <a href="/kitchen-sink/components-card.html">Cards</a>
           <a href="/kitchen-sink/components-carousel.html">Carousel</a>
+          <a href="/kitchen-sink/components-chips.html">Chips</a>
           <a href="/kitchen-sink/components-close-button.html">Close button</a>
           <a href="/kitchen-sink/components-collapse.html">Collapse</a>
           <a href="/kitchen-sink/components-dialog.html">Dialog</a>
@@ -59,7 +60,6 @@
         <p class="mb-1 fg-3">Forms</p>
         <p class="d-flex flex-wrap gap-2 mb-3">
           <a href="/kitchen-sink/forms-checkbox.html">Checkbox</a>
-          <a href="/kitchen-sink/forms-chips.html">Chips</a>
           <a href="/kitchen-sink/forms-combobox.html">Combobox</a>
           <a href="/kitchen-sink/forms-datepicker.html">Datepicker</a>
           <a href="/kitchen-sink/forms-field.html">Field</a>
@@ -80,7 +80,7 @@
 
       <nav class="mb-5" aria-label="On this page" data-playground-chrome>
         <p class="d-flex flex-wrap gap-2 mb-0">
-          <a href="#example-3">Example</a>
+          <a href="#example-4">Example</a>
           <a href="#textareas-2">Textareas</a>
           <a href="#selects">Selects</a>
           <a href="#date-and-time">Date and time</a>
@@ -123,6 +123,19 @@
             <label for="floatingInputInvalid">Invalid input</label>
             <input type="email" class="form-control is-invalid" id="floatingInputInvalid" placeholder="name@example.com" value="test@example.com">
           </form>
+        </div>
+      </div>
+
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="example-4">
+        <h2 class="h5" id="example-4" data-playground-chrome>Example</h2>
+        <div class="bd-example">
+          <div class="form-field">
+            <div class="form-floating">
+              <label for="floatingInputInvalidFeedback">Email address</label>
+              <input type="email" class="form-control is-invalid" id="floatingInputInvalidFeedback" placeholder="name@example.com" value="test@" aria-invalid="true" aria-describedby="floatingInputInvalidFeedbackText">
+            </div>
+            <div id="floatingInputInvalidFeedbackText" class="invalid-feedback">Enter a valid email address.</div>
+          </div>
         </div>
       </div>
 

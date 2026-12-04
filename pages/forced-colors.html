@@ -57,11 +57,12 @@
         <p class="fg-2">
           Turn forced colors on with a Windows contrast theme, or in Chromium's developer tools, Rendering,
           <q>Emulate CSS media feature forced-colors</q>. The visual suite captures this page and every kitchen sink
-          example with it emulated (<code>tests/visual/forced-colors.spec.js</code>). Bootstrap has no
-          <code>forced-colors</code> rule yet:
-          <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/305">#305</a> tracks it, with
-          <a href="https://github.com/twbs/bootstrap/issues/35941">twbs/bootstrap#35941</a> upstream. Its reproduction
-          is <a href="/issues/35941/">issues/35941</a>. See
+          example with it emulated (<code>tests/visual/forced-colors.spec.js</code>). Bootstrap's
+          <code>forced-colors</code> rules, added for
+          <a href="https://github.com/twbs/bootstrap/issues/35941">twbs/bootstrap#35941</a>, cover the checkbox, the
+          radio, the switch and the progress bar. The states they leave out are tracked in
+          <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/305">#305</a>, reproduced in
+          <a href="/issues/35941/">issues/35941</a>. See
           <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/106">#106</a>.
         </p>
         <p class="fg-2 mb-0">
@@ -82,12 +83,9 @@
             <input type="checkbox" class="check" checked aria-label="Checkbox, checked" />
           </div>
           <p class="pg-forced-notes mb-0">
-            Checked is a filled background with a check mark image. In Chromium's emulation, checked and unchecked look
-            the same.
+            Checked is a filled background with a check mark image. With forced colors, the mark is painted in
+            <code>CanvasText</code>.
           </p>
-          <div class="pg-forced-cell">
-            <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/305">#305</a>
-          </div>
         </div>
         <div class="pg-forced-row">
           <h2 class="h6 pg-forced-name">Radio</h2>
@@ -98,12 +96,8 @@
             <input type="radio" name="forcedRadio" class="radio" checked aria-label="Radio, selected" />
           </div>
           <p class="pg-forced-notes mb-0">
-            Selected is a filled background with a dot image. In Chromium's emulation, selected and not selected look
-            the same.
+            Selected is a filled background with a dot image. With forced colors, the dot gets an outline.
           </p>
-          <div class="pg-forced-cell">
-            <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/305">#305</a>
-          </div>
         </div>
         <div class="pg-forced-row">
           <h2 class="h6 pg-forced-name">Switch</h2>
@@ -114,11 +108,9 @@
             <div class="switch"><input type="checkbox" role="switch" switch checked aria-label="Switch, on" /></div>
           </div>
           <p class="pg-forced-notes mb-0">
-            On is a filled track and a thumb that moves. In Chromium's emulation, on and off look the same.
+            On is a filled track and a thumb that moves. With forced colors, the thumb gets an outline, so its position
+            shows.
           </p>
-          <div class="pg-forced-cell">
-            <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/305">#305</a>
-          </div>
         </div>
         <div class="pg-forced-row">
           <h2 class="h6 pg-forced-name">Progress bar</h2>
@@ -147,11 +139,9 @@
             </div>
           </div>
           <p class="pg-forced-notes mb-0">
-            The value is a filled bar over a track: both are backgrounds. In Chromium's emulation, neither shows.
+            The value is a filled bar over a track: both are backgrounds. With forced colors, the bar is painted in
+            <code>Highlight</code> and the track gets an outline.
           </p>
-          <div class="pg-forced-cell">
-            <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/305">#305</a>
-          </div>
         </div>
         <div class="pg-forced-row">
           <h2 class="h6 pg-forced-name">Nav pills</h2>

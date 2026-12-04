@@ -10,9 +10,6 @@ export default [
   // Moves whatever the reader's setting
 
   {
-    kind: 'uncovered', selector: '.otp-slot-active', runtime: /^animation otp-caret-blink /, issue: 144
-  },
-  {
     kind: 'uncovered', selector: '.spinner-rotate', runtime: /^animation spinner-border on \S*\.spinner-rotate/, issue: 145
   },
 
@@ -27,5 +24,5 @@ export default [
 
   // Left by $enable-reduced-motion: false
 
-  { kind: 'query', selector: /^\.accordion-item$|^\.collapse$|^\.carousel-/, issue: 146 }
+  { kind: 'query', selector: /^\.accordion-item$|^\.collapse$|^\.carousel-|^\.otp-slot-active/, issue: 146 }
 ]

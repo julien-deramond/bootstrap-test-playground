@@ -4246,5 +4246,241 @@
         "brotli": 48543
       }
     }
+  },
+  {
+    "commit": "c9a2cbf109604d0c4e9b293b487d1d255b50ffa6",
+    "date": "2026-12-04T06:19:56.304Z",
+    "sizes": {
+      "css/default": {
+        "min": 418688,
+        "gzip": 55282,
+        "brotli": 38913
+      },
+      "css/brand": {
+        "min": 418667,
+        "gzip": 55304,
+        "brotli": 38969
+      },
+      "css/breakpoints-custom": {
+        "min": 420880,
+        "gzip": 55315,
+        "brotli": 41185
+      },
+      "css/color-mode-data": {
+        "min": 418777,
+        "gzip": 55321,
+        "brotli": 39046
+      },
+      "css/color-modes-custom": {
+        "min": 418688,
+        "gzip": 55282,
+        "brotli": 38913
+      },
+      "css/compact": {
+        "min": 421813,
+        "gzip": 55491,
+        "brotli": 39158
+      },
+      "css/containers-fluid": {
+        "min": 418006,
+        "gzip": 55186,
+        "brotli": 38735
+      },
+      "css/dark-first": {
+        "min": 418688,
+        "gzip": 55282,
+        "brotli": 38913
+      },
+      "css/gray-cool": {
+        "min": 418688,
+        "gzip": 55290,
+        "brotli": 39099
+      },
+      "css/gray-warm": {
+        "min": 418675,
+        "gzip": 55290,
+        "brotli": 38916
+      },
+      "css/grid-16": {
+        "min": 426790,
+        "gzip": 56013,
+        "brotli": 39147
+      },
+      "css/grid-css-only": {
+        "min": 388108,
+        "gzip": 51965,
+        "brotli": 37317
+      },
+      "css/grid-flex-only": {
+        "min": 413308,
+        "gzip": 54548,
+        "brotli": 38520
+      },
+      "css/grid-only": {
+        "min": 81482,
+        "gzip": 9669,
+        "brotli": 5322
+      },
+      "css/high-contrast": {
+        "min": 417429,
+        "gzip": 55113,
+        "brotli": 38754
+      },
+      "css/hue-shift": {
+        "min": 418740,
+        "gzip": 55284,
+        "brotli": 38928
+      },
+      "css/large-type": {
+        "min": 418761,
+        "gzip": 55307,
+        "brotli": 38960
+      },
+      "css/mixins": {
+        "min": 428571,
+        "gzip": 56414,
+        "brotli": 39601
+      },
+      "css/mono": {
+        "min": 419572,
+        "gzip": 55168,
+        "brotli": 38841
+      },
+      "css/no-button-pointers": {
+        "min": 418550,
+        "gzip": 55263,
+        "brotli": 38930
+      },
+      "css/no-containers": {
+        "min": 417985,
+        "gzip": 55177,
+        "brotli": 39081
+      },
+      "css/no-gradients": {
+        "min": 418398,
+        "gzip": 55247,
+        "brotli": 38923
+      },
+      "css/no-reduced-motion": {
+        "min": 414191,
+        "gzip": 54787,
+        "brotli": 38552
+      },
+      "css/no-rounded": {
+        "min": 406793,
+        "gzip": 54019,
+        "brotli": 38068
+      },
+      "css/no-shadows": {
+        "min": 417647,
+        "gzip": 55159,
+        "brotli": 39104
+      },
+      "css/no-transitions": {
+        "min": 404197,
+        "gzip": 53712,
+        "brotli": 37873
+      },
+      "css/partial": {
+        "min": 312605,
+        "gzip": 42436,
+        "brotli": 29272
+      },
+      "css/pill": {
+        "min": 418554,
+        "gzip": 55249,
+        "brotli": 39066
+      },
+      "css/prefix-none": {
+        "min": 401042,
+        "gzip": 54357,
+        "brotli": 38549
+      },
+      "css/prefix-x": {
+        "min": 412820,
+        "gzip": 55092,
+        "brotli": 38826
+      },
+      "css/reboot-only": {
+        "min": 35886,
+        "gzip": 5748,
+        "brotli": 4703
+      },
+      "css/root-62-5": {
+        "min": 418097,
+        "gzip": 55308,
+        "brotli": 38783
+      },
+      "css/serif": {
+        "min": 418688,
+        "gzip": 55282,
+        "brotli": 38913
+      },
+      "css/shadcn": {
+        "min": 419546,
+        "gzip": 55684,
+        "brotli": 39116
+      },
+      "css/smooth-scroll": {
+        "min": 418770,
+        "gzip": 55329,
+        "brotli": 39204
+      },
+      "css/spacers-extended": {
+        "min": 459654,
+        "gzip": 61020,
+        "brotli": 40973
+      },
+      "css/spacious": {
+        "min": 420495,
+        "gzip": 55434,
+        "brotli": 39103
+      },
+      "css/square": {
+        "min": 415510,
+        "gzip": 54403,
+        "brotli": 38674
+      },
+      "css/utilities-custom": {
+        "min": 420376,
+        "gzip": 55552,
+        "brotli": 39151
+      },
+      "css/utilities-only": {
+        "min": 146626,
+        "gzip": 20670,
+        "brotli": 12395
+      },
+      "css/web-font": {
+        "min": 418688,
+        "gzip": 55282,
+        "brotli": 38913
+      },
+      "css/weights": {
+        "min": 418682,
+        "gzip": 55282,
+        "brotli": 38869
+      },
+      "dist/bootstrap.min.css": {
+        "min": 418772,
+        "gzip": 55332,
+        "brotli": 39004
+      },
+      "dist/bootstrap.min.js": {
+        "min": 188541,
+        "gzip": 47396,
+        "brotli": 40057
+      },
+      "dist/bootstrap.bundle.min.js": {
+        "min": 268964,
+        "gzip": 72221,
+        "brotli": 61305
+      },
+      "src/bootstrap.bundle.js": {
+        "min": 239499,
+        "gzip": 67317,
+        "brotli": 58036
+      }
+    }
   }
 ]

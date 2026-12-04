@@ -36,6 +36,7 @@
           <a href="/kitchen-sink/components-button.html">Button</a>
           <a href="/kitchen-sink/components-card.html">Cards</a>
           <a href="/kitchen-sink/components-carousel.html">Carousel</a>
+          <a href="/kitchen-sink/components-chips.html">Chips</a>
           <a href="/kitchen-sink/components-close-button.html">Close button</a>
           <a href="/kitchen-sink/components-collapse.html">Collapse</a>
           <a href="/kitchen-sink/components-dialog.html">Dialog</a>
@@ -59,7 +60,6 @@
         <p class="mb-1 fg-3">Forms</p>
         <p class="d-flex flex-wrap gap-2 mb-3">
           <a href="/kitchen-sink/forms-checkbox.html">Checkbox</a>
-          <a href="/kitchen-sink/forms-chips.html">Chips</a>
           <a href="/kitchen-sink/forms-combobox.html">Combobox</a>
           <a href="/kitchen-sink/forms-datepicker.html">Datepicker</a>
           <a href="/kitchen-sink/forms-field.html">Field</a>
@@ -84,6 +84,7 @@
           <a href="#with-buttons">With buttons</a>
           <a href="#pills-2">Pills</a>
           <a href="#list-groups">List groups</a>
+          <a href="#hash-links">Hash links</a>
         </p>
       </nav>
 
@@ -242,6 +243,39 @@
                   <p>Some placeholder content in a paragraph relating to "Settings".</p>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="hash-links">
+        <h2 class="h5" id="hash-links" data-playground-chrome>Hash links</h2>
+        <div class="bd-example vstack gap-3">
+          <p class="d-inline-flex gap-2 mb-0">
+            <a href="#hash-home">#hash-home</a>
+            <a href="#hash-profile">#hash-profile</a>
+            <a href="#hash-contact">#hash-contact</a>
+          </p>
+          <ul class="nav nav-tabs" id="hashTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="hash-home-tab" data-bs-toggle="tab" data-bs-target="#hash-home" type="button" role="tab" aria-controls="hash-home" aria-selected="true">Home</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="hash-profile-tab" data-bs-toggle="tab" data-bs-target="#hash-profile" type="button" role="tab" aria-controls="hash-profile" aria-selected="false">Profile</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="hash-contact-tab" data-bs-toggle="tab" data-bs-target="#hash-contact" type="button" role="tab" aria-controls="hash-contact" aria-selected="false">Contact</button>
+            </li>
+          </ul>
+          <div class="tab-content" id="hashTabContent">
+            <div class="tab-pane show active" id="hash-home" role="tabpanel" aria-labelledby="hash-home-tab" tabindex="0" data-bs-hash>
+              <p>This is some placeholder content the <strong>Home tab’s</strong> associated content.</p>
+            </div>
+            <div class="tab-pane" id="hash-profile" role="tabpanel" aria-labelledby="hash-profile-tab" tabindex="0" data-bs-hash>
+              <p>This is some placeholder content the <strong>Profile tab’s</strong> associated content.</p>
+            </div>
+            <div class="tab-pane" id="hash-contact" role="tabpanel" aria-labelledby="hash-contact-tab" tabindex="0" data-bs-hash>
+              <p>This is some placeholder content the <strong>Contact tab’s</strong> associated content.</p>
             </div>
           </div>
         </div>

@@ -6,7 +6,7 @@
     <title>#35941: Forced colors adaptations</title>
     <!-- Shown and searched on the home page: one line about the bug, and the
          components involved (comma-separated). -->
-    <meta name="description" content="Forced colors (Windows High Contrast): Bootstrap has no forced-colors rules, so components whose state is only a background color lose it.">
+    <meta name="description" content="Forced colors (Windows High Contrast): components whose state is only a background color, like the active nav pill, lose it.">
     <meta name="playground-tags" content="components, forms, a11y">
     <!-- The header reads these two. playground-upstream: the upstream issue or
          pull request (`twbs/bootstrap#42754`, empty until there is one), with
@@ -14,7 +14,7 @@
          (upstream), `reported` (upstream-reported) or `fixed` (upstream-fixed),
          and `data-tracking`, the tracking issue in this repository.
          playground-bootstrap: the Bootstrap commit this was reproduced on. -->
-    <meta name="playground-upstream" content="twbs/bootstrap#35941" data-status="reported" data-tracking="julien-deramond/bootstrap-test-playground#305">
+    <meta name="playground-upstream" content="twbs/bootstrap#35941" data-status="unreported" data-tracking="julien-deramond/bootstrap-test-playground#305">
     <meta name="playground-bootstrap" content="0632eaa44acd9c8ba4a1bf70786d2930c6d1b745">
     <meta http-equiv="Content-Security-Policy" content="img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -50,7 +50,7 @@
           <div class="md:col-6">
             <div class="h-100 p-3 border rounded border-danger">
               <h3 class="h6">Actual</h3>
-              <p>The CSS has no <code>forced-colors</code> rule. Forced colors drop backgrounds, so in Chromium a checked checkbox, a selected radio, an on switch and the active nav pill look like their counterparts, and the progress bar disappears. Buttons keep a border.</p>
+              <p>Forced colors drop backgrounds. twbs/bootstrap#43441 and #43460 added <code>forced-colors</code> rules that keep the checkbox, radio, switch and progress states visible, but the active nav pill still looks like the other link in Chromium. Buttons keep a border.</p>
               <p class="mb-0">Forced colors here: <code id="measured">…</code></p>
             </div>
           </div>

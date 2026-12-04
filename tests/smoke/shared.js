@@ -109,7 +109,8 @@ export const PAGES = {
   combobox: '/kitchen-sink/forms-combobox.html',
   datepicker: '/kitchen-sink/forms-datepicker.html',
   otp: '/kitchen-sink/forms-otp-input.html',
-  chips: '/kitchen-sink/forms-chips.html',
+  // Chips became Combobox's multiple selections (twbs/bootstrap#43300).
+  chips: '/kitchen-sink/forms-combobox.html',
   strength: '/kitchen-sink/forms-password-strength.html',
   range: '/kitchen-sink/forms-range.html'
 }

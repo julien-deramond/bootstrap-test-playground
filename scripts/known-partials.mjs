@@ -49,6 +49,18 @@ export default [
     kind: 'needs', partial: 'forms/floating-labels', needs: 'forms/form-control', reason: 'a floating label sits on a `.form-control`, and `forms` loads both'
   },
   {
-    kind: 'needs', partial: 'forms/floating-labels', needs: 'forms/chip-input', reason: 'chip input defines the same control token as form-control, and `forms` loads both'
+    kind: 'needs', partial: 'forms/combobox', needs: 'forms/combobox-control', reason: 'the chips of an editable combobox sit in a `.combobox-control`, and `forms` loads both'
+  },
+  {
+    kind: 'needs', partial: 'forms/form-adorn', needs: 'forms/form-control', reason: 'an adorned field is a `.form-control`, and `forms` loads both'
+  },
+  {
+    kind: 'needs', partial: 'forms/form-adorn', needs: 'forms/combobox-control', reason: 'combobox-control defines the same control tokens as form-control, and `forms` loads both'
+  },
+
+  // Another partial defines the same tokens
+
+  {
+    kind: 'needs', partial: 'buttons/button-group', needs: 'forms/form-adorn', reason: 'form-adorn sets the button tokens on its own `.btn-icon`; a button group gets them from buttons/button'
   }
 ]
