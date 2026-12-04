@@ -491,6 +491,18 @@ function precedenceRow(key, bootstrap) {
 // --- Start -------------------------------------------------------------------
 
 function run(bootstrap) {
+  // A component the build no longer exports (Chips went into Combobox
+  // upstream) gets a note instead of controls, so the rest of the page still
+  // gets ready and its tests fail fast rather than time out.
+  for (const [key, section] of sections) {
+    if (bootstrap[COMPONENTS[key].name]) {
+      continue
+    }
+
+    sections.delete(key)
+    section.querySelector('[data-jsapi-panel]')?.insertAdjacentHTML('afterbegin', `<p data-jsapi-missing>This build has no <code>bootstrap.${COMPONENTS[key].name}</code>.</p>`)
+  }
+
   for (const [key, section] of sections) {
     initSection(key, section, bootstrap)
   }
