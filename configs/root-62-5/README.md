@@ -15,9 +15,9 @@ Category: typography
 
 - [Floating labels](../../kitchen-sink/forms-floating-labels.html) and [Sign-in](../../pages/sign-in.html), where labels are clipped
 - [Checkbox](../../kitchen-sink/forms-checkbox.html), [Switch](../../kitchen-sink/forms-switch.html), [Avatar](../../kitchen-sink/components-avatar.html) and [Progress](../../kitchen-sink/components-progress.html), for what stays small
-- [Datepicker](../../kitchen-sink/forms-datepicker.html), whose calendar stays small, font sizes included ([#185](https://github.com/julien-deramond/bootstrap-test-playground/issues/185))
+- [Datepicker](../../kitchen-sink/forms-datepicker.html), whose calendar stays small
 - [Button](../../kitchen-sink/components-button.html) and [Form control](../../kitchen-sink/forms-form-control.html), which the global tokens bring back
 
 ## Known gaps
 
-- [#185](https://github.com/julien-deramond/bootstrap-test-playground/issues/185): the datepicker's font sizes can't be restored with a token.
+None known.

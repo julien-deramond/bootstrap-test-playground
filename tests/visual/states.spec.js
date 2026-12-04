@@ -167,7 +167,7 @@ function applyMarkupState([selector, state]) {
         changed += setProperty(element, 'disabled', true)
       }
 
-      for (const element of all(`${LINKS}, .chip-input`)) {
+      for (const element of all(`${LINKS}, .combobox-control`)) {
         if (toggleClass(element, 'disabled', true)) {
           changed++
           setAttribute(element, 'aria-disabled', 'true')

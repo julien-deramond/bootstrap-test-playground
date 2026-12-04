@@ -326,7 +326,8 @@ const SCENARIOS = {
 
   async combobox(page) {
     await load(page, PAGES.combobox, page.config)
-    const toggle = first(page, '[data-bs-toggle="combobox"]')
+    // The button toggle: the first examples are editable fields now.
+    const toggle = first(page, 'button[data-bs-toggle="combobox"]:not([data-bs-search], [data-bs-multiple], :disabled)')
     const value = toggle.locator('.combobox-value')
 
     await toggle.click()
@@ -348,7 +349,8 @@ const SCENARIOS = {
 
   async datepicker(page) {
     await load(page, PAGES.datepicker, page.config)
-    const input = first(page, 'input[data-bs-toggle="datepicker"]')
+    // An input that opens on a click: the first examples open from a button.
+    const input = first(page, 'input[data-bs-toggle="datepicker"]:not([data-bs-show-on-focus="false"])')
 
     await input.click()
     await expectEvents(page, ['show.bs.datepicker', 'shown.bs.datepicker'])
@@ -370,23 +372,26 @@ const SCENARIOS = {
     await expect.poll(async () => (await events(page)).some(type => type.startsWith('complete.'))).toBe(true)
   },
 
+  // Multiple selections as chips, on the free-entry field: Chips became part of
+  // Combobox in twbs/bootstrap#43300.
   async chips(page) {
     await load(page, PAGES.chips, page.config)
-    const input = first(page, '[data-bs-chips]').locator('input').first()
-    const chips = first(page, '[data-bs-chips]').locator('.chip')
+    const field = first(page, '[data-bs-toggle="combobox"][data-bs-multiple="true"][data-bs-allow-custom="true"]')
+    const input = field.locator('input').first()
+    const chips = field.locator('.chip')
     const count = await chips.count()
 
     await input.fill('Smoke')
     await input.press('Enter')
-    await expectEvents(page, ['add.bs.chips'])
+    await expectEvents(page, ['add.bs.combobox'])
     await expect(chips).toHaveCount(count + 1)
 
-    // The first Backspace selects the last chip and focuses it; the second
+    // The first Backspace highlights the last chip and focuses it; the second
     // one, on the chip, removes it.
     await clearEvents(page)
     await input.press('Backspace')
     await page.keyboard.press('Backspace')
-    await expectEvents(page, ['remove.bs.chips'])
+    await expectEvents(page, ['remove.bs.combobox'])
     await expect(chips).toHaveCount(count)
   },
 
@@ -551,10 +556,10 @@ const FLOWS = {
   },
 
   async chips(api) {
-    await api.step('add("Smoke")', ['add("Smoke")', 'add.bs.chips', 'change.bs.chips', 'add("Smoke") → span.chip'])
-    await api.step('remove("Smoke")', ['remove("Smoke")', 'remove.bs.chips', 'change.bs.chips', 'remove("Smoke") → true'])
+    await api.step('add("Smoke")', ['add("Smoke")', 'add.bs.combobox', 'change.bs.combobox', 'add("Smoke") → span.chip'])
+    await api.step('remove("Smoke")', ['remove("Smoke")', 'remove.bs.combobox', 'change.bs.combobox', 'remove("Smoke") → true'])
     await api.cancelNext()
-    await api.step('add("Smoke")', ['add("Smoke")', 'add.bs.chips prevented', 'add("Smoke") → null'])
+    await api.step('add("Smoke")', ['add("Smoke")', 'add.bs.combobox prevented', 'add("Smoke") → null'])
   },
 
   async 'otp-input'(api) {
@@ -587,7 +592,8 @@ const FLOWS = {
 }
 
 // Each section's event namespace, `Component.NAME`.
-const NAMESPACES = { 'nav-overflow': 'navoverflow', 'otp-input': 'otpInput' }
+// Chips are Combobox's multiple selections since twbs/bootstrap#43300.
+const NAMESPACES = { chips: 'combobox', 'nav-overflow': 'navoverflow', 'otp-input': 'otpInput' }
 
 test.describe('js-api', () => {
   for (const { name: variant, params } of JS_API.variants) {

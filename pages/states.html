@@ -39,7 +39,7 @@
 
       .pg-states .form-control,
       .pg-states .form-range,
-      .pg-states .chip-input,
+      .pg-states .combobox-control,
       .pg-states .form-adorn,
       .pg-states .input-group,
       .pg-states .form-floating {
@@ -325,9 +325,9 @@
                 `<label class="form-control form-adorn"><span class="form-adorn-icon" aria-hidden="true">{search}</span><input type="search" class="form-ghost${classes}" placeholder="Search…" aria-label="Search"${attributes}></label>`
             },
             {
-              name: 'chip input',
+              name: 'chip field',
               cell: ([attributes, classes]) =>
-                `<div class="chip-input" data-bs-chips><span class="chip"${attributes === ' disabled' ? ' aria-disabled="true"' : ''}>Chip</span><input type="text" class="form-ghost${classes}" aria-label="Add a chip"${attributes}></div>`
+                `<div class="combobox-control"><span class="chip"${attributes === ' disabled' ? ' aria-disabled="true"' : ''}>Chip</span><input type="text" class="form-ghost combobox-input${classes}" aria-label="Add a chip"${attributes}></div>`
             },
             {
               name: 'otp',

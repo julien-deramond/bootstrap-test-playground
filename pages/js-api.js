@@ -35,8 +35,9 @@ const COMPONENTS = {
     cancel: 'slide',
     option: { name: 'interval', values: [1000, 2000, 3000] }
   },
+  // Multiple selections as chips, on the free-entry Combobox.
   chips: {
-    name: 'Chips',
+    name: 'Combobox',
     methods: [['add', 'Smoke'], ['remove', 'Smoke'], 'getValues', 'clear'],
     cancel: 'add',
     option: { name: 'placeholder', values: ['config', 'attribute', 'js'] }

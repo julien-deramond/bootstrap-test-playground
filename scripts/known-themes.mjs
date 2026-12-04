@@ -6,11 +6,6 @@
 // When an upstream fix lands, remove its entries: the audit fails on an entry
 // that no longer matches anything (see "Upstream issue tracking" in CLAUDE.md).
 export default [
-  // Should react to `.theme-*`
-
-  // The selected day hard-codes `--primary-bg` and `--primary-contrast`.
-  { partial: 'datepicker', issue: 372 },
-
   // Neutral surfaces and controls
 
   { partial: 'banner', reason: 'neutral surface, colored with `bg-*` and `fg-*` utilities' },
@@ -21,8 +16,8 @@ export default [
   { partial: 'nav-overflow', reason: 'layout of a nav that overflows, no color of its own' },
   { partial: 'buttons/close', reason: 'the close button inherits `color`' },
   { partial: 'buttons/button-group', reason: 'layout of buttons, which are themeable on their own' },
-  { partial: 'forms/chip-input', reason: 'neutral field, focus uses `--focus-ring-color`' },
   { partial: 'forms/combobox', reason: 'neutral field, focus uses `--focus-ring-color`' },
+  { partial: 'forms/combobox-control', reason: 'neutral field, focus uses `--focus-ring-color`' },
   { partial: 'forms/floating-labels', reason: 'neutral field, focus uses `--focus-ring-color`' },
   { partial: 'forms/form-adorn', reason: 'neutral field, focus uses `--focus-ring-color`' },
   { partial: 'forms/form-control', reason: 'neutral field, focus uses `--focus-ring-color`' },

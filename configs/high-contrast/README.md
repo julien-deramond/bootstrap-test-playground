@@ -26,11 +26,10 @@ Category: themes
 - [Kitchen sink: Button](../../kitchen-sink/components-button.html?config=high-contrast), every variant and the disabled ones
 - [Checkout](../../pages/checkout.html?config=high-contrast), for borders and the focus ring (tab through the fields)
 - [Kitchen sink: Menu](../../kitchen-sink/components-menu.html?config=high-contrast), [Combobox](../../kitchen-sink/forms-combobox.html?config=high-contrast) and [Datepicker](../../kitchen-sink/forms-datepicker.html?config=high-contrast), for the translucent text
-- [Kitchen sink: Switch](../../kitchen-sink/forms-switch.html?config=high-contrast) and [Chips](../../kitchen-sink/forms-chips.html?config=high-contrast), for the disabled opacity
+- [Kitchen sink: Switch](../../kitchen-sink/forms-switch.html?config=high-contrast) and [Combobox chips](../../kitchen-sink/forms-combobox.html?config=high-contrast#multiple-selections-as-chips), for the disabled opacity
 
 ## Known gaps
 
 - Menu item descriptions, the combobox placeholder and datepicker days outside the month hard-code translucent text: [#208](https://github.com/julien-deramond/bootstrap-test-playground/issues/208).
-- Disabled switches, chips and the combobox toggle ignore `--control-disabled-opacity`: [#209](https://github.com/julien-deramond/bootstrap-test-playground/issues/209), reproduced in [`issues/pg-209/`](../../issues/pg-209/).
 - `--form-floating-label-opacity: .65` isn't a valid `color-mix()` percentage, so floating labels ignore it (this config sets `100%`): [#210](https://github.com/julien-deramond/bootstrap-test-playground/issues/210).
 - The default palette's contrast, which this config replaces: [#183](https://github.com/julien-deramond/bootstrap-test-playground/issues/183).

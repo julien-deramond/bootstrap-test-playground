@@ -13,6 +13,9 @@ export default [
     rule: 'element-permitted-content', file: /^kitchen-sink\/forms-(form-adorn|validation)\.html$/, message: /<div> element is not permitted as content under <label>/, issue: 153
   },
   {
+    rule: 'aria-label-misuse', file: 'kitchen-sink/forms-combobox.html', issue: 153
+  },
+  {
     rule: 'valid-autocomplete',
     file: /^(kitchen-sink|screens)\//,
     message: /cannot be used on <input type="(checkbox|radio)">/,

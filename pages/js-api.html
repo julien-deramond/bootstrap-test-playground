@@ -259,13 +259,26 @@
 
       <section class="mb-5" data-jsapi="chips" aria-labelledby="chips">
         <h2 id="chips">Chips</h2>
+        <p data-playground-chrome>
+          Multiple selections as chips, which are part of Combobox since twbs/bootstrap#43300: the free-entry field.
+        </p>
         <div class="row g-3">
           <div class="md:col-6" data-jsapi-markup>
-            <div class="chip-input" data-bs-chips id="api-chips" data-jsapi-element>
-              <label class="chip-input-label" for="api-chips-input">Skills:</label>
-              <span class="chip">JavaScript</span>
-              <span class="chip">TypeScript</span>
-              <input type="text" class="form-ghost" id="api-chips-input" placeholder="Add more…" />
+            <label class="form-label" for="api-chips-input">Skills</label>
+            <div
+              class="combobox-control"
+              data-bs-toggle="combobox"
+              data-bs-name="skills"
+              data-bs-multiple="true"
+              data-bs-allow-custom="true"
+              id="api-chips"
+              data-jsapi-element
+            >
+              <input class="form-ghost combobox-input" id="api-chips-input" placeholder="Add more…" />
+            </div>
+            <div class="menu">
+              <button class="menu-item selected" type="button" data-bs-value="JavaScript">JavaScript</button>
+              <button class="menu-item selected" type="button" data-bs-value="TypeScript">TypeScript</button>
             </div>
           </div>
           <div class="md:col-6" data-jsapi-panel></div>
@@ -334,11 +347,6 @@
 
       <section class="mb-5" data-jsapi="datepicker" aria-labelledby="datepicker">
         <h2 id="datepicker">Datepicker</h2>
-        <p class="fg-2">
-          <code>dispose()</code> replaces the input with a copy, so the buttons keep driving the old one, which never
-          shows its calendar again:
-          <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/324">#324</a>.
-        </p>
         <div class="row g-3">
           <div class="md:col-6" data-jsapi-markup>
             <label for="api-datepicker" class="form-label">Date</label>

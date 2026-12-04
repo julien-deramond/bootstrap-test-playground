@@ -76,7 +76,7 @@ An entry can be limited to some configs with `configs: ['no-shadows']`. It then 
 
 `-- --all` lists the known findings too. `-- issues/pg-173` audits only the folders given, which is quicker on a new reproduction, but can't tell which known entries no longer match anywhere: run the whole audit before you push. The audit fails on a new finding, and on a known entry that no longer matches anything, so a fix upstream gets noticed. `npm run update-bootstrap` runs it after each update, and the *Configs* workflow on every pull request. Record a new bug as an upstream issue (see [Upstream issues](../CLAUDE.md#upstream-issue-tracking)) and add it to `known-tokens.mjs` with the issue number.
 
-The static audit can't see a token that is read but shadowed, like the hard-coded radius next to `--check-border-radius` ([#4](https://github.com/julien-deramond/bootstrap-test-playground/issues/4)). `npm run audit-tokens -- --render` checks the rendering instead. It starts a dev server, and for each of the ~630 component tokens of `configs/default`:
+The static audit can't see a token that is read but shadowed, like a hard-coded value that wins over it on the same element (the checkbox radius next to `--check-border-radius`, until twbs/bootstrap#43422). `npm run audit-tokens -- --render` checks the rendering instead. It starts a dev server, and for each of the ~630 component tokens of `configs/default`:
 
 1. It finds an element that defines the token and contains one that reads it, on the kitchen sink pages first, then the other pages.
 2. It overrides the token there with a series of test values (a color, a length, a keyword, `none`…).

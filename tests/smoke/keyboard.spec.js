@@ -225,6 +225,9 @@ const WALKTHROUGHS = {
     const parent = parentToggle.locator('xpath=following-sibling::*[1]')
     const trigger = parent.locator(':scope > .submenu > .menu-item').first()
     const submenu = parent.locator(':scope > .submenu').first().locator(':scope > .menu')
+    // Its own items: an open submenu also gets a Back item, shown only below
+    // 576px or when the parent menu scrolls (twbs/bootstrap#43419).
+    const subItems = submenu.locator('.menu-item:not(.menu-back .menu-item)')
     const openParent = async () => {
       if (await parentToggle.getAttribute('aria-expanded') === 'true') {
         await parentToggle.evaluate(element => window.bootstrap.Menu.getOrCreateInstance(element).hide())
@@ -240,22 +243,22 @@ const WALKTHROUGHS = {
         await openParent()
         await page.keyboard.press(key)
         await expect(trigger).toHaveAttribute('aria-expanded', 'true')
-        await expect(submenu.locator('.menu-item').first()).toBeFocused()
+        await expect(subItems.first()).toBeFocused()
       })
     }
 
     await step('↓ moves within the submenu', async () => {
       await openParent()
       await page.keyboard.press(keys.forward)
-      await expect(submenu.locator('.menu-item').first()).toBeFocused()
+      await expect(subItems.first()).toBeFocused()
       await page.keyboard.press('ArrowDown')
-      await expect(submenu.locator('.menu-item').nth(1)).toBeFocused()
+      await expect(subItems.nth(1)).toBeFocused()
     })
 
     await step('The back arrow closes a submenu and focuses its trigger', async () => {
       await openParent()
       await page.keyboard.press(keys.forward)
-      await expect(submenu.locator('.menu-item').first()).toBeFocused()
+      await expect(subItems.first()).toBeFocused()
       await page.keyboard.press(keys.back)
       await expect(trigger).toHaveAttribute('aria-expanded', 'false')
       await expect(submenu).toBeHidden()
@@ -265,7 +268,7 @@ const WALKTHROUGHS = {
     await step('Escape closes only the submenu, then the menu', async () => {
       await openParent()
       await page.keyboard.press(keys.forward)
-      await expect(submenu.locator('.menu-item').first()).toBeFocused()
+      await expect(subItems.first()).toBeFocused()
       await page.keyboard.press('Escape')
       await expect(submenu).toBeHidden()
       await expect(trigger).toBeFocused()
@@ -471,7 +474,19 @@ const WALKTHROUGHS = {
     })
 
     // A link toggle with role="button" is a button for assistive technology.
-    const link = first(page, 'a[role="button"][data-bs-toggle="drawer"]')
+    // The docs still support links with `href` but no longer show one, so the
+    // walkthrough adds one beside the trigger.
+    await trigger.evaluate(button => {
+      const link = document.createElement('a')
+      link.id = 'pg-drawer-link'
+      link.className = button.className
+      link.href = button.dataset.bsTarget
+      link.setAttribute('role', 'button')
+      link.dataset.bsToggle = 'drawer'
+      link.textContent = 'Link toggle'
+      button.after(link)
+    })
+    const link = page.locator('#pg-drawer-link')
     await step('Space opens a drawer from a link with role="button"', async () => {
       await close()
       await open(link, { key: ' ' })
@@ -500,18 +515,19 @@ const WALKTHROUGHS = {
     })
   },
 
-  // Docs: Chips > Keyboard behavior. Mail.app-style: the arrows move between
-  // chips and the input, Shift extends the selection.
+  // Docs: Combobox > Editor keyboard behavior, on the free-entry field
+  // (multiple selections as chips, which replaced Chips in twbs/bootstrap#43300).
+  // The arrows move between chips and the input, Shift extends the highlight.
   async chips({ page, step, keys }) {
-    // Pinned: removing a chip would make the selector match the next one.
-    const container = await pin(page, first(page, '[data-bs-chips]:has(> .chip ~ .chip)'), 'chips')
+    // Pinned: removing a chip would make the selector match another field.
+    const container = await pin(page, first(page, '[data-bs-toggle="combobox"][data-bs-multiple="true"][data-bs-allow-custom="true"]'), 'chips')
     const input = container.locator('input').first()
     const chips = container.locator('.chip')
     const selected = () => chips.evaluateAll(list => list.flatMap((chip, index) => (chip.classList.contains('active') ? [index] : [])))
-    // Two chips, the input empty and focused, nothing selected.
+    // Two chips, the input empty and focused, nothing highlighted.
     const reset = async () => {
       await container.evaluate(element => {
-        const instance = window.bootstrap.Chips.getOrCreateInstance(element)
+        const instance = window.bootstrap.Combobox.getOrCreateInstance(element)
         instance.clear()
         instance.add('Alpha')
         instance.add('Bravo')
@@ -521,9 +537,10 @@ const WALKTHROUGHS = {
       await expect(chips).toHaveCount(2)
     }
 
-    await step('Tab reaches the first chip', async () => {
+    await step('Tab reaches the first chip\'s remove button and highlights the chip', async () => {
       await reset()
-      await tabTo(page, chips.first(), { before: container })
+      await tabTo(page, chips.first().locator('.chip-dismiss'), { before: container })
+      expect(await selected()).toEqual([0])
     })
 
     await step('Enter adds a chip and keeps focus in the input', async () => {
@@ -535,14 +552,14 @@ const WALKTHROUGHS = {
       await expect(input).toBeFocused()
     })
 
-    await step('The separator adds a chip', async () => {
+    await step('A comma stays part of the value without a separator', async () => {
       await reset()
       await page.keyboard.type('Delta,')
-      await expect(chips).toHaveCount(3)
-      await expect(input).toHaveValue('')
+      await expect(chips).toHaveCount(2)
+      await expect(input).toHaveValue('Delta,')
     })
 
-    await step('Backspace in the empty input selects the last chip, then removes it', async () => {
+    await step('Backspace in the empty input highlights the last chip, then removes it', async () => {
       await reset()
       await page.keyboard.press('Backspace')
       await expect(chips.last()).toBeFocused()
@@ -573,30 +590,32 @@ const WALKTHROUGHS = {
       expect(await selected()).toEqual([])
     })
 
-    await step('Shift and the back arrow extend the selection', async () => {
+    await step('Shift and the back arrow extend the highlight', async () => {
       await reset()
       await chips.last().click()
       await page.keyboard.press(`Shift+${keys.back}`)
       expect(await selected()).toEqual([0, 1])
     })
 
-    await step('Home focuses the first chip, End the input', async () => {
+    await step('Home highlights the first chip, End returns to the input', async () => {
       await reset()
       await chips.last().click()
       await page.keyboard.press('Home')
       await expect(chips.first()).toBeFocused()
+      expect(await selected()).toEqual([0])
       await page.keyboard.press('End')
       await expect(input).toBeFocused()
+      expect(await selected()).toEqual([])
     })
 
-    await step('Ctrl+A or ⌘A on a chip selects every chip', async () => {
+    await step('Ctrl+A or ⌘A on a chip highlights every chip', async () => {
       await reset()
       await chips.first().click()
       await page.keyboard.press('ControlOrMeta+a')
       expect(await selected()).toEqual([0, 1])
     })
 
-    await step('Escape on a chip clears the selection and focuses the input', async () => {
+    await step('Escape on a chip clears the highlight and focuses the input', async () => {
       await reset()
       await chips.first().click()
       await page.keyboard.press('Escape')
@@ -604,16 +623,8 @@ const WALKTHROUGHS = {
       expect(await selected()).toEqual([])
     })
 
-    await step('Escape in the input clears it and leaves it', async () => {
-      await reset()
-      await input.fill('Echo')
-      await page.keyboard.press('Escape')
-      await expect(input).toHaveValue('')
-      await expect(input).not.toBeFocused()
-    })
-
     // Mouse selection with modifiers (twbs/bootstrap#42956).
-    await step('Shift+click selects a range, Ctrl+click or ⌘-click toggles a chip', async () => {
+    await step('Shift+click highlights a range, Ctrl+click or ⌘-click toggles a chip', async () => {
       await reset()
       await input.fill('Foxtrot')
       await page.keyboard.press('Enter')
@@ -629,7 +640,9 @@ const WALKTHROUGHS = {
   // Home and End move through the options, Enter and Space pick one, Escape
   // and Tab close it.
   async combobox({ page, step }) {
-    const toggle = first(page, '[data-bs-toggle="combobox"]:not([data-bs-search], [data-bs-multiple], :disabled)')
+    // The button toggle: the first examples are editable fields now, whose
+    // focus stays in the input (Combobox > Editor keyboard behavior).
+    const toggle = first(page, 'button[data-bs-toggle="combobox"]:not([data-bs-search], [data-bs-multiple], :disabled)')
     const menu = toggle.locator('xpath=following-sibling::*[contains(concat(" ", @class, " "), " menu ")][1]')
     const options = menu.locator('.menu-item:not(:disabled)')
     const close = async () => {
@@ -743,11 +756,14 @@ const WALKTHROUGHS = {
   // Docs: Datepicker. Focus opens the calendar, Escape closes it, and so does
   // focus leaving the input and the calendar.
   async datepicker({ page, step }) {
-    const input = first(page, 'input[data-bs-toggle="datepicker"]')
-    // Vanilla Calendar Pro appends the popups to <body> in the order of their
-    // inputs, and hides one with `data-vc-calendar-hidden`. The page's inline
-    // calendars don't have `data-vc-input`.
-    const popup = page.locator('[data-vc="calendar"][data-vc-input]').first()
+    // An input that opens the calendar on focus: the first examples open it
+    // from a button, or set `data-bs-show-on-focus="false"`.
+    const input = first(page, 'input[data-bs-toggle="datepicker"]:not([data-bs-show-on-focus="false"])')
+    // An empty input initializes on focus; its instance names its popup in
+    // `aria-controls`. Vanilla Calendar Pro hides a popup with
+    // `data-vc-calendar-hidden`.
+    await input.evaluate(element => window.bootstrap.Datepicker.getOrCreateInstance(element))
+    const popup = page.locator(`#${await input.getAttribute('aria-controls')}`)
     const reset = async () => {
       await page.evaluate(() => document.activeElement?.blur())
       await input.evaluate(element => window.bootstrap.Datepicker.getOrCreateInstance(element).hide())

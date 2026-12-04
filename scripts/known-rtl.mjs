@@ -9,15 +9,11 @@
 export default [
   // RTL bugs
 
-  { selector: '.form-range-input::-', properties: ['background-image'], issue: 133 },
-  { selector: '.form-range-bubble', properties: ['left', 'transform'], issue: 133 },
   { selector: /^\.form-control/, properties: ['--control-select-bg-position'], issue: 134 },
   { selector: '.avatar-stack .avatar', properties: ['margin-left'], issue: 136 },
   { selector: '.avatar-status', properties: ['right'], issue: 136 },
   { selector: /^\.translate-middle(-x)?$/, properties: ['transform'], issue: 137 },
   { selector: '.form-floating', properties: ['--form-floating-label-transform', 'transform-origin'], issue: 138 },
-  { selector: '[data-vc-arrow=', properties: ['transform'], issue: 139 },
-  { selector: '[data-vc-date-selected=', issue: 139 },
   { selector: /^\.menu(\[|$)/, properties: ['transform-origin'], issue: 140 },
   { selector: '.popover-header::before', properties: ['left'], issue: 141 },
   { selector: '.icon-link', properties: ['--icon-link-icon-transform'], issue: 142 },
@@ -32,5 +28,10 @@ export default [
   { selector: '.stepper-item:last-child::after', properties: ['right'], reason: 'the last step has no connector: its `::after` is `display: none`' },
   { selector: /placeholder-wave/, reason: 'decorative shimmer: its direction carries no meaning' },
   { selector: '.progress-bar-striped', properties: ['background-image'], reason: 'decorative 45° stripes' },
-  { selector: '@keyframes animation-shake', properties: ['transform'], reason: 'the shake is symmetric' }
+  { selector: '@keyframes animation-shake', properties: ['transform'], reason: 'the shake is symmetric' },
+  {
+    selector: /drawer:not\(\.drawer-instant\):where\(\.drawer-(start|end)\)$/,
+    properties: ['--drawer-closed-transform'],
+    reason: 'the slide-out of a start or end drawer: a nested `&:where(:dir(rtl))` rule flips it, which the audit doesn’t pair with this one'
+  }
 ]

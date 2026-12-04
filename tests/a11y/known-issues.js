@@ -37,8 +37,8 @@ export default [
       '/kitchen-sink/components-badge.html',
       '/kitchen-sink/components-button-group.html',
       '/kitchen-sink/components-button.html',
+      '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
-      '/kitchen-sink/forms-chips.html',
       '/pages/focus.html',
       '/pages/icons.html',
       '/pages/states.html'
@@ -54,8 +54,8 @@ export default [
       '/kitchen-sink/components-avatar.html',
       '/kitchen-sink/components-badge.html',
       '/kitchen-sink/components-button.html',
+      '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
-      '/kitchen-sink/forms-chips.html',
       '/pages/focus.html',
       '/pages/print.html',
       '/pages/states.html'
@@ -98,9 +98,9 @@ export default [
       '/kitchen-sink/components-avatar.html',
       '/kitchen-sink/components-badge.html',
       '/kitchen-sink/components-button.html',
+      '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-drawer.html',
       '/kitchen-sink/components-list-group.html',
-      '/kitchen-sink/forms-chips.html',
       '/pages/focus.html',
       '/pages/states.html'
     ],
@@ -138,8 +138,8 @@ export default [
       '/kitchen-sink/components-avatar.html',
       '/kitchen-sink/components-badge.html',
       '/kitchen-sink/components-button.html',
+      '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
-      '/kitchen-sink/forms-chips.html',
       '/pages/focus.html',
       '/pages/icons.html',
       '/pages/js-api.html',
@@ -183,6 +183,7 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-card.html',
       '/kitchen-sink/components-carousel.html',
+      '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-collapse.html',
       '/kitchen-sink/components-dialog.html',
       '/kitchen-sink/components-drawer.html',
@@ -197,7 +198,6 @@ export default [
       '/kitchen-sink/components-toasts.html',
       '/kitchen-sink/components-toggler.html',
       '/kitchen-sink/components-tooltip.html',
-      '/kitchen-sink/forms-chips.html',
       '/kitchen-sink/forms-datepicker.html',
       '/kitchen-sink/forms-field.html',
       '/kitchen-sink/forms-form-control.html',
@@ -254,9 +254,9 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-card.html',
       '/kitchen-sink/components-carousel.html',
+      '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-menu.html',
       '/kitchen-sink/components-progress.html',
-      '/kitchen-sink/forms-chips.html',
       '/pages/color-modes.html',
       '/pages/custom-property-prefix.html',
       '/pages/focus.html',
@@ -296,15 +296,6 @@ export default [
       '/pages/utility-api.html'
     ],
     issue: 183
-  },
-  {
-    rule: 'color-contrast',
-    colors: '#8b8d8e on #ffffff',
-    themes: ['light'],
-    pages: [
-      '/kitchen-sink/forms-datepicker.html'
-    ],
-    issue: 208
   },
   {
     rule: 'color-contrast',
@@ -350,6 +341,7 @@ export default [
       '/kitchen-sink/components-pagination.html',
       '/kitchen-sink/components-scrollspy.html',
       '/kitchen-sink/components-stepper.html',
+      '/kitchen-sink/components-tab.html',
       '/kitchen-sink/components-tooltip.html',
       '/pages/color-modes.html',
       '/pages/custom-property-prefix.html',
@@ -464,14 +456,13 @@ export default [
     issue: 256
   },
   {
-    rule: 'color-contrast',
-    target: /aria-labelledby="disabled"/,
-    colors: '#0873b0 on #081b32',
-    themes: ['dark'],
+    rule: 'aria-allowed-attr',
+    target: /^#(overlay-datepicker|datepicker\w+)$/,
     pages: [
-      '/kitchen-sink/forms-chips.html'
+      '/kitchen-sink/forms-datepicker.html',
+      '/pages/color-modes.html'
     ],
-    reason: 'disabled chip input: WCAG 1.4.3 exempts inactive controls, and its chips have no disabled state for axe to see'
+    issue: 511
   },
   {
     rule: 'color-contrast',
@@ -492,16 +483,6 @@ export default [
       '/pages/dashboard.html'
     ],
     reason: 'pages/dashboard.css hard-codes the active link color of Bootstrap 5\'s dashboard example'
-  },
-  {
-    rule: 'color-contrast',
-    target: /aria-labelledby="disabled"/,
-    colors: '#5499d8 on #d7edfb',
-    themes: ['light'],
-    pages: [
-      '/kitchen-sink/forms-chips.html'
-    ],
-    reason: 'disabled chip input: WCAG 1.4.3 exempts inactive controls, and its chips have no disabled state for axe to see'
   },
   {
     rule: 'color-contrast',
@@ -611,6 +592,7 @@ export default [
       '/kitchen-sink/components-placeholder.html',
       '/kitchen-sink/components-stepper.html',
       '/kitchen-sink/components-tooltip.html',
+      '/kitchen-sink/forms-combobox.html',
       '/kitchen-sink/forms-datepicker.html',
       '/kitchen-sink/forms-password-strength.html',
       '/screens/cards.html',
@@ -643,9 +625,9 @@ export default [
       '/kitchen-sink/components-avatar.html',
       '/kitchen-sink/components-badge.html',
       '/kitchen-sink/components-button.html',
+      '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
       '/kitchen-sink/components-stepper.html',
-      '/kitchen-sink/forms-chips.html',
       '/pages/focus.html',
       '/pages/states.html',
       '/screens/cards.html',
@@ -666,6 +648,7 @@ export default [
       '/kitchen-sink/components-placeholder.html',
       '/kitchen-sink/components-stepper.html',
       '/kitchen-sink/components-tooltip.html',
+      '/kitchen-sink/forms-combobox.html',
       '/kitchen-sink/forms-datepicker.html',
       '/kitchen-sink/forms-password-strength.html',
       '/screens/cards.html',
@@ -698,9 +681,9 @@ export default [
       '/kitchen-sink/components-avatar.html',
       '/kitchen-sink/components-badge.html',
       '/kitchen-sink/components-button.html',
+      '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
       '/kitchen-sink/components-stepper.html',
-      '/kitchen-sink/forms-chips.html',
       '/pages/focus.html',
       '/pages/states.html',
       '/screens/cards.html',
@@ -719,8 +702,8 @@ export default [
       '/kitchen-sink/components-avatar.html',
       '/kitchen-sink/components-badge.html',
       '/kitchen-sink/components-button.html',
+      '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
-      '/kitchen-sink/forms-chips.html',
       '/pages/focus.html',
       '/pages/shadow-dom.html',
       '/pages/states.html'
@@ -939,7 +922,7 @@ export default [
       '/kitchen-sink/components-alert.html',
       '/kitchen-sink/components-badge.html',
       '/kitchen-sink/components-button.html',
-      '/kitchen-sink/forms-chips.html',
+      '/kitchen-sink/components-chips.html',
       '/pages/shadow-dom.html'
     ],
     reason: 'shadcn config: shadcn/ui\'s own neutral and destructive colors, under 4.5:1 in these pairings'
@@ -952,7 +935,6 @@ export default [
     pages: [
       '/kitchen-sink/components-avatar.html',
       '/kitchen-sink/components-list-group.html',
-      '/kitchen-sink/forms-chips.html',
       '/pages/states.html'
     ],
     reason: 'shadcn config: shadcn/ui\'s own neutral and destructive colors, under 4.5:1 in these pairings'
@@ -972,7 +954,6 @@ export default [
     pages: [
       '/kitchen-sink/components-dialog.html',
       '/kitchen-sink/components-menu.html',
-      '/kitchen-sink/forms-datepicker.html',
       '/screens/cards.html',
       '/screens/dashboard.html',
       '/screens/playground.html'
@@ -980,35 +961,26 @@ export default [
     issue: 183
   },
   {
-    rule: 'aria-allowed-attr',
-    target: /\[data-bs-value=|^\.selected$/,
+    rule: 'aria-input-field-name',
     state: 'open',
     pages: [
       '/kitchen-sink/forms-combobox.html',
+      '/kitchen-sink/forms-field.html',
+      '/pages/js-api.html',
       '/screens/cards.html',
       '/screens/dashboard.html',
       '/screens/playground.html'
     ],
-    issue: 261
+    issue: 512
   },
   {
-    rule: 'color-contrast',
-    colors: '#8b8d8e on #ffffff',
-    themes: ['light'],
+    rule: 'aria-required-children',
     state: 'open',
     pages: [
-      '/kitchen-sink/forms-datepicker.html',
-      '/pages/js-api.html'
+      '/kitchen-sink/forms-combobox.html',
+      '/screens/playground.html'
     ],
-    issue: 265
-  },
-  {
-    rule: 'color-contrast',
-    colors: '#def0ff on #339ffe',
-    themes: ['light'],
-    state: 'open',
-    pages: ['/kitchen-sink/forms-datepicker.html'],
-    issue: 265
+    issue: 513
   },
   {
     rule: 'color-contrast',
@@ -1017,14 +989,6 @@ export default [
     state: 'open',
     pages: ['/kitchen-sink/components-menu.html'],
     issue: 389
-  },
-  {
-    rule: 'color-contrast',
-    colors: '#cddeed on #026ece',
-    themes: ['dark'],
-    state: 'open',
-    pages: ['/kitchen-sink/forms-datepicker.html'],
-    issue: 265
   },
   {
     rule: 'color-contrast',
@@ -1082,12 +1046,6 @@ export default [
   // <component>`, as pages/focus.html names them.
   {
     rule: 'focus-appearance',
-    target: / chip-input-chip(-\w+)?$/,
-    pages: ['/pages/focus.html'],
-    issue: 7
-  },
-  {
-    rule: 'focus-appearance',
     target: / btn-close$/,
     pages: ['/pages/focus.html'],
     issue: 271
@@ -1116,32 +1074,12 @@ export default [
   // ring.
   {
     rule: 'focus-appearance',
-    target: / (?!(chip-input-chip|menu-item|list-group-action|carousel-indicator)(-|$)|(btn-close|(card-stretched-)?link|range)$)/,
+    target: / (?!(menu-item|list-group-action|carousel-indicator)(-|$)|(btn-close|(card-stretched-)?link|range)$)/,
     pages: ['/pages/focus.html'],
     issue: 270
   },
   // The Tab walk (tab-walk.spec.js): `target` matches the stop's selector,
   // and `dirs` limits an entry to `ltr` or `rtl`.
-  {
-    rule: 'focus-not-visible',
-    target: /(^|[ >])(span|button)\.chip(\.[\w-]+)*$/,
-    pages: [
-      '/kitchen-sink/forms-chips.html',
-      '/pages/states.html'
-    ],
-    issue: 7
-  },
-  {
-    rule: 'focus-not-visible',
-    target: /a\.menu-item(\.[\w-]+)*\.active(\.[\w-]+)*$/,
-    pages: [
-      '/kitchen-sink/components-menu.html',
-      '/pages/focus.html',
-      '/pages/print.html',
-      '/pages/states.html'
-    ],
-    issue: 272
-  },
   // The docs' Ghost example wraps the input in a plain div.border, and
   // .form-ghost draws no ring of its own.
   {
@@ -1150,23 +1088,13 @@ export default [
     pages: ['/kitchen-sink/forms-form-control.html'],
     issue: 380
   },
-  // Tab from a popup datepicker's last control leaves the page, so the stops
-  // after it are never reached and Shift+Tab finds them.
+  // The walk allows 20 stops it didn't predict before it calls a trap, and the
+  // datepicker popups that focus opens on the docs page add 55.
   {
-    rule: 'skipped-stop',
-    pages: [
-      '/kitchen-sink/forms-datepicker.html',
-      '/pages/js-api.html'
-    ],
-    issue: 356
-  },
-  {
-    rule: 'reverse-order',
-    pages: [
-      '/kitchen-sink/forms-datepicker.html',
-      '/pages/js-api.html'
-    ],
-    issue: 356
+    rule: 'keyboard-trap',
+    target: /\.vc-/,
+    pages: ['/kitchen-sink/forms-datepicker.html'],
+    reason: 'not a trap: an input datepicker that opens on focus puts its popup\'s five controls after the input in the Tab order, so the 11 on the docs page add 55 stops, and Tab still leaves the page'
   },
   // The pairing contrast check (contrast.spec.js): `target` matches the
   // pairing or component as pages/contrast.html names them (`primary fg on
@@ -1331,12 +1259,6 @@ export default [
   },
   {
     rule: 'reflow',
-    target: /div\.otp-slots$/,
-    pages: ['/kitchen-sink/forms-otp-input.html'],
-    issue: 382
-  },
-  {
-    rule: 'reflow',
     target: /table\.pg-states$/,
     pages: ['/pages/states.html'],
     reason: 'two-dimensional content: the state matrices are tables, which WCAG 1.4.10 lets scroll both ways'
@@ -1358,12 +1280,6 @@ export default [
     target: /^#mode-checks table\.table/,
     pages: ['/pages/color-modes.html'],
     reason: 'two-dimensional content: the check tables, which WCAG 1.4.10 lets scroll both ways'
-  },
-  {
-    rule: 'reflow',
-    target: /^#case-responsive div\.col-12/,
-    pages: ['/pages/grid-only.html'],
-    issue: 238
   },
   {
     rule: 'resize-text',
@@ -1400,15 +1316,16 @@ export default [
     target: /span\.combobox-value/,
     pages: [
       '/screens/cards.html',
-      '/screens/dashboard.html'
+      '/screens/dashboard.html',
+      '/screens/playground.html'
     ],
-    reason: 'a combobox shows its value on one line, like a native select, so letter spacing cuts a value as long as the control (#6 covers the missing ellipsis)'
+    reason: 'a combobox shows its value on one line with an ellipsis, like a native select, so letter spacing cuts a value as long as the control'
   },
   {
     rule: 'resize-text',
     target: /span\.combobox-value/,
     pages: ['/screens/cards.html'],
-    reason: 'a combobox shows its value on one line, like a native select, so at 200% text it cuts a value as long as the control (#6 covers the missing ellipsis)'
+    reason: 'a combobox shows its value on one line with an ellipsis, like a native select, so at 200% text it cuts a value as long as the control'
   },
   {
     rule: 'resize-text',

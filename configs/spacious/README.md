@@ -14,12 +14,11 @@ Category: layout
 
 ## Pages to check
 
-- [Chips](../../kitchen-sink/forms-chips.html), the known gap below
+- [Combobox chips](../../kitchen-sink/forms-combobox.html#multiple-selections-as-chips), whose field follows `--btn-input-*`
 - [Form control](../../kitchen-sink/forms-form-control.html), [Input group](../../kitchen-sink/forms-input-group.html), [Button](../../kitchen-sink/components-button.html) and [Pagination](../../kitchen-sink/components-pagination.html)
 - [Checkbox](../../kitchen-sink/forms-checkbox.html) and [Field](../../kitchen-sink/forms-field.html), where controls line up with larger labels
 - [Marketing: product](../../pages/marketing-product.html) and [Dashboard](../../pages/dashboard.html), for the wider gutters on a full page
 
 ## Known gaps
 
-- [#178](https://github.com/julien-deramond/bootstrap-test-playground/issues/178): the chip input stays 54px tall with 28px chips.
 - [#262](https://github.com/julien-deramond/bootstrap-test-playground/issues/262): the stepper's *Overflow* example scrolls at 1280px, and its `.stepper-overflow` can't be reached from the keyboard.

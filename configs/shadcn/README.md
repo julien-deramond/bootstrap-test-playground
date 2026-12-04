@@ -20,6 +20,5 @@ Everything is Bootstrap configuration in `main.scss` (`$theme-colors`, `$theme-b
 
 ## Known gaps
 
-- [#4](https://github.com/julien-deramond/bootstrap-test-playground/issues/4): the checkbox ignores `--check-border-radius`, so `_custom.scss` sets its radius again.
 - No token places the focus ring outside the border: `_custom.scss` sets `--focus-ring-offset: 0` on buttons, checks, radios and form controls.
 - No token adds a shadow to solid and outline buttons, or makes a hover lighten rather than darken.

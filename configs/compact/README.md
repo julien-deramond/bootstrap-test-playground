@@ -13,11 +13,7 @@ Category: layout
 
 ## Pages to check
 
-- [Chips](../../kitchen-sink/forms-chips.html), the known gap below
+- [Combobox chips](../../kitchen-sink/forms-combobox.html#multiple-selections-as-chips), whose field follows `--btn-input-*`
 - [Form control](../../kitchen-sink/forms-form-control.html), [Input group](../../kitchen-sink/forms-input-group.html), [Button](../../kitchen-sink/components-button.html) and [Pagination](../../kitchen-sink/components-pagination.html)
 - [Form adorn](../../kitchen-sink/forms-form-adorn.html), [Combobox](../../kitchen-sink/forms-combobox.html) and [Datepicker](../../kitchen-sink/forms-datepicker.html), whose icons and toggles sit inside the control
 - [Dashboard](../../pages/dashboard.html) and [Checkout](../../pages/checkout.html), for density on a full page
-
-## Known gaps
-
-- [#178](https://github.com/julien-deramond/bootstrap-test-playground/issues/178): the chip input stays 54px tall with 28px chips.

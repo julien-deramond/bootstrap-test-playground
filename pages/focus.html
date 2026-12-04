@@ -6,7 +6,7 @@
     <title>Focus rings</title>
     <meta
       name="description"
-      content="Focus rings: every focusable component (buttons of every variant, links, form controls, checks, radios, switches, range, OTP, chips, chip input, nav links, menu items, list group actions, pagination, accordion, close button, carousel controls and indicators, card with a stretched link) on bg-body, bg-1, bg-2, bg-3 and every theme's solid background, for every theme color, to check each ring's contrast when focused."
+      content="Focus rings: every focusable component (buttons of every variant, links, form controls, checks, radios, switches, range, OTP, chips, chip field, nav links, menu items, list group actions, pagination, accordion, close button, carousel controls and indicators, card with a stretched link) on bg-body, bg-1, bg-2, bg-3 and every theme's solid background, for every theme color, to check each ring's contrast when focused."
     />
     <meta name="playground-tags" content="components, forms, a11y" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -53,8 +53,7 @@
         <p class="fg-2">
           A ring passes when the pixels it changes contrast at least 3:1 with what was there before focus, over at least
           the area of a 2px perimeter of the component (WCAG 2.4.13). See
-          <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/105">#105</a>, and
-          <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/7">#7</a> for chips.
+          <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/105">#105</a>.
         </p>
       </header>
 
@@ -187,9 +186,9 @@
               </svg>
             </button>
           </span>
-          <div class="chip-input" data-bs-chips data-focus="chip-input">
-            <span class="chip" data-focus="chip-input-chip">Chip</span>
-            <input type="text" class="form-ghost" aria-label="Add a chip" data-focus-target />
+          <div class="combobox-control" data-focus="combobox-control">
+            <span class="chip" tabindex="0" data-focus="combobox-control-chip">Chip</span>
+            <input type="text" class="form-ghost combobox-input" aria-label="Add a chip" data-focus-target />
           </div>
         </div>
         <div>
@@ -323,16 +322,16 @@
           <div class="menu show position-static">
             <a class="menu-item" href="#" data-focus-theme data-focus="menu-item">Menu item</a>
           </div>
-          <div class="chip-input" data-bs-chips data-focus-theme data-focus="chip-input">
-            <span class="chip" data-focus="chip-input-chip">Chip</span>
-            <input type="text" class="form-ghost" aria-label="Add a chip" data-focus-target />
+          <div class="combobox-control" data-focus-theme data-focus="combobox-control">
+            <span class="chip" tabindex="0" data-focus="combobox-control-chip">Chip</span>
+            <input type="text" class="form-ghost combobox-input" aria-label="Add a chip" data-focus-target />
           </div>
         </div>
       </template>
     </main>
 
     <!-- A classic script, so the surfaces are filled while the page parses,
-         before Bootstrap's DOMContentLoaded sets up the chips and OTP inputs. -->
+         before Bootstrap's DOMContentLoaded sets up the OTP inputs. -->
     <script>
       const THEMES = ['primary', 'accent', 'success', 'danger', 'warning', 'info', 'inverse', 'secondary']
       const components = document.getElementById('focus-components')
