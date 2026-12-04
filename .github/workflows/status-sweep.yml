@@ -3,9 +3,10 @@ name: Status sweep
 # Every Monday: the status sweep of "Upstream issue tracking" in CLAUDE.md,
 # with `npm run status-sweep -- --apply`. An `upstream-reported` issue fixed on
 # main moves to `upstream-fixed` and is closed; an `upstream` issue that a
-# twbs/bootstrap item links to moves to `upstream-reported`. Possible matches
-# and closed-without-a-fix items get a comment for a human. Each reproduction's
-# `data-status` follows its tracking issue's label: the pages that changed go
+# twbs/bootstrap item links to moves to `upstream-reported`. Possible matches,
+# closed-without-a-fix items and pull requests that mention an issue without a
+# closing keyword ("Addresses the … portions of") get a comment for a human.
+# Each reproduction's `data-status` follows its tracking issue's label: the pages that changed go
 # in one pull request (branch status-sweep/pages), opened with CANARY_TOKEN
 # like the canary's, so its checks run. The job summary lists what it did. API
 # calls only: no npm install, no browser.
