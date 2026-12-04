@@ -64,7 +64,7 @@
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",
     "bootstrap": "github:twbs/bootstrap#main",
-    "vanilla-calendar-pro": "^3.4.0"
+    "vanilla-calendar-pro": "^3.4.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
