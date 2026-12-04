@@ -594,7 +594,9 @@ export default [
       '/kitchen-sink/components-tooltip.html',
       '/kitchen-sink/forms-combobox.html',
       '/kitchen-sink/forms-datepicker.html',
+      '/kitchen-sink/forms-field.html',
       '/kitchen-sink/forms-password-strength.html',
+      '/pages/js-api.html',
       '/screens/cards.html',
       '/screens/dashboard.html',
       '/screens/playground.html',
@@ -650,7 +652,9 @@ export default [
       '/kitchen-sink/components-tooltip.html',
       '/kitchen-sink/forms-combobox.html',
       '/kitchen-sink/forms-datepicker.html',
+      '/kitchen-sink/forms-field.html',
       '/kitchen-sink/forms-password-strength.html',
+      '/pages/js-api.html',
       '/screens/cards.html',
       '/screens/dashboard.html',
       '/screens/playground.html',
@@ -935,9 +939,18 @@ export default [
     pages: [
       '/kitchen-sink/components-avatar.html',
       '/kitchen-sink/components-list-group.html',
+      '/pages/focus.html',
       '/pages/states.html'
     ],
     reason: 'shadcn config: shadcn/ui\'s own neutral and destructive colors, under 4.5:1 in these pairings'
+  },
+  {
+    rule: 'color-contrast',
+    target: /\.chip\[data-focus="combobox-control-chip-danger"\]$/,
+    themes: ['dark'],
+    configs: ['shadcn'],
+    pages: ['/pages/focus.html'],
+    reason: 'shadcn config: shadcn/ui\'s own destructive color, under 4.5:1 on the danger chip\'s background in dark'
   },
   {
     rule: 'target-size',
@@ -1316,8 +1329,7 @@ export default [
     target: /span\.combobox-value/,
     pages: [
       '/screens/cards.html',
-      '/screens/dashboard.html',
-      '/screens/playground.html'
+      '/screens/dashboard.html'
     ],
     reason: 'a combobox shows its value on one line with an ellipsis, like a native select, so letter spacing cuts a value as long as the control'
   },
