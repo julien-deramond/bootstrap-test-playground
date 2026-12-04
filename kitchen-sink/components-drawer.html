@@ -36,6 +36,7 @@
           <a href="/kitchen-sink/components-button.html">Button</a>
           <a href="/kitchen-sink/components-card.html">Cards</a>
           <a href="/kitchen-sink/components-carousel.html">Carousel</a>
+          <a href="/kitchen-sink/components-chips.html">Chips</a>
           <a href="/kitchen-sink/components-close-button.html">Close button</a>
           <a href="/kitchen-sink/components-collapse.html">Collapse</a>
           <a href="/kitchen-sink/components-dialog.html">Dialog</a>
@@ -59,7 +60,6 @@
         <p class="mb-1 fg-3">Forms</p>
         <p class="d-flex flex-wrap gap-2 mb-3">
           <a href="/kitchen-sink/forms-checkbox.html">Checkbox</a>
-          <a href="/kitchen-sink/forms-chips.html">Chips</a>
           <a href="/kitchen-sink/forms-combobox.html">Combobox</a>
           <a href="/kitchen-sink/forms-datepicker.html">Datepicker</a>
           <a href="/kitchen-sink/forms-field.html">Field</a>
@@ -99,7 +99,7 @@
       <div class="bd-kitchen-sink-section" role="group" aria-labelledby="drawer-components">
         <h2 class="h5" id="drawer-components" data-playground-chrome>Drawer components</h2>
         <div class="bd-example bd-example-drawer p-0 bg-1 overflow-hidden">
-          <dialog class="drawer drawer-start show" open tabindex="-1" id="drawer" aria-labelledby="drawerLabel">
+          <dialog class="drawer drawer-start show" open id="drawer" aria-labelledby="drawerLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="drawerLabel">Drawer</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -114,14 +114,11 @@
       <div class="bd-kitchen-sink-section" role="group" aria-labelledby="live-demo">
         <h2 class="h5" id="live-demo" data-playground-chrome>Live demo</h2>
         <div class="bd-example">
-          <a class="btn-solid theme-primary" data-bs-toggle="drawer" href="#drawerExample" role="button" aria-controls="drawerExample">
-            Link with href
-          </a>
           <button class="btn-solid theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#drawerExample" aria-controls="drawerExample">
-            Button with data-bs-target
+            Toggle drawer
           </button>
 
-          <dialog class="drawer drawer-start" tabindex="-1" id="drawerExample" aria-labelledby="drawerExampleLabel">
+          <dialog class="drawer drawer-start" id="drawerExample" aria-labelledby="drawerExampleLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="drawerExampleLabel">Drawer</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -152,7 +149,7 @@
             Open drawer
           </button>
 
-          <dialog class="drawer drawer-start" tabindex="-1" id="invokerDrawer" aria-labelledby="invokerDrawerLabel">
+          <dialog class="drawer drawer-start" id="invokerDrawer" aria-labelledby="invokerDrawerLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="invokerDrawerLabel">Invoker Commands</h5>
               <button type="button" class="btn-close" commandfor="invokerDrawer" command="close" aria-label="Close"></button>
@@ -169,7 +166,7 @@
         <div class="bd-example">
           <button class="btn-solid theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#drawerScrolling" aria-controls="drawerScrolling">Enable body scrolling</button>
 
-          <dialog class="drawer drawer-start" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1" id="drawerScrolling" aria-labelledby="drawerScrollingLabel">
+          <dialog class="drawer drawer-start" data-bs-scroll="true" data-bs-backdrop="false" id="drawerScrolling" aria-labelledby="drawerScrollingLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="drawerScrollingLabel">Drawer with body scrolling</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -186,7 +183,7 @@
         <div class="bd-example">
           <button class="btn-solid theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#drawerWithBothOptions" aria-controls="drawerWithBothOptions">Enable both scrolling & backdrop</button>
 
-          <dialog class="drawer drawer-start" data-bs-scroll="true" tabindex="-1" id="drawerWithBothOptions" aria-labelledby="drawerWithBothOptionsLabel">
+          <dialog class="drawer drawer-start" data-bs-scroll="true" id="drawerWithBothOptions" aria-labelledby="drawerWithBothOptionsLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="drawerWithBothOptionsLabel">Backdrop with scrolling</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -205,7 +202,7 @@
             Toggle static drawer
           </button>
 
-          <dialog class="drawer drawer-start" data-bs-backdrop="static" tabindex="-1" id="staticBackdrop" aria-labelledby="staticBackdropLabel">
+          <dialog class="drawer drawer-start" data-bs-backdrop="static" id="staticBackdrop" aria-labelledby="staticBackdropLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="staticBackdropLabel">Drawer</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -226,7 +223,7 @@
             Toggle instant drawer
           </button>
 
-          <dialog class="drawer drawer-start drawer-instant" tabindex="-1" id="instantDrawer" aria-labelledby="instantDrawerLabel">
+          <dialog class="drawer drawer-start drawer-instant" id="instantDrawer" aria-labelledby="instantDrawerLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="instantDrawerLabel">Instant drawer</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -241,7 +238,7 @@
       <div class="bd-kitchen-sink-section" role="group" aria-labelledby="dark-drawer">
         <h2 class="h5" id="dark-drawer" data-playground-chrome>Dark drawer</h2>
         <div class="bd-example bd-example-drawer p-0 bg-1 overflow-hidden">
-          <dialog class="drawer drawer-start show" open tabindex="-1" id="drawerDark" aria-labelledby="drawerDarkLabel" data-bs-theme="dark">
+          <dialog class="drawer drawer-start show" open id="drawerDark" aria-labelledby="drawerDarkLabel" data-bs-theme="dark">
             <div class="drawer-header">
               <h5 class="drawer-title" id="drawerDarkLabel">Drawer</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -260,7 +257,7 @@
             Toggle translucent drawer
           </button>
 
-          <dialog class="drawer drawer-start drawer-translucent" tabindex="-1" id="drawerTranslucent" aria-labelledby="drawerTranslucentLabel">
+          <dialog class="drawer drawer-start drawer-translucent" id="drawerTranslucent" aria-labelledby="drawerTranslucentLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="drawerTranslucentLabel">Translucent drawer</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -279,7 +276,7 @@
             Toggle sheet drawer
           </button>
 
-          <dialog class="drawer drawer-bottom drawer-sheet" tabindex="-1" id="drawerSheet" aria-labelledby="drawerSheetLabel">
+          <dialog class="drawer drawer-bottom drawer-sheet" id="drawerSheet" aria-labelledby="drawerSheetLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="drawerSheetLabel">Sheet drawer</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -298,7 +295,7 @@
 
           <div class="alert theme-info d-none lg:d-block mb-3"><p>Resize your browser to show the responsive drawer toggle.</p></div>
 
-          <dialog class="lg:drawer drawer-end" tabindex="-1" id="drawerResponsive" aria-labelledby="drawerResponsiveLabel">
+          <dialog class="lg:drawer drawer-end" id="drawerResponsive" aria-labelledby="drawerResponsiveLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="drawerResponsiveLabel">Responsive drawer</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -315,7 +312,7 @@
         <div class="bd-example">
           <button class="btn-solid theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#drawerTop" aria-controls="drawerTop">Toggle top drawer</button>
 
-          <dialog class="drawer drawer-top" tabindex="-1" id="drawerTop" aria-labelledby="drawerTopLabel">
+          <dialog class="drawer drawer-top" id="drawerTop" aria-labelledby="drawerTopLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="drawerTopLabel">Drawer top</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -332,7 +329,7 @@
         <div class="bd-example">
           <button class="btn-solid theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#drawerRight" aria-controls="drawerRight">Toggle right drawer</button>
 
-          <dialog class="drawer drawer-end" tabindex="-1" id="drawerRight" aria-labelledby="drawerRightLabel">
+          <dialog class="drawer drawer-end" id="drawerRight" aria-labelledby="drawerRightLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="drawerRightLabel">Drawer right</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -349,7 +346,7 @@
         <div class="bd-example">
           <button class="btn-solid theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#drawerBottom" aria-controls="drawerBottom">Toggle bottom drawer</button>
 
-          <dialog class="drawer drawer-bottom" tabindex="-1" id="drawerBottom" aria-labelledby="drawerBottomLabel">
+          <dialog class="drawer drawer-bottom" id="drawerBottom" aria-labelledby="drawerBottomLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="drawerBottomLabel">Drawer bottom</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -366,7 +363,7 @@
         <div class="bd-example">
           <button class="btn-solid theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#drawerFullscreen" aria-controls="drawerFullscreen">Toggle fullscreen drawer</button>
 
-          <dialog class="drawer drawer-fullscreen" tabindex="-1" id="drawerFullscreen" aria-labelledby="drawerFullscreenLabel">
+          <dialog class="drawer drawer-fullscreen" id="drawerFullscreen" aria-labelledby="drawerFullscreenLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="drawerFullscreenLabel">Fullscreen drawer</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -381,7 +378,7 @@
       <div class="bd-kitchen-sink-section" role="group" aria-labelledby="footer">
         <h2 class="h5" id="footer" data-playground-chrome>Footer</h2>
         <div class="bd-example bd-example-drawer p-0 bg-1 overflow-hidden">
-          <dialog class="drawer drawer-start show" open tabindex="-1" id="drawerFooter" aria-labelledby="drawerFooterLabel">
+          <dialog class="drawer drawer-start show" open id="drawerFooter" aria-labelledby="drawerFooterLabel">
             <div class="drawer-header">
               <h5 class="drawer-title" id="drawerFooterLabel">Drawer with footer</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>

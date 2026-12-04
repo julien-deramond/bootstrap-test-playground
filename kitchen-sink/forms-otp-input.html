@@ -36,6 +36,7 @@
           <a href="/kitchen-sink/components-button.html">Button</a>
           <a href="/kitchen-sink/components-card.html">Cards</a>
           <a href="/kitchen-sink/components-carousel.html">Carousel</a>
+          <a href="/kitchen-sink/components-chips.html">Chips</a>
           <a href="/kitchen-sink/components-close-button.html">Close button</a>
           <a href="/kitchen-sink/components-collapse.html">Collapse</a>
           <a href="/kitchen-sink/components-dialog.html">Dialog</a>
@@ -59,7 +60,6 @@
         <p class="mb-1 fg-3">Forms</p>
         <p class="d-flex flex-wrap gap-2 mb-3">
           <a href="/kitchen-sink/forms-checkbox.html">Checkbox</a>
-          <a href="/kitchen-sink/forms-chips.html">Chips</a>
           <a href="/kitchen-sink/forms-combobox.html">Combobox</a>
           <a href="/kitchen-sink/forms-datepicker.html">Datepicker</a>
           <a href="/kitchen-sink/forms-field.html">Field</a>
@@ -84,11 +84,11 @@
           <a href="#connected-inputs">Connected inputs</a>
           <a href="#four-digit-pin">Four-digit PIN</a>
           <a href="#with-separator">With separator</a>
-          <a href="#sizes">Sizes</a>
-          <a href="#alphanumeric-and-masking">Alphanumeric and masking</a>
+          <a href="#alphanumeric-codes">Alphanumeric codes</a>
+          <a href="#masking">Masking</a>
           <a href="#disabled">Disabled</a>
           <a href="#validation">Validation</a>
-          <a href="#with-form-label">With form label</a>
+          <a href="#with-a-form-label">With a form label</a>
         </p>
       </nav>
 
@@ -96,7 +96,7 @@
         <h2 class="h5" id="how-it-works" data-playground-chrome>How it works</h2>
         <div class="bd-example">
           <div class="otp" data-bs-otp>
-            <input type="text" class="otp-input" maxlength="6" aria-label="Verification code">
+            <input type="text" class="otp-input" maxlength="6" inputmode="numeric" autocomplete="one-time-code" aria-label="Verification code">
           </div>
         </div>
       </div>
@@ -122,30 +122,24 @@
       <div class="bd-kitchen-sink-section" role="group" aria-labelledby="with-separator">
         <h2 class="h5" id="with-separator" data-playground-chrome>With separator</h2>
         <div class="bd-example">
-          <div class="otp" data-bs-otp data-bs-groups="[3,3]">
+          <div class="otp otp-connected" data-bs-otp data-bs-groups="[3,3]">
             <input type="text" class="otp-input" maxlength="6" aria-label="Verification code">
           </div>
         </div>
       </div>
 
-      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="sizes">
-        <h2 class="h5" id="sizes" data-playground-chrome>Sizes</h2>
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="alphanumeric-codes">
+        <h2 class="h5" id="alphanumeric-codes" data-playground-chrome>Alphanumeric codes</h2>
         <div class="bd-example">
-          <div class="otp otp-sm mb-3" data-bs-otp>
-            <input type="text" class="otp-input" maxlength="6" aria-label="Small verification code">
-          </div>
-          <div class="otp otp-lg" data-bs-otp>
-            <input type="text" class="otp-input" maxlength="6" aria-label="Large verification code">
+          <div class="otp otp-connected" data-bs-otp data-bs-type="alphanumeric">
+            <input type="text" class="otp-input" maxlength="6" aria-label="Alphanumeric code">
           </div>
         </div>
       </div>
 
-      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="alphanumeric-and-masking">
-        <h2 class="h5" id="alphanumeric-and-masking" data-playground-chrome>Alphanumeric and masking</h2>
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="masking">
+        <h2 class="h5" id="masking" data-playground-chrome>Masking</h2>
         <div class="bd-example">
-          <div class="otp otp-connected mb-3" data-bs-otp data-bs-type="alphanumeric">
-            <input type="text" class="otp-input" maxlength="6" aria-label="Alphanumeric code">
-          </div>
           <div class="otp otp-connected" data-bs-otp data-bs-mask="true">
             <input type="text" class="otp-input" maxlength="6" aria-label="Masked code">
           </div>
@@ -168,18 +162,18 @@
             <input type="text" class="otp-input" maxlength="6" value="123456" aria-label="Verification code">
           </div>
           <div class="otp otp-connected is-invalid" data-bs-otp>
-            <input type="text" class="otp-input" maxlength="6" value="123" aria-label="Verification code">
+            <input type="text" class="otp-input" maxlength="6" value="123" aria-label="Verification code" aria-invalid="true">
           </div>
         </div>
       </div>
 
-      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="with-form-label">
-        <h2 class="h5" id="with-form-label" data-playground-chrome>With form label</h2>
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="with-a-form-label">
+        <h2 class="h5" id="with-a-form-label" data-playground-chrome>With a form label</h2>
         <div class="bd-example">
           <div class="vstack gap-2">
             <label class="form-label" for="otpCode">Verification code</label>
             <div class="otp" data-bs-otp>
-              <input type="text" class="otp-input" id="otpCode" maxlength="6" aria-describedby="otpHelp">
+              <input type="text" class="otp-input" id="otpCode" name="code" placeholder="000000" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" autocomplete="one-time-code" aria-describedby="otpHelp" required>
             </div>
             <div id="otpHelp" class="form-text">Enter the 6-digit code sent to your phone.</div>
           </div>

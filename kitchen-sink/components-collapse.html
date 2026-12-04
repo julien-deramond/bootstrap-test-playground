@@ -36,6 +36,7 @@
           <a href="/kitchen-sink/components-button.html">Button</a>
           <a href="/kitchen-sink/components-card.html">Cards</a>
           <a href="/kitchen-sink/components-carousel.html">Carousel</a>
+          <a href="/kitchen-sink/components-chips.html">Chips</a>
           <a href="/kitchen-sink/components-close-button.html">Close button</a>
           <a href="/kitchen-sink/components-collapse.html" aria-current="page" class="fw-bold">Collapse</a>
           <a href="/kitchen-sink/components-dialog.html">Dialog</a>
@@ -59,7 +60,6 @@
         <p class="mb-1 fg-3">Forms</p>
         <p class="d-flex flex-wrap gap-2 mb-3">
           <a href="/kitchen-sink/forms-checkbox.html">Checkbox</a>
-          <a href="/kitchen-sink/forms-chips.html">Chips</a>
           <a href="/kitchen-sink/forms-combobox.html">Combobox</a>
           <a href="/kitchen-sink/forms-datepicker.html">Datepicker</a>
           <a href="/kitchen-sink/forms-field.html">Field</a>
@@ -83,6 +83,7 @@
           <a href="#example">Example</a>
           <a href="#horizontal">Horizontal</a>
           <a href="#multiple-toggles-and-targets">Multiple toggles and targets</a>
+          <a href="#hash-links">Hash links</a>
         </p>
       </nav>
 
@@ -145,6 +146,23 @@
                   Some placeholder content for the second collapse component of this multi-collapse example. This panel is hidden by default but revealed when the user activates the relevant trigger.
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bd-kitchen-sink-section" role="group" aria-labelledby="hash-links">
+        <h2 class="h5" id="hash-links" data-playground-chrome>Hash links</h2>
+        <div class="bd-example">
+          <p class="d-inline-flex gap-1">
+            <a class="btn-outline theme-primary" href="#collapseHashExample">Open via hash link</a>
+            <button class="btn-solid theme-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHashExample" aria-expanded="false" aria-controls="collapseHashExample">
+              Toggle
+            </button>
+          </p>
+          <div class="collapse" id="collapseHashExample" data-bs-hash>
+            <div class="card card-body">
+              <p>Some placeholder content for a hash-linked collapse. Visiting <code>#collapseHashExample</code> opens this panel and scrolls it into view.</p>
             </div>
           </div>
         </div>

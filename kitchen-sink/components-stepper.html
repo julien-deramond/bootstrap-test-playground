@@ -36,6 +36,7 @@
           <a href="/kitchen-sink/components-button.html">Button</a>
           <a href="/kitchen-sink/components-card.html">Cards</a>
           <a href="/kitchen-sink/components-carousel.html">Carousel</a>
+          <a href="/kitchen-sink/components-chips.html">Chips</a>
           <a href="/kitchen-sink/components-close-button.html">Close button</a>
           <a href="/kitchen-sink/components-collapse.html">Collapse</a>
           <a href="/kitchen-sink/components-dialog.html">Dialog</a>
@@ -59,7 +60,6 @@
         <p class="mb-1 fg-3">Forms</p>
         <p class="d-flex flex-wrap gap-2 mb-3">
           <a href="/kitchen-sink/forms-checkbox.html">Checkbox</a>
-          <a href="/kitchen-sink/forms-chips.html">Chips</a>
           <a href="/kitchen-sink/forms-combobox.html">Combobox</a>
           <a href="/kitchen-sink/forms-datepicker.html">Datepicker</a>
           <a href="/kitchen-sink/forms-field.html">Field</a>
@@ -105,7 +105,7 @@
       <div class="bd-kitchen-sink-section" role="group" aria-labelledby="gap">
         <h2 class="h5" id="gap" data-playground-chrome>Gap</h2>
         <div class="bd-example">
-          <ol class="stepper" style="--bs-stepper-gap: 3rem">
+          <ol class="stepper" style="--bs-stepper-gap: 3rem"><!-- [!code highlight] -->
             <li class="stepper-item active">Create account</li>
             <li class="stepper-item active">Confirm email</li>
             <li class="stepper-item">Update profile</li>
@@ -129,7 +129,7 @@
       <div class="bd-kitchen-sink-section" role="group" aria-labelledby="overflow">
         <h2 class="h5" id="overflow" data-playground-chrome>Overflow</h2>
         <div class="bd-example">
-          <div class="stepper-overflow">
+          <div class="stepper-overflow"><!-- [!code highlight] -->
             <ol class="stepper stepper-horizontal">
               <li class="stepper-item active">Create account</li>
               <li class="stepper-item active">Verify email address</li>
@@ -220,32 +220,36 @@
 
       <div class="bd-kitchen-sink-section" role="group" aria-labelledby="alignment-2">
         <h2 class="h5" id="alignment-2" data-playground-chrome>Alignment</h2>
-        <div class="bd-example text-center">
-          <ol class="stepper stepper-horizontal">
-            <li class="stepper-item active">Center stepper</li>
-            <li class="stepper-item active">Confirm email</li>
-            <li class="stepper-item">Update profile</li>
-            <li class="stepper-item">Finish</li>
-          </ol>
+        <div class="bd-example">
+          <div class="text-center"><!-- [!code highlight] -->
+            <ol class="stepper stepper-horizontal">
+              <li class="stepper-item active">Center stepper</li>
+              <li class="stepper-item active">Confirm email</li>
+              <li class="stepper-item">Update profile</li>
+              <li class="stepper-item">Finish</li>
+            </ol>
+          </div>
         </div>
       </div>
 
       <div class="bd-kitchen-sink-section" role="group" aria-labelledby="alignment-3">
         <h2 class="h5" id="alignment-3" data-playground-chrome>Alignment</h2>
-        <div class="bd-example text-end">
-          <ol class="stepper stepper-horizontal">
-            <li class="stepper-item active">End stepper</li>
-            <li class="stepper-item active">Confirm email</li>
-            <li class="stepper-item">Update profile</li>
-            <li class="stepper-item">Finish</li>
-          </ol>
+        <div class="bd-example">
+          <div class="text-end"><!-- [!code highlight] -->
+            <ol class="stepper stepper-horizontal">
+              <li class="stepper-item active">End stepper</li>
+              <li class="stepper-item active">Confirm email</li>
+              <li class="stepper-item">Update profile</li>
+              <li class="stepper-item">Finish</li>
+            </ol>
+          </div>
         </div>
       </div>
 
       <div class="bd-kitchen-sink-section" role="group" aria-labelledby="alignment-4">
         <h2 class="h5" id="alignment-4" data-playground-chrome>Alignment</h2>
         <div class="bd-example">
-          <ol class="stepper stepper-horizontal w-100">
+          <ol class="stepper stepper-horizontal w-100"><!-- [!code highlight] -->
             <li class="stepper-item active">Create account</li>
             <li class="stepper-item active">Confirm email</li>
             <li class="stepper-item">Update profile</li>
