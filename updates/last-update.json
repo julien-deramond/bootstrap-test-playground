@@ -1,15 +1,11 @@
 {
-  "date": "2026-12-05T14:18:52.529Z",
-  "from": "c9a2cbf109604d0c4e9b293b487d1d255b50ffa6",
-  "to": "36e9d48b0acabf91ed1415e9c669631b8d3e428c",
+  "date": "2026-12-07T18:33:06.966Z",
+  "from": "36e9d48b0acabf91ed1415e9c669631b8d3e428c",
+  "to": "ef50fe5b8495c3e8612eff0ac0812d58660d16cb",
   "commits": [
     {
-      "sha": "f190bfddd750c60989ba192d721632e3906f0703",
-      "subject": "Keep the carousel paused when a slide listener calls pause() (#43561)"
-    },
-    {
-      "sha": "36e9d48b0acabf91ed1415e9c669631b8d3e428c",
-      "subject": "Docs: Install the Bootstrap 6 prerelease in setup guides (#43568)"
+      "sha": "ef50fe5b8495c3e8612eff0ac0812d58660d16cb",
+      "subject": "Update the lockfile (#43588)"
     }
   ],
   "rendering": true,
