@@ -15,7 +15,10 @@
 // `reverse-order` in the Tab walk (tab-walk.spec.js). `dirs` limits an entry to
 // `ltr` or `rtl` (the Tab walk, and A11Y_DIRS for the page scan, the open
 // overlays and the focus rings); without it, an entry applies to both, so a
-// violation that happens in one direction only needs it.
+// violation that happens in one direction only needs it. `platforms` limits an
+// entry to some operating systems (`darwin`, `linux`, `win32`), for a
+// violation that only their fonts cause, like text a few pixels wider on macOS
+// than on the Linux runners CI uses.
 // Without `configs`, an entry is expected with the default config and allowed
 // with every other one; with it, it's expected with exactly those. An
 // element that violates the same rule with the default config, under an
@@ -1329,10 +1332,16 @@ export default [
     target: /span\.combobox-value/,
     pages: [
       '/screens/cards.html',
-      '/screens/dashboard.html',
-      '/screens/playground.html'
+      '/screens/dashboard.html'
     ],
     reason: 'a combobox shows its value on one line with an ellipsis, like a native select, so letter spacing cuts a value as long as the control'
+  },
+  {
+    rule: 'text-spacing',
+    target: /^#model span\.combobox-value$/,
+    pages: ['/screens/playground.html'],
+    platforms: ['darwin'],
+    reason: 'a combobox shows its value on one line with an ellipsis, like a native select: in macOS fonts, letter spacing makes `text-davinci-003` 153px wide, 3px more than the 200px settings column leaves it, while the Linux runners\' fonts keep it inside'
   },
   {
     rule: 'resize-text',
