@@ -30,7 +30,7 @@ import { fileURLToPath } from 'node:url'
 import {
   LABEL_STATUS, UPSTREAM_LABELS, listReproductions, needsRefs, readReproductionMeta, reportedRefs, syncReproduction
 } from './lib/repro-status.mjs'
-import { mentionOf } from './lib/mentions.mjs'
+import { defuseClosingKeywords, mentionOf } from './lib/mentions.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const UPSTREAM = 'twbs/bootstrap'
@@ -383,7 +383,7 @@ for (const name of listReproductions()) {
 
 // --- Report -------------------------------------------------------------------
 
-const report = [
+const report = defuseClosingKeywords([
   `## Status sweep${apply ? '' : ' (dry run)'}`,
   '',
   `${reported.length} \`upstream-reported\` and ${unreported.length} \`upstream\` issues; ${candidates.length} ${UPSTREAM} issues and pull requests updated since ${since}.`,
@@ -391,7 +391,7 @@ const report = [
   ...(done.length > 0 ? done : ['Nothing new.']),
   ...(notes.length > 0 ? ['', ...notes] : []),
   ...(synced.length > 0 ? ['', `Reproduction pages${apply ? ' updated' : ' to update'}, to follow their tracking issues:`, '', ...synced] : [])
-].join('\n')
+].join('\n'))
 console.log(report)
 // The workflow's pull request body, when pages changed.
 fs.mkdirSync(path.join(root, 'reports'), { recursive: true })
