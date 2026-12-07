@@ -1329,7 +1329,8 @@ export default [
     target: /span\.combobox-value/,
     pages: [
       '/screens/cards.html',
-      '/screens/dashboard.html'
+      '/screens/dashboard.html',
+      '/screens/playground.html'
     ],
     reason: 'a combobox shows its value on one line with an ellipsis, like a native select, so letter spacing cuts a value as long as the control'
   },
