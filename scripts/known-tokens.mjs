@@ -13,7 +13,7 @@
 export default [
   // Read without a fallback, never defined
 
-  { kind: 'undefined', issue: 9, tokens: ['--nav-link-font-weight'] },
+  { kind: 'undefined', issue: 521, tokens: ['--nav-link-font-weight'] },
   {
     kind: 'undefined', issue: 182, configs: ['brand'], tokens: ['--info-bg', '--info-fg-emphasis', '--secondary-fg']
   },
