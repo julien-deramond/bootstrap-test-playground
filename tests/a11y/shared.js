@@ -45,6 +45,10 @@ export const REFLOW_RULE = 'reflow'
 export const TEXT_SPACING_RULE = 'text-spacing'
 export const RESIZE_TEXT_RULE = 'resize-text'
 export const DIRS = ['ltr', 'rtl']
+// The operating systems an entry can name in `platforms`, as Node calls them:
+// fonts differ between macOS and the Linux runners, so text can fit on one and
+// not the other.
+export const PLATFORMS = ['darwin', 'linux', 'win32']
 
 // A comma-separated environment variable as a list.
 export const list = (name, fallback) => (process.env[name] || fallback).split(',').map(value => value.trim()).filter(Boolean)
@@ -64,8 +68,9 @@ export const dirSuffix = dir => dir === 'rtl' ? '-rtl' : ''
 // Every entry names the axe rule, the pages it happens on, and either the
 // tracking issue of an upstream bug or the reason it's intended, never both
 // (see "Upstream issue tracking" in CLAUDE.md). `configs` must name existing
-// configs, `state` can only be `open` or `best-practice`, and `dirs`, for any
-// rule, `ltr` or `rtl` (default: both).
+// configs, `state` can only be `open` or `best-practice`, `dirs`, for any
+// rule, `ltr` or `rtl` (default: both), and `platforms` operating systems from
+// PLATFORMS (default: all).
 for (const entry of knownIssues) {
   if (!entry.rule || !entry.pages?.length || Boolean(entry.issue) === Boolean(entry.reason)) {
     throw new Error(`tests/a11y/known-issues.js: each entry needs a \`rule\`, \`pages\` and either an \`issue\` or a \`reason\` (${entry.rule})`)
@@ -82,6 +87,10 @@ for (const entry of knownIssues) {
 
   if (entry.dirs !== undefined && (!entry.dirs.length || entry.dirs.some(dir => !DIRS.includes(dir)))) {
     throw new Error(`tests/a11y/known-issues.js: \`dirs\` lists 'ltr' or 'rtl' (${entry.rule}: ${entry.dirs})`)
+  }
+
+  if (entry.platforms !== undefined && (!entry.platforms.length || entry.platforms.some(platform => !PLATFORMS.includes(platform)))) {
+    throw new Error(`tests/a11y/known-issues.js: \`platforms\` lists ${PLATFORMS.map(platform => `'${platform}'`).join(', ')} (${entry.rule}: ${entry.platforms})`)
   }
 }
 
@@ -102,7 +111,9 @@ export const matches = (entry, node) => entry.rule === node.rule &&
 // (`obscured`), a TAB_RULES entry to the Tab walk (`tab`), a REFLOW_RULE,
 // TEXT_SPACING_RULE or RESIZE_TEXT_RULE entry to the reflow check (`reflow`),
 // the others to the page's. `dir` picks the entries whose `dirs` include the
-// scan's direction; an entry without `dirs` applies to both.
+// scan's direction; an entry without `dirs` applies to both. An entry with
+// `platforms` only applies on those operating systems, so it's neither
+// allowed nor expected on the others.
 const appliesTo = (entry, config) => !entry.configs || entry.configs.includes(config)
 export const expectedWith = (entry, config) => entry.configs ? entry.configs.includes(config) : config === 'default'
 const scanOf = entry => ({
@@ -110,7 +121,8 @@ const scanOf = entry => ({
 })[entry.rule] ?? (TAB_RULES.includes(entry.rule) ? 'tab' : entry.state ?? 'closed')
 
 export const knownOn = (url, theme, config, state = 'closed', dir) => knownIssues.filter(entry => entry.pages.includes(url) &&
-  scanOf(entry) === state && appliesTo(entry, config) && (!entry.themes || entry.themes.includes(theme)) && (!entry.dirs || !dir || entry.dirs.includes(dir)))
+  scanOf(entry) === state && appliesTo(entry, config) && (!entry.themes || entry.themes.includes(theme)) && (!entry.dirs || !dir || entry.dirs.includes(dir)) &&
+  (!entry.platforms || entry.platforms.includes(process.platform)))
 
 // Loads a page with a config and theme, ready to scan. `extra` adds URL
 // parameters, like `dir: 'rtl'`.
