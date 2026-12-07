@@ -86,6 +86,11 @@ jobs:
     if: ${{ github.event.action == 'labeled' && contains(fromJSON('["update-baselines", "update-all-baselines"]'), github.event.label.name) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    # GitHub can record a label twice, which starts two runs. They go one after
+    # the other, and a run that is pushing is never cancelled.
+    concurrency:
+      group: visual-update-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
     permissions:
       actions: write
       contents: write
@@ -171,12 +176,26 @@ jobs:
             esac
           }
 
+          # True when the branch only moved because an earlier run of this job
+          # pushed baselines on top of the commit this run recorded from: every
+          # commit since then is github-actions[bot]'s and the branch is ahead.
+          # A commit by anyone else is a real move.
+          earlier_run_pushed() {
+            local result
+            result=$(gh api "repos/$GITHUB_REPOSITORY/compare/$recorded_from...$BRANCH" --jq '[.status, ([.commits[].author.login] | unique | join(","))] | join(" ")') || return 1
+            [ "$result" = "ahead github-actions[bot]" ]
+          }
+
           check_state
           status=0
           sha=$(node scripts/commit-via-api.mjs "$BRANCH" "$recorded_from" "$message") || status=$?
           if [ "$status" -ne 0 ]; then
             check_state
             if [ "$status" -eq 2 ]; then
+              if earlier_run_pushed; then
+                echo "An earlier run already pushed baselines to \`$BRANCH\` for this commit: nothing to do."
+                exit 0
+              fi
               fail "\`$BRANCH\` moved while the baselines were being recorded. Add the \`$LABEL\` label again to record them from its new commit."
             fi
             fail "GitHub refused the commit with the new baselines. This run's *visual-baselines* artifact holds them."
