@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>pg-146: $enable-reduced-motion: false leaves four prefers-reduced-motion queries</title>
+    <title>pg-146: $enable-reduced-motion: false leaves five prefers-reduced-motion queries</title>
     <!-- Shown and searched on the home page: one line about the bug, and the
          components involved (comma-separated). -->
-    <meta name="description" content="With $enable-reduced-motion: false, the accordion, collapse and carousel still hard-code a prefers-reduced-motion: no-preference query.">
-    <meta name="playground-tags" content="accordion, collapse, carousel, motion, accessibility">
+    <meta name="description" content="With $enable-reduced-motion: false, the accordion, collapse, carousel and OTP input still hard-code a prefers-reduced-motion: no-preference query.">
+    <meta name="playground-tags" content="accordion, collapse, carousel, otp-input, motion, accessibility">
     <!-- The header reads these two. playground-upstream: the upstream issue or
          pull request (`twbs/bootstrap#42754`, empty until there is one), with
          `data-status` following the tracking issue's label: `unreported`
@@ -68,7 +68,7 @@
           <div class="md:col-6">
             <div class="h-100 p-3 border rounded border-danger">
               <h3 class="h6">Actual</h3>
-              <p>Four queries remain, all <code>no-preference</code>: the accordion's and collapse's <code>interpolate-size: allow-keywords</code>, the carousel's <code>scroll-behavior: smooth</code> and its autoplay progress indicator.</p>
+              <p>Five queries remain, all <code>no-preference</code>: the accordion's and collapse's <code>interpolate-size: allow-keywords</code>, the carousel's <code>scroll-behavior: smooth</code> and its autoplay progress indicator, and the OTP input's blinking caret.</p>
               <p class="mb-0">Found here: <code id="measured">…</code></p>
             </div>
           </div>
