@@ -2,7 +2,7 @@
 // sweep only closes the issue on a real fix (scripts/lib/mentions.mjs).
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
-import { mentionOf } from '../lib/mentions.mjs'
+import { defuseClosingKeywords, mentionOf } from '../lib/mentions.mjs'
 
 const repo = 'julien-deramond/bootstrap-test-playground'
 
@@ -66,5 +66,27 @@ describe('mentionOf', () => {
     assert.equal(mentionOf('Fixes #9.', repo, 9), null, 'a twbs/bootstrap issue')
     assert.equal(mentionOf(`Fixes ${repo}#90.`, repo, 9), null)
     assert.equal(mentionOf(null, repo, 9), null)
+  })
+})
+
+describe('defuseClosingKeywords', () => {
+  const report = [
+    'The weekly status sweep closed #9, #173 and #177.',
+    `- #9 linked from twbs/bootstrap#43305 (Fixes #43126: Range), closed ${repo}#173`,
+    '- Resolves: #5, fixed twbs/bootstrap#7, closes https://github.com/twbs/bootstrap/issues/8',
+    '- #9 fixed upstream in twbs/bootstrap#43305 (pull request), closed without a fix'
+  ].join('\n')
+  const out = defuseClosingKeywords(report)
+
+  test('no closing keyword leads to a reference', () => {
+    assert.doesNotMatch(out, /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+(?:[\w.-]+\/[\w.-]+)?#\d+/i)
+    assert.doesNotMatch(out, /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+https:\/\/github\.com/i)
+  })
+
+  test('the references and the other words stay', () => {
+    assert.match(out, /closed issue #9, #173 and #177/)
+    assert.match(out, /fixed upstream in twbs\/bootstrap#43305/)
+    assert.match(out, /closed without a fix/)
+    assert.equal(defuseClosingKeywords('Nothing new.'), 'Nothing new.')
   })
 })

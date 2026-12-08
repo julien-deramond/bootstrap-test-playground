@@ -44,3 +44,13 @@ export function mentionOf(text, repo, number) {
 
   return found
 }
+
+// Text the sweep writes into a pull request description or a comment: GitHub
+// reads "closed #9" as a closing keyword and closes #9 when the pull request
+// merges (#514 closed #9, #173 and #177). Words like these can come from an
+// upstream title the report quotes, so every closing keyword that leads to a
+// reference gets "issue" between them: "closed issue #9" closes nothing.
+export function defuseClosingKeywords(text) {
+  const reference = String.raw`(?:[\w.-]+/[\w.-]+)?#\d+|https://github\.com/\S+/(?:issues|pull)/\d+`
+  return text.replaceAll(new RegExp(String.raw`\b(${CLOSING}):?(\s+)(?=${reference})`, 'gi'), '$1 issue ')
+}
