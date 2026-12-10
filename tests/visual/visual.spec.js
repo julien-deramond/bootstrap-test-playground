@@ -33,7 +33,9 @@ for (const variant of VARIANTS) {
           // DOM, out of reach of Playwright's `animations: 'disabled'`, so no
           // two screenshots match. Its track keeps its space and goes blank.
           await page.addStyleTag({ content: 'progress:indeterminate { visibility: hidden; }' })
-          await expect.soft(page).toHaveScreenshot(baseline([...name, 'page.png']), { fullPage: true })
+          // A long page (the forms matrix) takes WebKit more than the default
+          // 5 s to capture on a CI runner.
+          await expect.soft(page).toHaveScreenshot(baseline([...name, 'page.png']), { fullPage: true, timeout: 20_000 })
         }
       })
     }
