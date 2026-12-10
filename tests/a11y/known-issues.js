@@ -88,6 +88,7 @@ export default [
       '/kitchen-sink/forms-field.html',
       '/kitchen-sink/forms-validation.html',
       '/pages/focus.html',
+      '/pages/forms-matrix.html',
       '/pages/states.html'
     ],
     issue: 183
@@ -1135,6 +1136,12 @@ export default [
     pages: ['/kitchen-sink/forms-datepicker.html'],
     reason: 'not a trap: an input datepicker that opens on focus puts its popup\'s five controls after the input in the Tab order, so the 11 on the docs page add 55 stops, and Tab still leaves the page'
   },
+  {
+    rule: 'keyboard-trap',
+    target: /^#m-|\.vc-/,
+    pages: ['/pages/forms-matrix.html'],
+    reason: 'not a trap: every input datepicker that opens on focus puts its popup\'s controls after the input in the Tab order, so the matrix\'s datepicker cells add stops, and Tab still leaves the page'
+  },
   // The pairing contrast check (contrast.spec.js): `target` matches the
   // pairing or component as pages/contrast.html names them (`primary fg on
   // bg-subtle`, `btn-solid primary`), `themes` its color modes.
@@ -1307,6 +1314,18 @@ export default [
     target: /table\.pg-states$/,
     pages: ['/pages/states.html'],
     reason: 'two-dimensional content: the state matrices are tables, which WCAG 1.4.10 lets scroll both ways'
+  },
+  {
+    rule: 'reflow',
+    target: /table\.pg-matrix$/,
+    pages: ['/pages/forms-matrix.html'],
+    reason: 'two-dimensional content: the forms matrix is a set of tables, which WCAG 1.4.10 lets scroll both ways'
+  },
+  {
+    rule: 'resize-text',
+    target: /table\.pg-matrix$/,
+    pages: ['/pages/forms-matrix.html'],
+    reason: 'two-dimensional content: the forms matrix is a set of tables, which WCAG 1.4.10 lets scroll both ways'
   },
   {
     rule: 'reflow',
