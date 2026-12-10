@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stress test: long and unusual text</title>
+    <meta
+      name="description"
+      content="Stress test for text: buttons, badges, chips, nav links, menu items, list group items, breadcrumbs, pagination, cards, alerts, toasts, tooltips, form labels, select options and combobox values filled with a 60-character unbroken word, a 300-character sentence, Japanese without spaces, Arabic, mixed bidirectional text, emoji only and no content, to find where wrapping, truncation, fixed heights and nowrap break."
+    />
+    <meta name="playground-tags" content="components, forms, stress, i18n, rtl" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <style>
+      .pg-stress-cases {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+        gap: 1.5rem 1rem;
+      }
+
+      .pg-stress-case {
+        padding: 0.75rem;
+        border: 1px dashed var(--bs-border-color);
+        border-radius: 0.5rem;
+      }
+
+      .pg-stress-name {
+        margin-bottom: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--bs-fg-3);
+      }
+
+      /* The tooltip is shown in place: the script that opens a real one
+         positions it with the viewport as its frame. */
+      .pg-stress-tooltip {
+        opacity: var(--bs-tooltip-opacity);
+      }
+    </style>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <main class="container py-5">
+      <header class="mb-5" data-playground-chrome>
+        <p class="mb-2"><a href="/">Playground</a> / Pages</p>
+        <h1>Stress test: long and unusual text</h1>
+        <p class="fs-lg fg-2">
+          Docs examples use short English labels. Real content has 60-letter German compounds, Japanese without spaces,
+          Arabic, emoji and empty states. Each section fills the same set of components with one kind of text, inside a
+          dashed cell the width of a phone, to show what overflows, gets clipped or keeps a fixed height. Overlays
+          (menus, toasts, tooltips) are shown in place. See
+          <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/69">#69</a>.
+        </p>
+        <p class="d-flex flex-wrap gap-2 mb-0">
+          <a href="#word">60-character unbroken word</a>
+          <a href="#sentence">300-character sentence</a>
+          <a href="#cjk">Japanese without spaces</a>
+          <a href="#arabic">Arabic</a>
+          <a href="#bidi">Mixed bidirectional text</a>
+          <a href="#emoji">Emoji only</a>
+          <a href="#empty">Empty content</a>
+        </p>
+      </header>
+
+      <section class="mb-5" aria-labelledby="word">
+        <h2 class="h5" id="word">60-character unbroken word</h2>
+        <p class="fg-2" data-playground-chrome>
+          One German compound of 60 letters, with no space or hyphen to break at.
+        </p>
+        <div class="pg-stress-cases" lang="de" dir="ltr">
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Button</p>
+            <button type="button" class="btn-solid theme-primary">
+              Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei
+            </button>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Badge</p>
+            <span class="badge theme-primary">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</span>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Chip</p>
+            <span class="chip">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</span>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Nav link</p>
+            <ul class="nav">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#"
+                  >Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</a>
+              </li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Menu item</p>
+            <div class="menu show position-static">
+              <a class="menu-item" href="#">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</a
+              ><a class="menu-item" href="#">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</a>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>List group item</p>
+            <ul class="list-group">
+              <li class="list-group-item">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</li>
+              <li class="list-group-item">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Breadcrumb</p>
+            <nav aria-label="word breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                  <a class="breadcrumb-link" href="#">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</a>
+                </li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item">
+                  <a class="breadcrumb-link" href="#">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</a>
+                </li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item" aria-current="page">
+                  <a class="breadcrumb-link active" href="#"
+                    >Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</a
+                  >
+                </li>
+              </ol>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Pagination</p>
+            <nav aria-label="word pagination">
+              <ul class="pagination">
+                <li class="page-item">
+                  <a class="page-link" href="#">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Card</p>
+            <section class="card" aria-labelledby="word-card-title">
+              <div class="card-body">
+                <h4 class="card-title" id="word-card-title">
+                  Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei
+                </h4>
+                <p class="card-text">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</p>
+                <a href="#" class="btn-solid theme-primary"
+                  >Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</a
+                >
+              </div>
+            </section>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Alert</p>
+            <div class="alert theme-primary" role="alert">
+              <p>Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</p>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Toast</p>
+            <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+              <div class="toast-header">
+                <strong class="me-auto">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</strong
+                ><button type="button" class="btn-close" aria-label="Close"></button>
+              </div>
+              <div class="toast-body">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Tooltip</p>
+            <div class="tooltip tooltip-instant show pg-stress-tooltip" role="tooltip">
+              <div class="tooltip-inner">Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Form label and field</p>
+            <div class="form-field">
+              <label class="form-label" for="word-input"
+                >Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</label
+              ><input
+                class="form-control"
+                id="word-input"
+                type="text"
+                placeholder="Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei"
+              />
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Select options</p>
+            <label class="form-label" for="word-select">Select</label
+            ><select class="form-control" id="word-select">
+              <option>Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</option>
+              <option>Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</option>
+            </select>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Combobox value</p>
+            <div class="form-field">
+              <span class="form-label" id="word-combo-label">Combobox</span
+              ><button
+                class="form-control combobox-toggle"
+                type="button"
+                data-bs-toggle="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="word-combo-options"
+                aria-labelledby="word-combo-label word-combo-value"
+                data-bs-name="word-combo"
+              >
+                <span class="combobox-value" id="word-combo-value"
+                  >Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei</span
+                ><svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z"
+                    fill="currentcolor"
+                  />
+                </svg>
+              </button>
+              <div class="menu" id="word-combo-options" role="listbox" aria-label="word options">
+                <button class="menu-item selected" type="button" data-bs-value="1" aria-selected="true" role="option">
+                  Donaudampfschifffahrtsgesellschaftskapitaenspatentinhaberei
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mb-5" aria-labelledby="sentence">
+        <h2 class="h5" id="sentence">300-character sentence</h2>
+        <p class="fg-2" data-playground-chrome>Ordinary English words, so the text can wrap at spaces.</p>
+        <div class="pg-stress-cases" lang="en" dir="ltr">
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Button</p>
+            <button type="button" class="btn-solid theme-primary">
+              The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+              morning to discuss the budget for the coming year, the plan for the new office, the schedule of the spring
+              conference and a long list of other items nobody had expected to raise, finally adjourned for lunch.
+            </button>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Badge</p>
+            <span class="badge theme-primary"
+              >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+              morning to discuss the budget for the coming year, the plan for the new office, the schedule of the spring
+              conference and a long list of other items nobody had expected to raise, finally adjourned for lunch.</span
+            >
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Chip</p>
+            <span class="chip"
+              >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+              morning to discuss the budget for the coming year, the plan for the new office, the schedule of the spring
+              conference and a long list of other items nobody had expected to raise, finally adjourned for lunch.</span
+            >
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Nav link</p>
+            <ul class="nav">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#"
+                  >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                  morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                  spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                  lunch.</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#"
+                  >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                  morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                  spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                  lunch.</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Menu item</p>
+            <div class="menu show position-static">
+              <a class="menu-item" href="#"
+                >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                lunch.</a
+              ><a class="menu-item" href="#"
+                >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                lunch.</a
+              >
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>List group item</p>
+            <ul class="list-group">
+              <li class="list-group-item">
+                The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                lunch.
+              </li>
+              <li class="list-group-item">
+                The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                lunch.
+              </li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Breadcrumb</p>
+            <nav aria-label="sentence breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                  <a class="breadcrumb-link" href="#"
+                    >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                    morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                    spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                    lunch.</a
+                  >
+                </li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item">
+                  <a class="breadcrumb-link" href="#"
+                    >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                    morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                    spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                    lunch.</a
+                  >
+                </li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item" aria-current="page">
+                  <a class="breadcrumb-link active" href="#"
+                    >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                    morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                    spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                    lunch.</a
+                  >
+                </li>
+              </ol>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Pagination</p>
+            <nav aria-label="sentence pagination">
+              <ul class="pagination">
+                <li class="page-item">
+                  <a class="page-link" href="#"
+                    >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                    morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                    spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                    lunch.</a
+                  >
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#"
+                    >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                    morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                    spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                    lunch.</a
+                  >
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#"
+                    >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                    morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                    spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                    lunch.</a
+                  >
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Card</p>
+            <section class="card" aria-labelledby="sentence-card-title">
+              <div class="card-body">
+                <h4 class="card-title" id="sentence-card-title">
+                  The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                  morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                  spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                  lunch.
+                </h4>
+                <p class="card-text">
+                  The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                  morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                  spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                  lunch.
+                </p>
+                <a href="#" class="btn-solid theme-primary"
+                  >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                  morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                  spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                  lunch.</a
+                >
+              </div>
+            </section>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Alert</p>
+            <div class="alert theme-primary" role="alert">
+              <p>
+                The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                lunch.
+              </p>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Toast</p>
+            <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+              <div class="toast-header">
+                <strong class="me-auto"
+                  >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                  morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                  spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                  lunch.</strong
+                ><button type="button" class="btn-close" aria-label="Close"></button>
+              </div>
+              <div class="toast-body">
+                The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                lunch.
+              </div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Tooltip</p>
+            <div class="tooltip tooltip-instant show pg-stress-tooltip" role="tooltip">
+              <div class="tooltip-inner">
+                The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                lunch.
+              </div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Form label and field</p>
+            <div class="form-field">
+              <label class="form-label" for="sentence-input"
+                >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                lunch.</label
+              ><input
+                class="form-control"
+                id="sentence-input"
+                type="text"
+                placeholder="The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early morning to discuss the budget for the coming year, the plan for the new office, the schedule of the spring conference and a long list of other items nobody had expected to raise, finally adjourned for lunch."
+              />
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Select options</p>
+            <label class="form-label" for="sentence-select">Select</label
+            ><select class="form-control" id="sentence-select">
+              <option>
+                The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                lunch.
+              </option>
+              <option>
+                The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                lunch.
+              </option>
+            </select>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Combobox value</p>
+            <div class="form-field">
+              <span class="form-label" id="sentence-combo-label">Combobox</span
+              ><button
+                class="form-control combobox-toggle"
+                type="button"
+                data-bs-toggle="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="sentence-combo-options"
+                aria-labelledby="sentence-combo-label sentence-combo-value"
+                data-bs-name="sentence-combo"
+              >
+                <span class="combobox-value" id="sentence-combo-value"
+                  >The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                  morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                  spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                  lunch.</span
+                ><svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z"
+                    fill="currentcolor"
+                  />
+                </svg>
+              </button>
+              <div class="menu" id="sentence-combo-options" role="listbox" aria-label="sentence options">
+                <button class="menu-item selected" type="button" data-bs-value="1" aria-selected="true" role="option">
+                  The quick brown fox jumps over the lazy dog while the committee, which had been meeting since early
+                  morning to discuss the budget for the coming year, the plan for the new office, the schedule of the
+                  spring conference and a long list of other items nobody had expected to raise, finally adjourned for
+                  lunch.
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mb-5" aria-labelledby="cjk">
+        <h2 class="h5" id="cjk">Japanese without spaces</h2>
+        <p class="fg-2" data-playground-chrome>
+          No spaces: the browser breaks between characters, so a nowrap rule or a fixed height is the only thing that
+          can hurt.
+        </p>
+        <div class="pg-stress-cases" lang="ja" dir="ltr">
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Button</p>
+            <button type="button" class="btn-solid theme-primary">
+              吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。
+            </button>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Badge</p>
+            <span class="badge theme-primary"
+              >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</span
+            >
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Chip</p>
+            <span class="chip"
+              >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</span
+            >
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Nav link</p>
+            <ul class="nav">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#"
+                  >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#"
+                  >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Menu item</p>
+            <div class="menu show position-static">
+              <a class="menu-item" href="#"
+                >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</a
+              ><a class="menu-item" href="#"
+                >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</a
+              >
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>List group item</p>
+            <ul class="list-group">
+              <li class="list-group-item">
+                吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。
+              </li>
+              <li class="list-group-item">
+                吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。
+              </li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Breadcrumb</p>
+            <nav aria-label="cjk breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                  <a class="breadcrumb-link" href="#"
+                    >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</a
+                  >
+                </li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item">
+                  <a class="breadcrumb-link" href="#"
+                    >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</a
+                  >
+                </li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item" aria-current="page">
+                  <a class="breadcrumb-link active" href="#"
+                    >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</a
+                  >
+                </li>
+              </ol>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Pagination</p>
+            <nav aria-label="cjk pagination">
+              <ul class="pagination">
+                <li class="page-item">
+                  <a class="page-link" href="#"
+                    >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</a
+                  >
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#"
+                    >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</a
+                  >
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#"
+                    >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</a
+                  >
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Card</p>
+            <section class="card" aria-labelledby="cjk-card-title">
+              <div class="card-body">
+                <h4 class="card-title" id="cjk-card-title">
+                  吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。
+                </h4>
+                <p class="card-text">
+                  吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。
+                </p>
+                <a href="#" class="btn-solid theme-primary"
+                  >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</a
+                >
+              </div>
+            </section>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Alert</p>
+            <div class="alert theme-primary" role="alert">
+              <p>
+                吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。
+              </p>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Toast</p>
+            <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+              <div class="toast-header">
+                <strong class="me-auto"
+                  >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</strong
+                ><button type="button" class="btn-close" aria-label="Close"></button>
+              </div>
+              <div class="toast-body">
+                吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。
+              </div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Tooltip</p>
+            <div class="tooltip tooltip-instant show pg-stress-tooltip" role="tooltip">
+              <div class="tooltip-inner">
+                吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。
+              </div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Form label and field</p>
+            <div class="form-field">
+              <label class="form-label" for="cjk-input"
+                >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</label
+              ><input
+                class="form-control"
+                id="cjk-input"
+                type="text"
+                placeholder="吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。"
+              />
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Select options</p>
+            <label class="form-label" for="cjk-select">Select</label
+            ><select class="form-control" id="cjk-select">
+              <option>
+                吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。
+              </option>
+              <option>
+                吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。
+              </option>
+            </select>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Combobox value</p>
+            <div class="form-field">
+              <span class="form-label" id="cjk-combo-label">Combobox</span
+              ><button
+                class="form-control combobox-toggle"
+                type="button"
+                data-bs-toggle="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="cjk-combo-options"
+                aria-labelledby="cjk-combo-label cjk-combo-value"
+                data-bs-name="cjk-combo"
+              >
+                <span class="combobox-value" id="cjk-combo-value"
+                  >吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。</span
+                ><svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z"
+                    fill="currentcolor"
+                  />
+                </svg>
+              </button>
+              <div class="menu" id="cjk-combo-options" role="listbox" aria-label="cjk options">
+                <button class="menu-item selected" type="button" data-bs-value="1" aria-selected="true" role="option">
+                  吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mb-5" aria-labelledby="arabic">
+        <h2 class="h5" id="arabic">Arabic</h2>
+        <p class="fg-2" data-playground-chrome>Right to left, in a block marked lang="ar" dir="rtl".</p>
+        <div class="pg-stress-cases" lang="ar" dir="rtl">
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Button</p>
+            <button type="button" class="btn-solid theme-primary">
+              لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل
+            </button>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Badge</p>
+            <span class="badge theme-primary"
+              >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</span
+            >
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Chip</p>
+            <span class="chip"
+              >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</span
+            >
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Nav link</p>
+            <ul class="nav">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#"
+                  >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#"
+                  >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Menu item</p>
+            <div class="menu show position-static">
+              <a class="menu-item" href="#"
+                >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</a
+              ><a class="menu-item" href="#"
+                >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</a
+              >
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>List group item</p>
+            <ul class="list-group">
+              <li class="list-group-item">
+                لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل
+              </li>
+              <li class="list-group-item">
+                لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل
+              </li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Breadcrumb</p>
+            <nav aria-label="arabic breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                  <a class="breadcrumb-link" href="#"
+                    >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</a
+                  >
+                </li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item">
+                  <a class="breadcrumb-link" href="#"
+                    >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</a
+                  >
+                </li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item" aria-current="page">
+                  <a class="breadcrumb-link active" href="#"
+                    >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</a
+                  >
+                </li>
+              </ol>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Pagination</p>
+            <nav aria-label="arabic pagination">
+              <ul class="pagination">
+                <li class="page-item">
+                  <a class="page-link" href="#"
+                    >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</a
+                  >
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#"
+                    >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</a
+                  >
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#"
+                    >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</a
+                  >
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Card</p>
+            <section class="card" aria-labelledby="arabic-card-title">
+              <div class="card-body">
+                <h4 class="card-title" id="arabic-card-title">
+                  لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل
+                </h4>
+                <p class="card-text">
+                  لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل
+                </p>
+                <a href="#" class="btn-solid theme-primary"
+                  >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</a
+                >
+              </div>
+            </section>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Alert</p>
+            <div class="alert theme-primary" role="alert">
+              <p>لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</p>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Toast</p>
+            <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+              <div class="toast-header">
+                <strong class="me-auto"
+                  >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</strong
+                ><button type="button" class="btn-close" aria-label="Close"></button>
+              </div>
+              <div class="toast-body">
+                لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل
+              </div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Tooltip</p>
+            <div class="tooltip tooltip-instant show pg-stress-tooltip" role="tooltip">
+              <div class="tooltip-inner">
+                لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل
+              </div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Form label and field</p>
+            <div class="form-field">
+              <label class="form-label" for="arabic-input"
+                >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</label
+              ><input
+                class="form-control"
+                id="arabic-input"
+                type="text"
+                placeholder="لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل"
+              />
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Select options</p>
+            <label class="form-label" for="arabic-select">Select</label
+            ><select class="form-control" id="arabic-select">
+              <option>لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</option>
+              <option>لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</option>
+            </select>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Combobox value</p>
+            <div class="form-field">
+              <span class="form-label" id="arabic-combo-label">Combobox</span
+              ><button
+                class="form-control combobox-toggle"
+                type="button"
+                data-bs-toggle="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="arabic-combo-options"
+                aria-labelledby="arabic-combo-label arabic-combo-value"
+                data-bs-name="arabic-combo"
+              >
+                <span class="combobox-value" id="arabic-combo-value"
+                  >لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل</span
+                ><svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z"
+                    fill="currentcolor"
+                  />
+                </svg>
+              </button>
+              <div class="menu" id="arabic-combo-options" role="listbox" aria-label="arabic options">
+                <button class="menu-item selected" type="button" data-bs-value="1" aria-selected="true" role="option">
+                  لكل شخص الحق في التعليم ويجب أن يكون التعليم مجانا في مراحله الأولى والأساسية على الأقل
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mb-5" aria-labelledby="bidi">
+        <h2 class="h5" id="bidi">Mixed bidirectional text</h2>
+        <p class="fg-2" data-playground-chrome>
+          English, Arabic and Hebrew in one line, with dir="auto" so each block takes the direction of its first strong
+          character.
+        </p>
+        <div class="pg-stress-cases" lang="en" dir="auto">
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Button</p>
+            <button type="button" class="btn-solid theme-primary">
+              Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)
+            </button>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Badge</p>
+            <span class="badge theme-primary">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</span>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Chip</p>
+            <span class="chip">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</span>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Nav link</p>
+            <ul class="nav">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#"
+                  >Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</a>
+              </li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Menu item</p>
+            <div class="menu show position-static">
+              <a class="menu-item" href="#">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</a
+              ><a class="menu-item" href="#">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</a>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>List group item</p>
+            <ul class="list-group">
+              <li class="list-group-item">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</li>
+              <li class="list-group-item">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Breadcrumb</p>
+            <nav aria-label="bidi breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                  <a class="breadcrumb-link" href="#">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</a>
+                </li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item">
+                  <a class="breadcrumb-link" href="#">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</a>
+                </li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item" aria-current="page">
+                  <a class="breadcrumb-link active" href="#"
+                    >Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</a
+                  >
+                </li>
+              </ol>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Pagination</p>
+            <nav aria-label="bidi pagination">
+              <ul class="pagination">
+                <li class="page-item">
+                  <a class="page-link" href="#">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Card</p>
+            <section class="card" aria-labelledby="bidi-card-title">
+              <div class="card-body">
+                <h4 class="card-title" id="bidi-card-title">
+                  Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)
+                </h4>
+                <p class="card-text">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</p>
+                <a href="#" class="btn-solid theme-primary">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</a>
+              </div>
+            </section>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Alert</p>
+            <div class="alert theme-primary" role="alert">
+              <p>Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</p>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Toast</p>
+            <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+              <div class="toast-header">
+                <strong class="me-auto">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</strong
+                ><button type="button" class="btn-close" aria-label="Close"></button>
+              </div>
+              <div class="toast-body">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Tooltip</p>
+            <div class="tooltip tooltip-instant show pg-stress-tooltip" role="tooltip">
+              <div class="tooltip-inner">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Form label and field</p>
+            <div class="form-field">
+              <label class="form-label" for="bidi-input">Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</label
+              ><input
+                class="form-control"
+                id="bidi-input"
+                type="text"
+                placeholder="Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)"
+              />
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Select options</p>
+            <label class="form-label" for="bidi-select">Select</label
+            ><select class="form-control" id="bidi-select">
+              <option>Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</option>
+              <option>Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</option>
+            </select>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Combobox value</p>
+            <div class="form-field">
+              <span class="form-label" id="bidi-combo-label">Combobox</span
+              ><button
+                class="form-control combobox-toggle"
+                type="button"
+                data-bs-toggle="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="bidi-combo-options"
+                aria-labelledby="bidi-combo-label bidi-combo-value"
+                data-bs-name="bidi-combo"
+              >
+                <span class="combobox-value" id="bidi-combo-value"
+                  >Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)</span
+                ><svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z"
+                    fill="currentcolor"
+                  />
+                </svg>
+              </button>
+              <div class="menu" id="bidi-combo-options" role="listbox" aria-label="bidi options">
+                <button class="menu-item selected" type="button" data-bs-value="1" aria-selected="true" role="option">
+                  Order 1234: الطلب رقم ١٢٣٤ shipped to תל אביב (Tel Aviv)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mb-5" aria-labelledby="emoji">
+        <h2 class="h5" id="emoji">Emoji only</h2>
+        <p class="fg-2" data-playground-chrome>
+          Sequences joined with zero-width joiners and flags, which some fonts draw wider than one character.
+        </p>
+        <div class="pg-stress-cases" lang="en" dir="ltr">
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Button</p>
+            <button type="button" class="btn-solid theme-primary">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</button>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Badge</p>
+            <span class="badge theme-primary">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</span>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Chip</p>
+            <span class="chip">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</span>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Nav link</p>
+            <ul class="nav">
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</a></li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Menu item</p>
+            <div class="menu show position-static">
+              <a class="menu-item" href="#">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</a><a class="menu-item" href="#">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</a>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>List group item</p>
+            <ul class="list-group">
+              <li class="list-group-item">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</li>
+              <li class="list-group-item">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Breadcrumb</p>
+            <nav aria-label="emoji breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</a></li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</a></li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item" aria-current="page">
+                  <a class="breadcrumb-link active" href="#">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</a>
+                </li>
+              </ol>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Pagination</p>
+            <nav aria-label="emoji pagination">
+              <ul class="pagination">
+                <li class="page-item"><a class="page-link" href="#">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</a></li>
+                <li class="page-item"><a class="page-link" href="#">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</a></li>
+                <li class="page-item"><a class="page-link" href="#">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Card</p>
+            <section class="card" aria-labelledby="emoji-card-title">
+              <div class="card-body">
+                <h4 class="card-title" id="emoji-card-title">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</h4>
+                <p class="card-text">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</p>
+                <a href="#" class="btn-solid theme-primary">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</a>
+              </div>
+            </section>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Alert</p>
+            <div class="alert theme-primary" role="alert"><p>🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</p></div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Toast</p>
+            <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+              <div class="toast-header">
+                <strong class="me-auto">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</strong
+                ><button type="button" class="btn-close" aria-label="Close"></button>
+              </div>
+              <div class="toast-body">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Tooltip</p>
+            <div class="tooltip tooltip-instant show pg-stress-tooltip" role="tooltip">
+              <div class="tooltip-inner">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Form label and field</p>
+            <div class="form-field">
+              <label class="form-label" for="emoji-input">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</label
+              ><input class="form-control" id="emoji-input" type="text" placeholder="🎉🚀🧑‍💻" />
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Select options</p>
+            <label class="form-label" for="emoji-select">Select</label
+            ><select class="form-control" id="emoji-select">
+              <option>🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</option>
+              <option>🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</option>
+            </select>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Combobox value</p>
+            <div class="form-field">
+              <span class="form-label" id="emoji-combo-label">Combobox</span
+              ><button
+                class="form-control combobox-toggle"
+                type="button"
+                data-bs-toggle="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="emoji-combo-options"
+                aria-labelledby="emoji-combo-label emoji-combo-value"
+                data-bs-name="emoji-combo"
+              >
+                <span class="combobox-value" id="emoji-combo-value">🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈</span
+                ><svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z"
+                    fill="currentcolor"
+                  />
+                </svg>
+              </button>
+              <div class="menu" id="emoji-combo-options" role="listbox" aria-label="emoji options">
+                <button class="menu-item selected" type="button" data-bs-value="1" aria-selected="true" role="option">
+                  🎉🚀🧑‍💻👩🏽‍🔬🇫🇷❤️‍🔥🏳️‍🌈
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mb-5" aria-labelledby="empty">
+        <h2 class="h5" id="empty">Empty content</h2>
+        <p class="fg-2" data-playground-chrome>
+          No visible text. Controls that need a name keep one with aria-label, so the empty content is the only thing
+          under test.
+        </p>
+        <div class="pg-stress-cases" lang="en" dir="ltr">
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Button</p>
+            <button type="button" class="btn-solid theme-primary" aria-label="Button"></button>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Badge</p>
+            <span class="badge theme-primary"></span>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Chip</p>
+            <span class="chip"></span>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Nav link</p>
+            <ul class="nav">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#" aria-label="Nav link"></a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#" aria-label="Second nav link"></a></li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Menu item</p>
+            <div class="menu show position-static">
+              <a class="menu-item" href="#" aria-label="Menu item"></a
+              ><a class="menu-item" href="#" aria-label="Second menu item"></a>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>List group item</p>
+            <ul class="list-group">
+              <li class="list-group-item"></li>
+              <li class="list-group-item"></li>
+            </ul>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Breadcrumb</p>
+            <nav aria-label="empty breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#" aria-label="Home"></a></li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#" aria-label="Library"></a></li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item" aria-current="page">
+                  <a class="breadcrumb-link active" href="#" aria-label="Current page"></a>
+                </li>
+              </ol>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Pagination</p>
+            <nav aria-label="empty pagination">
+              <ul class="pagination">
+                <li class="page-item"><a class="page-link" href="#" aria-label="Previous"></a></li>
+                <li class="page-item"><a class="page-link" href="#" aria-label="Page 1"></a></li>
+                <li class="page-item"><a class="page-link" href="#" aria-label="Next"></a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Card</p>
+            <section class="card" aria-labelledby="empty-card-title">
+              <div class="card-body">
+                <h4 class="card-title" id="empty-card-title"></h4>
+                <p class="card-text"></p>
+                <a href="#" class="btn-solid theme-primary" aria-label="Card action"></a>
+              </div>
+            </section>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Alert</p>
+            <div class="alert theme-primary" role="alert"><p></p></div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Toast</p>
+            <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+              <div class="toast-header">
+                <strong class="me-auto"></strong><button type="button" class="btn-close" aria-label="Close"></button>
+              </div>
+              <div class="toast-body"></div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Tooltip</p>
+            <div class="tooltip tooltip-instant show pg-stress-tooltip" role="tooltip">
+              <div class="tooltip-inner"></div>
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Form label and field</p>
+            <div class="form-field">
+              <label class="form-label" for="empty-input"></label
+              ><input class="form-control" id="empty-input" type="text" placeholder="" aria-label="Field" />
+            </div>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Select options</p>
+            <label class="form-label" for="empty-select">Select</label
+            ><select class="form-control" id="empty-select">
+              <option></option>
+              <option></option>
+            </select>
+          </div>
+          <div class="pg-stress-case">
+            <p class="pg-stress-name" lang="en" dir="ltr" data-playground-chrome>Combobox value</p>
+            <div class="form-field">
+              <span class="form-label" id="empty-combo-label">Combobox</span
+              ><button
+                class="form-control combobox-toggle"
+                type="button"
+                data-bs-toggle="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="empty-combo-options"
+                aria-labelledby="empty-combo-label empty-combo-value"
+                data-bs-name="empty-combo"
+              >
+                <span class="combobox-value" id="empty-combo-value"></span
+                ><svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z"
+                    fill="currentcolor"
+                  />
+                </svg>
+              </button>
+              <div class="menu" id="empty-combo-options" role="listbox" aria-label="empty options">
+                <button
+                  class="menu-item selected"
+                  type="button"
+                  data-bs-value="1"
+                  aria-selected="true"
+                  role="option"
+                  aria-label="Option"
+                ></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
