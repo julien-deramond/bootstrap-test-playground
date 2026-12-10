@@ -1,0 +1,1622 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compositions</title>
+    <meta
+      name="description"
+      content="Components nested in components: a card in a card, tabs and accordions inside each other, tables in tabs in cards, forms and input groups in menus, navbars and dialogs, a datepicker or combobox in a dialog or drawer, menus in cards and table cells, and a popover that holds a form. Each case says what to look for: clipping, wrong colors, focus lost, an outer component closing when the inner one is used."
+    />
+    <meta
+      name="playground-tags"
+      content="components, javascript, dialog, drawer, menu, tooltip, popover, tabs, accordion, forms, card"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <style>
+      .pg-case {
+        padding-block: 1rem;
+        border-block-start: 1px solid var(--bs-border-color);
+      }
+
+      .pg-stage {
+        min-block-size: 3rem;
+      }
+    </style>
+    <script type="module" src="/pages/compositions.js"></script>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <main class="container py-5">
+      <header data-playground-chrome>
+        <p class="mb-2"><a href="/">Playground</a> / Pages</p>
+        <h1>Compositions</h1>
+        <p class="fs-lg fg-2">
+          Components are usually tested alone, and products nest them. Each case below puts one component inside another
+          and says what to look for. Overlay stacking (a dialog from a dialog, a toast over a dialog) is on
+          <a href="/pages/overlays.html">Overlay stacking</a>, and nested color modes are on the theming pages.
+        </p>
+      </header>
+      <nav aria-label="Cases" data-playground-chrome class="mb-4">
+        <ul class="list-unstyled">
+          <li class="mb-2">
+            <strong>Containers in containers</strong><span class="fg-3"> (11)</span>
+            <ul class="list-inline mb-0">
+              <li class="list-inline-item"><a href="#card-in-card">Card in a card</a></li>
+              <li class="list-inline-item"><a href="#card-in-list-group">Card in a list group item</a></li>
+              <li class="list-inline-item"><a href="#list-group-in-card">List group in a card</a></li>
+              <li class="list-inline-item"><a href="#accordion-in-card">Accordion in a card</a></li>
+              <li class="list-inline-item"><a href="#accordion-in-accordion">Accordion in an accordion</a></li>
+              <li class="list-inline-item"><a href="#tabs-in-tabs">Tabs in tabs</a></li>
+              <li class="list-inline-item"><a href="#tabs-in-card-in-tab-pane">Tabs in a card in a tab pane</a></li>
+              <li class="list-inline-item"><a href="#table-in-tabs-in-card">Table in tabs in a card</a></li>
+              <li class="list-inline-item"><a href="#table-responsive-in-card">Responsive table in a card</a></li>
+              <li class="list-inline-item"><a href="#nav-in-navbar-in-card">Navbar in a card</a></li>
+              <li class="list-inline-item">
+                <a href="#breadcrumb-pagination-in-card">Breadcrumb and pagination in a card</a>
+              </li>
+            </ul>
+          </li>
+          <li class="mb-2">
+            <strong>Forms in containers</strong><span class="fg-3"> (9)</span>
+            <ul class="list-inline mb-0">
+              <li class="list-inline-item"><a href="#input-group-in-navbar">Input group in a navbar</a></li>
+              <li class="list-inline-item"><a href="#input-group-in-menu">Input group in a menu</a></li>
+              <li class="list-inline-item"><a href="#form-in-menu">Form with a switch and a range in a menu</a></li>
+              <li class="list-inline-item"><a href="#combobox-in-dialog">Combobox in a dialog</a></li>
+              <li class="list-inline-item"><a href="#datepicker-in-dialog">Datepicker in a dialog</a></li>
+              <li class="list-inline-item"><a href="#datepicker-in-drawer">Datepicker in a drawer</a></li>
+              <li class="list-inline-item"><a href="#chips-in-card">Chips in a card</a></li>
+              <li class="list-inline-item"><a href="#floating-labels-in-dialog">Floating labels in a dialog</a></li>
+              <li class="list-inline-item">
+                <a href="#validation-in-nested-card">Validation feedback in a nested card</a>
+              </li>
+            </ul>
+          </li>
+          <li class="mb-2">
+            <strong>Overlays in components</strong><span class="fg-3"> (10)</span>
+            <ul class="list-inline mb-0">
+              <li class="list-inline-item"><a href="#menu-in-card">Menu in a card</a></li>
+              <li class="list-inline-item"><a href="#menu-in-card-overflow">Menu in a card with overflow hidden</a></li>
+              <li class="list-inline-item">
+                <a href="#menu-in-table-cell">Menu in a table cell in a responsive table in a card</a>
+              </li>
+              <li class="list-inline-item"><a href="#menu-in-navbar">Menu in a navbar</a></li>
+              <li class="list-inline-item">
+                <a href="#tooltip-in-button-group-in-card">Tooltip on a button in a button group in a card</a>
+              </li>
+              <li class="list-inline-item"><a href="#popover-with-form">Popover containing a form</a></li>
+              <li class="list-inline-item"><a href="#popover-with-menu">Popover containing a menu</a></li>
+              <li class="list-inline-item"><a href="#accordion-in-drawer">Accordion in a drawer</a></li>
+              <li class="list-inline-item"><a href="#tabs-in-dialog">Tabs in a dialog</a></li>
+              <li class="list-inline-item">
+                <a href="#avatar-badge-in-menu">Avatar, badge, progress and spinner in menu items</a>
+              </li>
+            </ul>
+          </li>
+          <li class="mb-2">
+            <strong>Other combinations</strong><span class="fg-3"> (3)</span>
+            <ul class="list-inline mb-0">
+              <li class="list-inline-item"><a href="#stepper-with-datepicker">Stepper with a datepicker step</a></li>
+              <li class="list-inline-item"><a href="#stepper-in-card">Stepper in a card</a></li>
+              <li class="list-inline-item"><a href="#carousel-in-tab-pane">Carousel in a card in a tab pane</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <section class="pg-case" aria-labelledby="card-in-card">
+        <h2 class="h4" id="card-in-card">Card in a card</h2>
+        <p class="fg-2" data-playground-chrome>
+          Padding, border radius and background stack without doubling up. The inner card keeps its own border and the
+          title sizes don't inherit from the outer card.
+        </p>
+        <div class="pg-stage">
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title h6">Outer card</h3>
+              <p class="card-text">Outer card body.</p>
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="card-title h6">Inner card</h3>
+                  <p class="card-text mb-0">Inner card body.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="card-in-list-group">
+        <h2 class="h4" id="card-in-list-group">Card in a list group item</h2>
+        <p class="fg-2" data-playground-chrome>
+          The card sits inside a <code>.list-group-item</code>: look for doubled borders, a wrong radius on the first
+          and last items and the item's hover or active background leaking into the card.
+        </p>
+        <div class="pg-stage">
+          <ul class="list-group">
+            <li class="list-group-item">First item</li>
+            <li class="list-group-item">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="card-title h6">Card</h3>
+                  <p class="card-text mb-0">A card inside an item.</p>
+                </div>
+              </div>
+            </li>
+            <li class="list-group-item">Last item</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="list-group-in-card">
+        <h2 class="h4" id="list-group-in-card">List group in a card</h2>
+        <p class="fg-2" data-playground-chrome>
+          The flush variant should meet the card's edges without a double border at the top and bottom.
+        </p>
+        <div class="pg-stage">
+          <div class="card">
+            <div class="card-body"><h3 class="card-title h6">Card</h3></div>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item">An item</li>
+              <li class="list-group-item">A second item</li>
+              <li class="list-group-item">A third item</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="accordion-in-card">
+        <h2 class="h4" id="accordion-in-card">Accordion in a card</h2>
+        <p class="fg-2" data-playground-chrome>
+          The accordion's own border and radius against the card's. The open item should not overflow the card.
+        </p>
+        <div class="pg-stage">
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title h6">Card with an accordion</h3>
+              <div class="accordion">
+                <details class="accordion-item" name="aic" open>
+                  <summary class="accordion-header">
+                    Item one<svg
+                      class="accordion-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m2 5 6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <div class="accordion-body">Body one.</div>
+                </details>
+                <details class="accordion-item" name="aic">
+                  <summary class="accordion-header">
+                    Item two<svg
+                      class="accordion-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m2 5 6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <div class="accordion-body">Body two.</div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="accordion-in-accordion">
+        <h2 class="h4" id="accordion-in-accordion">Accordion in an accordion</h2>
+        <p class="fg-2" data-playground-chrome>
+          Opening an inner item must not close the outer one, and the inner <code>name</code> group must stay separate
+          from the outer group. Closing the outer item hides the inner ones.
+        </p>
+        <div class="pg-stage">
+          <div class="accordion">
+            <details class="accordion-item" name="aia-outer" open>
+              <summary class="accordion-header">
+                Outer item one<svg
+                  class="accordion-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m2 5 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="accordion-body">
+                <div class="accordion">
+                  <details class="accordion-item" name="aia-inner" open>
+                    <summary class="accordion-header">
+                      Inner item one<svg
+                        class="accordion-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m2 5 6 6 6-6" />
+                      </svg>
+                    </summary>
+                    <div class="accordion-body">Inner body one.</div>
+                  </details>
+                  <details class="accordion-item" name="aia-inner">
+                    <summary class="accordion-header">
+                      Inner item two<svg
+                        class="accordion-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m2 5 6 6 6-6" />
+                      </svg>
+                    </summary>
+                    <div class="accordion-body">Inner body two.</div>
+                  </details>
+                </div>
+              </div>
+            </details>
+            <details class="accordion-item" name="aia-outer">
+              <summary class="accordion-header">
+                Outer item two<svg
+                  class="accordion-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m2 5 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="accordion-body">Outer body two.</div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="tabs-in-tabs">
+        <h2 class="h4" id="tabs-in-tabs">Tabs in tabs</h2>
+        <p class="fg-2" data-playground-chrome>
+          Clicking an inner tab changes only the inner panes. The outer tab stays selected, and the arrow keys move
+          between the inner tabs only.
+        </p>
+        <div class="pg-stage">
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="tit-tab-0"
+                data-bs-toggle="tab"
+                data-bs-target="#tit-pane-0"
+                type="button"
+                role="tab"
+                aria-controls="tit-pane-0"
+                aria-selected="true"
+              >
+                Outer one
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="tit-tab-1"
+                data-bs-toggle="tab"
+                data-bs-target="#tit-pane-1"
+                type="button"
+                role="tab"
+                aria-controls="tit-pane-1"
+                aria-selected="false"
+              >
+                Outer two
+              </button>
+            </li>
+          </ul>
+          <div class="tab-content pt-3">
+            <div class="tab-pane show active" id="tit-pane-0" role="tabpanel" aria-labelledby="tit-tab-0" tabindex="0">
+              <ul class="nav nav-pills" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link active"
+                    id="tit-in-tab-0"
+                    data-bs-toggle="tab"
+                    data-bs-target="#tit-in-pane-0"
+                    type="button"
+                    role="tab"
+                    aria-controls="tit-in-pane-0"
+                    aria-selected="true"
+                  >
+                    Inner one
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link"
+                    id="tit-in-tab-1"
+                    data-bs-toggle="tab"
+                    data-bs-target="#tit-in-pane-1"
+                    type="button"
+                    role="tab"
+                    aria-controls="tit-in-pane-1"
+                    aria-selected="false"
+                  >
+                    Inner two
+                  </button>
+                </li>
+              </ul>
+              <div class="tab-content pt-3">
+                <div
+                  class="tab-pane show active"
+                  id="tit-in-pane-0"
+                  role="tabpanel"
+                  aria-labelledby="tit-in-tab-0"
+                  tabindex="0"
+                >
+                  Inner pane one.
+                </div>
+                <div class="tab-pane" id="tit-in-pane-1" role="tabpanel" aria-labelledby="tit-in-tab-1" tabindex="0">
+                  Inner pane two.
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane" id="tit-pane-1" role="tabpanel" aria-labelledby="tit-tab-1" tabindex="0">
+              Outer pane two.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="tabs-in-card-in-tab-pane">
+        <h2 class="h4" id="tabs-in-card-in-tab-pane">Tabs in a card in a tab pane</h2>
+        <p class="fg-2" data-playground-chrome>
+          Three levels. The inner tabs work after the outer pane is shown for the first time, and the card keeps its
+          height when the inner pane changes.
+        </p>
+        <div class="pg-stage">
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="tcp-tab-0"
+                data-bs-toggle="tab"
+                data-bs-target="#tcp-pane-0"
+                type="button"
+                role="tab"
+                aria-controls="tcp-pane-0"
+                aria-selected="true"
+              >
+                Overview
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="tcp-tab-1"
+                data-bs-toggle="tab"
+                data-bs-target="#tcp-pane-1"
+                type="button"
+                role="tab"
+                aria-controls="tcp-pane-1"
+                aria-selected="false"
+              >
+                Details
+              </button>
+            </li>
+          </ul>
+          <div class="tab-content pt-3">
+            <div class="tab-pane show active" id="tcp-pane-0" role="tabpanel" aria-labelledby="tcp-tab-0" tabindex="0">
+              Overview pane.
+            </div>
+            <div class="tab-pane" id="tcp-pane-1" role="tabpanel" aria-labelledby="tcp-tab-1" tabindex="0">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="card-title h6">Details</h3>
+                  <ul class="nav nav-tabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link active"
+                        id="tcp-in-tab-0"
+                        data-bs-toggle="tab"
+                        data-bs-target="#tcp-in-pane-0"
+                        type="button"
+                        role="tab"
+                        aria-controls="tcp-in-pane-0"
+                        aria-selected="true"
+                      >
+                        Specs
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link"
+                        id="tcp-in-tab-1"
+                        data-bs-toggle="tab"
+                        data-bs-target="#tcp-in-pane-1"
+                        type="button"
+                        role="tab"
+                        aria-controls="tcp-in-pane-1"
+                        aria-selected="false"
+                      >
+                        Reviews
+                      </button>
+                    </li>
+                  </ul>
+                  <div class="tab-content pt-3">
+                    <div
+                      class="tab-pane show active"
+                      id="tcp-in-pane-0"
+                      role="tabpanel"
+                      aria-labelledby="tcp-in-tab-0"
+                      tabindex="0"
+                    >
+                      Specs pane.
+                    </div>
+                    <div
+                      class="tab-pane"
+                      id="tcp-in-pane-1"
+                      role="tabpanel"
+                      aria-labelledby="tcp-in-tab-1"
+                      tabindex="0"
+                    >
+                      Reviews pane.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="table-in-tabs-in-card">
+        <h2 class="h4" id="table-in-tabs-in-card">Table in tabs in a card</h2>
+        <p class="fg-2" data-playground-chrome>
+          The table fits the card's width in each pane, and the hidden pane's table doesn't add a scrollbar to the card.
+        </p>
+        <div class="pg-stage">
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title h6">Card with tables</h3>
+              <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link active"
+                    id="ttc-tab-0"
+                    data-bs-toggle="tab"
+                    data-bs-target="#ttc-pane-0"
+                    type="button"
+                    role="tab"
+                    aria-controls="ttc-pane-0"
+                    aria-selected="true"
+                  >
+                    Orders
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link"
+                    id="ttc-tab-1"
+                    data-bs-toggle="tab"
+                    data-bs-target="#ttc-pane-1"
+                    type="button"
+                    role="tab"
+                    aria-controls="ttc-pane-1"
+                    aria-selected="false"
+                  >
+                    Refunds
+                  </button>
+                </li>
+              </ul>
+              <div class="tab-content pt-3">
+                <div
+                  class="tab-pane show active"
+                  id="ttc-pane-0"
+                  role="tabpanel"
+                  aria-labelledby="ttc-tab-0"
+                  tabindex="0"
+                >
+                  <table class="table table-sm">
+                    <thead>
+                      <tr>
+                        <th scope="col">Column 1</th>
+                        <th scope="col">Column 2</th>
+                        <th scope="col">Column 3</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>R1C1</td>
+                        <td>R1C2</td>
+                        <td>R1C3</td>
+                      </tr>
+                      <tr>
+                        <td>R2C1</td>
+                        <td>R2C2</td>
+                        <td>R2C3</td>
+                      </tr>
+                      <tr>
+                        <td>R3C1</td>
+                        <td>R3C2</td>
+                        <td>R3C3</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tab-pane" id="ttc-pane-1" role="tabpanel" aria-labelledby="ttc-tab-1" tabindex="0">
+                  <table class="table table-sm">
+                    <thead>
+                      <tr>
+                        <th scope="col">Column 1</th>
+                        <th scope="col">Column 2</th>
+                        <th scope="col">Column 3</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>R1C1</td>
+                        <td>R1C2</td>
+                        <td>R1C3</td>
+                      </tr>
+                      <tr>
+                        <td>R2C1</td>
+                        <td>R2C2</td>
+                        <td>R2C3</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="table-responsive-in-card">
+        <h2 class="h4" id="table-responsive-in-card">Responsive table in a card</h2>
+        <p class="fg-2" data-playground-chrome>
+          The table scrolls inside the card at any width, without a horizontal scrollbar on the page. The scroll region
+          is focusable and named.
+        </p>
+        <div class="pg-stage">
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title h6">Wide table</h3>
+              <div class="table-responsive" tabindex="0" role="region" aria-label="Wide table in a card">
+                <table class="table table-sm">
+                  <thead>
+                    <tr>
+                      <th scope="col">Column 1</th>
+                      <th scope="col">Column 2</th>
+                      <th scope="col">Column 3</th>
+                      <th scope="col">Column 4</th>
+                      <th scope="col">Column 5</th>
+                      <th scope="col">Column 6</th>
+                      <th scope="col">Column 7</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>R1C1</td>
+                      <td>R1C2</td>
+                      <td>R1C3</td>
+                      <td>R1C4</td>
+                      <td>R1C5</td>
+                      <td>R1C6</td>
+                      <td>R1C7</td>
+                    </tr>
+                    <tr>
+                      <td>R2C1</td>
+                      <td>R2C2</td>
+                      <td>R2C3</td>
+                      <td>R2C4</td>
+                      <td>R2C5</td>
+                      <td>R2C6</td>
+                      <td>R2C7</td>
+                    </tr>
+                    <tr>
+                      <td>R3C1</td>
+                      <td>R3C2</td>
+                      <td>R3C3</td>
+                      <td>R3C4</td>
+                      <td>R3C5</td>
+                      <td>R3C6</td>
+                      <td>R3C7</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="nav-in-navbar-in-card">
+        <h2 class="h4" id="nav-in-navbar-in-card">Navbar in a card</h2>
+        <p class="fg-2" data-playground-chrome>
+          The navbar's background and padding against the card's, and the links' focus rings, which must not be clipped
+          by the card.
+        </p>
+        <div class="pg-stage">
+          <div class="card overflow-hidden">
+            <nav class="navbar md:navbar-expand bg-1 fg-2" aria-label="Card navbar">
+              <div class="container-fluid">
+                <a class="navbar-brand" href="#">Brand</a>
+                <ul class="navbar-nav">
+                  <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+                  <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
+                </ul>
+              </div>
+            </nav>
+            <div class="card-body">Card body.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="breadcrumb-pagination-in-card">
+        <h2 class="h4" id="breadcrumb-pagination-in-card">Breadcrumb and pagination in a card</h2>
+        <p class="fg-2" data-playground-chrome>
+          The breadcrumb in the header and the pagination in the footer keep their own spacing and colors, and don't
+          pick up the card header's text color.
+        </p>
+        <div class="pg-stage">
+          <div class="card">
+            <div class="card-header">
+              <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb mb-0">
+                  <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
+                  <li class="breadcrumb-divider"></li>
+                  <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Library</a></li>
+                  <li class="breadcrumb-divider"></li>
+                  <li class="breadcrumb-item active" aria-current="page">Data</li>
+                </ol>
+              </nav>
+            </div>
+            <div class="card-body">Card body.</div>
+            <div class="card-footer">
+              <nav aria-label="Pages">
+                <ul class="pagination mb-0">
+                  <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+                  <li class="page-item"><a class="page-link" href="#">1</a></li>
+                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                  <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="input-group-in-navbar">
+        <h2 class="h4" id="input-group-in-navbar">Input group in a navbar</h2>
+        <p class="fg-2" data-playground-chrome>
+          The group keeps its joined borders and radius, and its height matches the navbar's buttons.
+        </p>
+        <div class="pg-stage">
+          <nav class="navbar bg-1 fg-2" aria-label="Search navbar">
+            <div class="container-fluid">
+              <a class="navbar-brand" href="#">Brand</a>
+              <div class="input-group w-auto">
+                <span class="input-group-text">@</span
+                ><input type="text" class="form-control" placeholder="Search" aria-label="Search" /><button
+                  type="button"
+                  class="btn-solid theme-secondary"
+                >
+                  Go
+                </button>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="input-group-in-menu">
+        <h2 class="h4" id="input-group-in-menu">Input group in a menu</h2>
+        <p class="fg-2" data-playground-chrome>
+          With <code>autoClose: 'outside'</code>, clicking or typing in the group keeps the menu open and a click
+          outside closes it. Without it (default), the first click inside closes the menu.
+        </p>
+        <div class="pg-stage">
+          <div class="d-flex flex-wrap gap-3 align-items-start">
+            <button
+              type="button"
+              class="btn-solid theme-secondary"
+              data-bs-toggle="menu"
+              aria-expanded="false"
+              data-bs-auto-close="outside"
+            >
+              autoClose outside
+            </button>
+            <div class="menu">
+              <div class="p-2">
+                <div class="input-group">
+                  <span class="input-group-text">@</span
+                  ><input
+                    type="text"
+                    class="form-control"
+                    placeholder="Username"
+                    aria-label="Username (autoClose outside)"
+                  />
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn-solid theme-secondary" data-bs-toggle="menu" aria-expanded="false">
+              autoClose default
+            </button>
+            <div class="menu">
+              <div class="p-2">
+                <div class="input-group">
+                  <span class="input-group-text">@</span
+                  ><input
+                    type="text"
+                    class="form-control"
+                    placeholder="Username"
+                    aria-label="Username (default autoClose)"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="form-in-menu">
+        <h2 class="h4" id="form-in-menu">Form with a switch and a range in a menu</h2>
+        <p class="fg-2" data-playground-chrome>
+          <code>autoClose: 'outside'</code> keeps the menu open while the switch, the range and the checkbox are used.
+          <kbd>Esc</kbd> closes it and returns the focus to the toggle.
+        </p>
+        <div class="pg-stage">
+          <button
+            type="button"
+            class="btn-solid theme-secondary"
+            data-bs-toggle="menu"
+            aria-expanded="false"
+            data-bs-auto-close="outside"
+          >
+            Open the form
+          </button>
+          <div class="menu">
+            <form class="d-flex flex-column gap-3 p-3" style="min-inline-size: 18rem">
+              <div class="form-field">
+                <label for="fim-email" class="form-label">Email</label
+                ><input type="email" class="form-control" id="fim-email" placeholder="name@example.com" />
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <div class="switch"><input type="checkbox" id="fim-switch" role="switch" switch /></div>
+                <label for="fim-switch">Notifications</label>
+              </div>
+              <div>
+                <label for="fim-range" class="form-label">Volume</label
+                ><input type="range" class="form-range-input" id="fim-range" />
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="combobox-in-dialog">
+        <h2 class="h4" id="combobox-in-dialog">Combobox in a dialog</h2>
+        <p class="fg-2" data-playground-chrome>
+          The combobox's list opens above the dialog's content and isn't clipped by the dialog body.
+          <kbd>Esc</kbd> closes the list first, then the dialog.
+        </p>
+        <div class="pg-stage">
+          <button type="button" class="btn-solid theme-secondary" data-bs-toggle="dialog" data-bs-target="#cid">
+            Open the dialog
+          </button>
+          <dialog class="dialog" id="cid" aria-labelledby="cid-label">
+            <div class="dialog-header">
+              <h3 class="dialog-title h5" id="cid-label">Combobox</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+            </div>
+            <div class="dialog-body">
+              <label class="form-label" for="cid-lang">Language</label>
+              <div class="combobox" data-bs-toggle="combobox" data-bs-name="cid-lang">
+                <input class="form-control combobox-input" id="cid-lang" placeholder="Choose a language" />
+              </div>
+              <div class="menu">
+                <button class="menu-item" type="button" data-bs-value="en">English</button
+                ><button class="menu-item" type="button" data-bs-value="fr">French</button
+                ><button class="menu-item" type="button" data-bs-value="ja">Japanese</button>
+              </div>
+            </div>
+          </dialog>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="datepicker-in-dialog">
+        <h2 class="h4" id="datepicker-in-dialog">Datepicker in a dialog</h2>
+        <p class="fg-2" data-playground-chrome>
+          The calendar opens above the dialog's content (the dialog is in the top layer) and isn't clipped by the dialog
+          body. Picking a date returns the focus to the trigger.
+        </p>
+        <div class="pg-stage">
+          <button type="button" class="btn-solid theme-secondary" data-bs-toggle="dialog" data-bs-target="#did">
+            Open the dialog
+          </button>
+          <dialog class="dialog" id="did" aria-labelledby="did-label">
+            <div class="dialog-header">
+              <h3 class="dialog-title h5" id="did-label">Datepicker</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+            </div>
+            <div class="dialog-body">
+              <button
+                type="button"
+                class="btn-outline theme-secondary justify-content-start"
+                id="did-picker"
+                aria-labelledby="did-picker-label did-picker-value"
+                data-bs-locale="en-US"
+                data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}'
+                data-bs-toggle="datepicker"
+              >
+                <span class="visually-hidden" id="did-picker-label">Appointment date</span
+                ><span id="did-picker-value" data-bs-datepicker-display>Choose a date…</span>
+              </button>
+            </div>
+          </dialog>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="datepicker-in-drawer">
+        <h2 class="h4" id="datepicker-in-drawer">Datepicker in a drawer</h2>
+        <p class="fg-2" data-playground-chrome>
+          Same as the dialog, in a drawer: the calendar must not be clipped by the drawer's scrolling body.
+        </p>
+        <div class="pg-stage">
+          <button type="button" class="btn-solid theme-secondary" data-bs-toggle="drawer" data-bs-target="#dird">
+            Open the drawer
+          </button>
+          <dialog class="drawer drawer-end" id="dird" aria-labelledby="dird-label">
+            <div class="drawer-header">
+              <h3 class="drawer-title h5" id="dird-label">Datepicker</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+            </div>
+            <div class="drawer-body">
+              <button
+                type="button"
+                class="btn-outline theme-secondary justify-content-start"
+                id="dird-picker"
+                aria-labelledby="dird-picker-label dird-picker-value"
+                data-bs-locale="en-US"
+                data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}'
+                data-bs-toggle="datepicker"
+              >
+                <span class="visually-hidden" id="dird-picker-label">Appointment date</span
+                ><span id="dird-picker-value" data-bs-datepicker-display>Choose a date…</span>
+              </button>
+            </div>
+          </dialog>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="chips-in-card">
+        <h2 class="h4" id="chips-in-card">Chips in a card</h2>
+        <p class="fg-2" data-playground-chrome>
+          Chips wrap onto a new line inside the card body without overflowing, and the dismiss buttons are reachable
+          with <kbd>Tab</kbd>.
+        </p>
+        <div class="pg-stage">
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title h6">Tags</h3>
+              <span class="chip">Design</span>
+              <span class="chip"
+                >Accessibility <button type="button" class="btn-close" aria-label="Remove Accessibility"></button
+              ></span>
+              <span class="chip">Performance</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="floating-labels-in-dialog">
+        <h2 class="h4" id="floating-labels-in-dialog">Floating labels in a dialog</h2>
+        <p class="fg-2" data-playground-chrome>
+          The labels float above the value in the dialog's body, with the right background, and don't overlap the first
+          field's top edge.
+        </p>
+        <div class="pg-stage">
+          <button type="button" class="btn-solid theme-secondary" data-bs-toggle="dialog" data-bs-target="#fld">
+            Open the dialog
+          </button>
+          <dialog class="dialog" id="fld" aria-labelledby="fld-label">
+            <div class="dialog-header">
+              <h3 class="dialog-title h5" id="fld-label">Sign in</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+            </div>
+            <div class="dialog-body">
+              <div class="form-floating mb-3">
+                <label for="fld-email">Email</label
+                ><input type="email" class="form-control" id="fld-email" placeholder="name@example.com" />
+              </div>
+              <div class="form-floating">
+                <label for="fld-pw">Password</label
+                ><input type="password" class="form-control" id="fld-pw" placeholder="Password" />
+              </div>
+            </div>
+          </dialog>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="validation-in-nested-card">
+        <h2 class="h4" id="validation-in-nested-card">Validation feedback in a nested card</h2>
+        <p class="fg-2" data-playground-chrome>
+          The invalid state and its message show inside the inner card, and the message's color doesn't depend on the
+          outer card.
+        </p>
+        <div class="pg-stage">
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title h6">Outer card</h3>
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="card-title h6">Inner card</h3>
+                  <div class="form-field">
+                    <label for="vnc" class="form-label">Name</label
+                    ><input
+                      type="text"
+                      class="form-control is-invalid"
+                      id="vnc"
+                      aria-describedby="vnc-feedback"
+                      required
+                    />
+                    <div id="vnc-feedback" class="invalid-feedback">Name is required</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="menu-in-card">
+        <h2 class="h4" id="menu-in-card">Menu in a card</h2>
+        <p class="fg-2" data-playground-chrome>
+          The menu opens over the card's edge. It is not clipped, and it stays above the next card.
+        </p>
+        <div class="pg-stage">
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="card-title h6">Card with a menu</h3>
+                  <button type="button" class="btn-solid theme-secondary" data-bs-toggle="menu" aria-expanded="false">
+                    Actions
+                  </button>
+                  <div class="menu">
+                    <a class="menu-item" href="#">Edit</a><a class="menu-item" href="#">Duplicate</a
+                    ><a class="menu-item" href="#">Delete</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="card-title h6">Next card</h3>
+                  The next card.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="menu-in-card-overflow">
+        <h2 class="h4" id="menu-in-card-overflow">Menu in a card with overflow hidden</h2>
+        <p class="fg-2" data-playground-chrome>
+          By default a menu isn't moved, so <code>overflow: hidden</code> clips it. The second card sets
+          <code>container: 'body'</code> and shows the whole menu. Both are expected.
+        </p>
+        <div class="pg-stage">
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="card overflow-hidden">
+                <div class="card-body">
+                  <h3 class="card-title h6">Default</h3>
+                  <button type="button" class="btn-solid theme-secondary" data-bs-toggle="menu" aria-expanded="false">
+                    Actions
+                  </button>
+                  <div class="menu">
+                    <a class="menu-item" href="#">Edit</a><a class="menu-item" href="#">Duplicate</a
+                    ><a class="menu-item" href="#">Delete</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="card overflow-hidden">
+                <div class="card-body">
+                  <h3 class="card-title h6">container: body</h3>
+                  <button
+                    type="button"
+                    class="btn-solid theme-secondary"
+                    data-bs-toggle="menu"
+                    aria-expanded="false"
+                    data-bs-config='{"container":"body"}'
+                  >
+                    Actions
+                  </button>
+                  <div class="menu">
+                    <a class="menu-item" href="#">Edit</a><a class="menu-item" href="#">Duplicate</a
+                    ><a class="menu-item" href="#">Delete</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="menu-in-table-cell">
+        <h2 class="h4" id="menu-in-table-cell">Menu in a table cell in a responsive table in a card</h2>
+        <p class="fg-2" data-playground-chrome>
+          The most common real-world case. The last row's menu opens inside the scroll region: look for a clipped menu
+          or a new scrollbar. The second table sets <code>container: 'body'</code>.
+        </p>
+        <div class="pg-stage">
+          <div class="row g-3">
+            <div class="col-lg-6">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="card-title h6">Default</h3>
+                  <div class="table-responsive" tabindex="0" role="region" aria-label="Table with default menus">
+                    <table class="table table-sm">
+                      <thead>
+                        <tr>
+                          <th scope="col">Name</th>
+                          <th scope="col">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>First</td>
+                          <td>
+                            <button
+                              type="button"
+                              class="btn-outline theme-secondary btn-sm"
+                              data-bs-toggle="menu"
+                              aria-expanded="false"
+                            >
+                              Actions
+                            </button>
+                            <div class="menu">
+                              <a class="menu-item" href="#">Edit</a><a class="menu-item" href="#">Delete</a>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Last</td>
+                          <td>
+                            <button
+                              type="button"
+                              class="btn-outline theme-secondary btn-sm"
+                              data-bs-toggle="menu"
+                              aria-expanded="false"
+                            >
+                              Actions
+                            </button>
+                            <div class="menu">
+                              <a class="menu-item" href="#">Edit</a><a class="menu-item" href="#">Delete</a>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="card-title h6">container: body</h3>
+                  <div class="table-responsive" tabindex="0" role="region" aria-label="Table with body menus">
+                    <table class="table table-sm">
+                      <thead>
+                        <tr>
+                          <th scope="col">Name</th>
+                          <th scope="col">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>First</td>
+                          <td>
+                            <button
+                              type="button"
+                              class="btn-outline theme-secondary btn-sm"
+                              data-bs-toggle="menu"
+                              aria-expanded="false"
+                              data-bs-config='{"container":"body"}'
+                            >
+                              Actions
+                            </button>
+                            <div class="menu">
+                              <a class="menu-item" href="#">Edit</a><a class="menu-item" href="#">Delete</a>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Last</td>
+                          <td>
+                            <button
+                              type="button"
+                              class="btn-outline theme-secondary btn-sm"
+                              data-bs-toggle="menu"
+                              aria-expanded="false"
+                              data-bs-config='{"container":"body"}'
+                            >
+                              Actions
+                            </button>
+                            <div class="menu">
+                              <a class="menu-item" href="#">Edit</a><a class="menu-item" href="#">Delete</a>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="menu-in-navbar">
+        <h2 class="h4" id="menu-in-navbar">Menu in a navbar</h2>
+        <p class="fg-2" data-playground-chrome>
+          The menu opens under its toggle and above the page content. At narrow widths, check that it still opens next
+          to the toggle.
+        </p>
+        <div class="pg-stage">
+          <nav class="navbar md:navbar-expand bg-1 fg-2" aria-label="Menu navbar">
+            <div class="container-fluid">
+              <a class="navbar-brand" href="#">Brand</a>
+              <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+                <li class="nav-item">
+                  <button type="button" class="nav-link" data-bs-toggle="menu" aria-expanded="false">Products</button>
+                  <div class="menu">
+                    <a class="menu-item" href="#">Hardware</a><a class="menu-item" href="#">Software</a
+                    ><a class="menu-item" href="#">Services</a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="tooltip-in-button-group-in-card">
+        <h2 class="h4" id="tooltip-in-button-group-in-card">Tooltip on a button in a button group in a card</h2>
+        <p class="fg-2" data-playground-chrome>
+          The tooltip shows above the button, isn't clipped by the card and doesn't change the group's joined borders.
+          It closes on <kbd>Esc</kbd>.
+        </p>
+        <div class="pg-stage">
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title h6">Toolbar</h3>
+              <div class="btn-group" role="group" aria-label="Formatting">
+                <button type="button" class="btn-outline theme-secondary" data-bs-toggle="tooltip" data-bs-title="Bold">
+                  B</button
+                ><button
+                  type="button"
+                  class="btn-outline theme-secondary"
+                  data-bs-toggle="tooltip"
+                  data-bs-title="Italic"
+                >
+                  I</button
+                ><button
+                  type="button"
+                  class="btn-outline theme-secondary"
+                  data-bs-toggle="tooltip"
+                  data-bs-title="Underline"
+                >
+                  U
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="popover-with-form">
+        <h2 class="h4" id="popover-with-form">Popover containing a form</h2>
+        <p class="fg-2" data-playground-chrome>
+          The popover's content is a form (set from JavaScript, since the sanitizer removes form controls from HTML
+          strings). Typing in the field keeps the popover open, and <kbd>Esc</kbd> closes it.
+        </p>
+        <div class="pg-stage">
+          <button
+            type="button"
+            class="btn-solid theme-secondary"
+            data-bs-toggle="popover"
+            data-bs-title="Subscribe"
+            data-pg-popover-content="#pwf-content"
+            data-bs-trigger="click"
+          >
+            Open the popover
+          </button>
+          <div hidden>
+            <div id="pwf-content">
+              <form class="d-flex flex-column gap-2">
+                <div class="form-field">
+                  <label for="pwf-email" class="form-label">Email</label
+                  ><input type="email" class="form-control" id="pwf-email" placeholder="name@example.com" />
+                </div>
+                <button type="button" class="btn-solid theme-primary">Subscribe</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="popover-with-menu">
+        <h2 class="h4" id="popover-with-menu">Popover containing a menu</h2>
+        <p class="fg-2" data-playground-chrome>
+          A menu opened from inside a popover shows above it. Choosing an item closes the menu and leaves the popover
+          open.
+        </p>
+        <div class="pg-stage">
+          <button
+            type="button"
+            class="btn-solid theme-secondary"
+            data-bs-toggle="popover"
+            data-bs-title="Share"
+            data-pg-popover-content="#pwm-content"
+            data-bs-trigger="click"
+          >
+            Open the popover
+          </button>
+          <div hidden>
+            <div id="pwm-content">
+              <button type="button" class="btn-solid theme-secondary" data-bs-toggle="menu" aria-expanded="false">
+                Share with…
+              </button>
+              <div class="menu">
+                <a class="menu-item" href="#">Email</a><a class="menu-item" href="#">Link</a
+                ><a class="menu-item" href="#">Print</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="accordion-in-drawer">
+        <h2 class="h4" id="accordion-in-drawer">Accordion in a drawer</h2>
+        <p class="fg-2" data-playground-chrome>
+          Items open and close inside the drawer's scrolling body, and the drawer's height doesn't jump.
+        </p>
+        <div class="pg-stage">
+          <button type="button" class="btn-solid theme-secondary" data-bs-toggle="drawer" data-bs-target="#aid">
+            Open the drawer
+          </button>
+          <dialog class="drawer drawer-end" id="aid" aria-labelledby="aid-label">
+            <div class="drawer-header">
+              <h3 class="drawer-title h5" id="aid-label">Accordion</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+            </div>
+            <div class="drawer-body">
+              <div class="accordion">
+                <details class="accordion-item" name="aid" open>
+                  <summary class="accordion-header">
+                    Item one<svg
+                      class="accordion-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m2 5 6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <div class="accordion-body">Body one.</div>
+                </details>
+                <details class="accordion-item" name="aid">
+                  <summary class="accordion-header">
+                    Item two<svg
+                      class="accordion-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m2 5 6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <div class="accordion-body">Body two.</div>
+                </details>
+                <details class="accordion-item" name="aid">
+                  <summary class="accordion-header">
+                    Item three<svg
+                      class="accordion-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m2 5 6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <div class="accordion-body">Body three.</div>
+                </details>
+              </div>
+            </div>
+          </dialog>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="tabs-in-dialog">
+        <h2 class="h4" id="tabs-in-dialog">Tabs in a dialog</h2>
+        <p class="fg-2" data-playground-chrome>
+          The tab panes keep the dialog's width, and the arrow keys move between tabs without closing the dialog.
+        </p>
+        <div class="pg-stage">
+          <button type="button" class="btn-solid theme-secondary" data-bs-toggle="dialog" data-bs-target="#tid">
+            Open the dialog
+          </button>
+          <dialog class="dialog" id="tid" aria-labelledby="tid-label">
+            <div class="dialog-header">
+              <h3 class="dialog-title h5" id="tid-label">Tabs</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+            </div>
+            <div class="dialog-body">
+              <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link active"
+                    id="tid-t-tab-0"
+                    data-bs-toggle="tab"
+                    data-bs-target="#tid-t-pane-0"
+                    type="button"
+                    role="tab"
+                    aria-controls="tid-t-pane-0"
+                    aria-selected="true"
+                  >
+                    One
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link"
+                    id="tid-t-tab-1"
+                    data-bs-toggle="tab"
+                    data-bs-target="#tid-t-pane-1"
+                    type="button"
+                    role="tab"
+                    aria-controls="tid-t-pane-1"
+                    aria-selected="false"
+                  >
+                    Two
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link"
+                    id="tid-t-tab-2"
+                    data-bs-toggle="tab"
+                    data-bs-target="#tid-t-pane-2"
+                    type="button"
+                    role="tab"
+                    aria-controls="tid-t-pane-2"
+                    aria-selected="false"
+                  >
+                    Three
+                  </button>
+                </li>
+              </ul>
+              <div class="tab-content pt-3">
+                <div
+                  class="tab-pane show active"
+                  id="tid-t-pane-0"
+                  role="tabpanel"
+                  aria-labelledby="tid-t-tab-0"
+                  tabindex="0"
+                >
+                  Pane one.
+                </div>
+                <div class="tab-pane" id="tid-t-pane-1" role="tabpanel" aria-labelledby="tid-t-tab-1" tabindex="0">
+                  Pane two.
+                </div>
+                <div class="tab-pane" id="tid-t-pane-2" role="tabpanel" aria-labelledby="tid-t-tab-2" tabindex="0">
+                  Pane three.
+                </div>
+              </div>
+            </div>
+          </dialog>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="avatar-badge-in-menu">
+        <h2 class="h4" id="avatar-badge-in-menu">Avatar, badge, progress and spinner in menu items</h2>
+        <p class="fg-2" data-playground-chrome>
+          Small components inside <code>.menu-item</code> keep their size and color, and the hover background of the
+          item doesn't hide them.
+        </p>
+        <div class="pg-stage">
+          <button type="button" class="btn-solid theme-secondary" data-bs-toggle="menu" aria-expanded="false">
+            Open the menu
+          </button>
+          <div class="menu">
+            <a class="menu-item" href="#"
+              ><span class="avatar">AB</span> Ada <span class="badge theme-primary">3</span></a
+            ><a class="menu-item" href="#"
+              ><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Syncing…</a
+            ><a class="menu-item" href="#"
+              ><div
+                class="progress flex-grow-1"
+                role="progressbar"
+                aria-label="Upload"
+                aria-valuenow="60"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div class="progress-bar" style="width: 60%"></div></div
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="stepper-with-datepicker">
+        <h2 class="h4" id="stepper-with-datepicker">Stepper with a datepicker step</h2>
+        <p class="fg-2" data-playground-chrome>
+          The calendar opens over the stepper and the next step's label without moving it.
+        </p>
+        <div class="pg-stage">
+          <ol class="stepper mb-3">
+            <li class="stepper-item active">Account</li>
+            <li class="stepper-item active">Date</li>
+            <li class="stepper-item">Confirm</li>
+          </ol>
+          <button
+            type="button"
+            class="btn-outline theme-secondary justify-content-start"
+            id="swd"
+            aria-labelledby="swd-label swd-value"
+            data-bs-locale="en-US"
+            data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}'
+            data-bs-toggle="datepicker"
+          >
+            <span class="visually-hidden" id="swd-label">Delivery date</span
+            ><span id="swd-value" data-bs-datepicker-display>Choose a date…</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="stepper-in-card">
+        <h2 class="h4" id="stepper-in-card">Stepper in a card</h2>
+        <p class="fg-2" data-playground-chrome>
+          The connector lines reach the card's padding edge without overflowing, and the step labels wrap at narrow
+          widths.
+        </p>
+        <div class="pg-stage">
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title h6">Sign-up</h3>
+              <ol class="stepper">
+                <li class="stepper-item active">Create account</li>
+                <li class="stepper-item active">Confirm email</li>
+                <li class="stepper-item">Update profile</li>
+                <li class="stepper-item">Finish</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-case" aria-labelledby="carousel-in-tab-pane">
+        <h2 class="h4" id="carousel-in-tab-pane">Carousel in a card in a tab pane</h2>
+        <p class="fg-2" data-playground-chrome>
+          A carousel that starts in a hidden pane has the right height when the pane is shown. The previous and next
+          buttons only move this carousel.
+        </p>
+        <div class="pg-stage">
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="cit-tab-0"
+                data-bs-toggle="tab"
+                data-bs-target="#cit-pane-0"
+                type="button"
+                role="tab"
+                aria-controls="cit-pane-0"
+                aria-selected="true"
+              >
+                Intro
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="cit-tab-1"
+                data-bs-toggle="tab"
+                data-bs-target="#cit-pane-1"
+                type="button"
+                role="tab"
+                aria-controls="cit-pane-1"
+                aria-selected="false"
+              >
+                Gallery
+              </button>
+            </li>
+          </ul>
+          <div class="tab-content pt-3">
+            <div class="tab-pane show active" id="cit-pane-0" role="tabpanel" aria-labelledby="cit-tab-0" tabindex="0">
+              Intro pane.
+            </div>
+            <div class="tab-pane" id="cit-pane-1" role="tabpanel" aria-labelledby="cit-tab-1" tabindex="0">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="card-title h6">Gallery</h3>
+                  <div id="cit-carousel" class="carousel slide" role="region" aria-label="Gallery">
+                    <div class="carousel-inner">
+                      <div class="carousel-item active"><div class="bg-2 p-5 text-center">First slide</div></div>
+                      <div class="carousel-item"><div class="bg-3 p-5 text-center">Second slide</div></div>
+                    </div>
+                    <button
+                      class="carousel-control-prev"
+                      type="button"
+                      data-bs-target="#cit-carousel"
+                      data-bs-slide="prev"
+                    >
+                      <span class="carousel-control-prev-icon" aria-hidden="true"></span
+                      ><span class="visually-hidden">Previous</span></button
+                    ><button
+                      class="carousel-control-next"
+                      type="button"
+                      data-bs-target="#cit-carousel"
+                      data-bs-slide="next"
+                    >
+                      <span class="carousel-control-next-icon" aria-hidden="true"></span
+                      ><span class="visually-hidden">Next</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
