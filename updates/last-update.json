@@ -1,13 +1,394 @@
 {
-  "date": "2026-12-07T18:33:06.966Z",
-  "from": "36e9d48b0acabf91ed1415e9c669631b8d3e428c",
-  "to": "ef50fe5b8495c3e8612eff0ac0812d58660d16cb",
+  "date": "2026-12-10T20:44:45.615Z",
+  "from": "ef50fe5b8495c3e8612eff0ac0812d58660d16cb",
+  "to": "3afaea9d371c1604f59d94bcb18d900362adcdcb",
   "commits": [
     {
-      "sha": "ef50fe5b8495c3e8612eff0ac0812d58660d16cb",
-      "subject": "Update the lockfile (#43588)"
+      "sha": "ccabee3ac54155dfea55c0048c8627fd90995c19",
+      "subject": "Docs: replace the removed `.link-{color}` classes with `.theme-{color}` (#43598)"
+    },
+    {
+      "sha": "d6dbe3ff0dd41181419ceedad7c2925ab9b59000",
+      "subject": "Docs: redirect the old Introduction URL to the Install page (#43599)"
+    },
+    {
+      "sha": "a8094894ad74e2e5c0574b837058755bd29de8b0",
+      "subject": "Docs: update BUI to 0.1.18 and point the footer's Examples link where the navbar's goes (#43600)"
+    },
+    {
+      "sha": "03da77d1c261e025ba48c86247c2fa4d531af207",
+      "subject": "Docs: open StackBlitz playgrounds in the color mode of the docs (#43601)"
+    },
+    {
+      "sha": "4063d08f9c7866bc241d8f10faab1e5793f5698e",
+      "subject": "Build(deps-dev): Bump the dependencies with 13 updates (#43609)"
+    },
+    {
+      "sha": "dea5f826794279359a99cee5e6916a59e8e3627c",
+      "subject": "Build(deps): Bump the GitHub Actions dependencies with 6 updates (#43608)"
+    },
+    {
+      "sha": "5ca1f47dc041891ec9d5e3aecaa027cb3624fb4a",
+      "subject": "Build(deps): Remove the axios override (#43613)"
+    },
+    {
+      "sha": "8c39135ebd1a61096971aa5fc587b956dfba6fdb",
+      "subject": "Docs: fix links to headings that do not exist (#43490)"
+    },
+    {
+      "sha": "a1852235704b19693b109872d03660f5e9906f76",
+      "subject": "Docs: check that links to a fragment land on an existing element (#43617)"
+    },
+    {
+      "sha": "429ad7d3a000b0a7019f59f5c87df3d8ecefd4b6",
+      "subject": "Docs: drop the unstyled `.card-title` and `.card-text` classes from cards (#43619)"
+    },
+    {
+      "sha": "51214192d5cc8bebccaaa638a8681b825d2ed399",
+      "subject": "Docs: bump @twbs/bui to 0.1.19 (#43620)"
+    },
+    {
+      "sha": "738f2d22593f70b8a9630d6572e05246049930eb",
+      "subject": "Docs: describe `.drawer-sheet` as a bottom sheet in the migration guide (#43621)"
+    },
+    {
+      "sha": "f6594fa2ac014b8bddab9eda6f769e4d7ac3ef07",
+      "subject": "Remove unused words from the cSpell dictionary (#43624)"
+    },
+    {
+      "sha": "3ea8067776149d020d81ee457b1d54b24db39efd",
+      "subject": "Docs: clarify toast accessibility guidance (#43627)"
+    },
+    {
+      "sha": "22d3b692f3096efc79dadc8695e9153d895c09a1",
+      "subject": "Docs: use a fieldset and legend for grouped form fields (#43630)"
+    },
+    {
+      "sha": "80432cf36d756d1ef9c321b3ecdd790f8cf00ce4",
+      "subject": "Docs: link form text to its control with aria-describedby (#43631)"
+    },
+    {
+      "sha": "7dc5bf48d4d5f42360102d9e45a9c11c9bf26ed5",
+      "subject": "Docs: describe a check with its overhead title instead of an orphan label (#43632)"
+    },
+    {
+      "sha": "2f27614cca1ad3479d563a5d22093be9408e8676",
+      "subject": "Forms: keep the space under a form group's legend in Safari (#43633)"
+    },
+    {
+      "sha": "3afaea9d371c1604f59d94bcb18d900362adcdcb",
+      "subject": "Keep the banner in bootstrap.min.css (#43510)"
     }
   ],
   "rendering": true,
-  "examples": []
+  "examples": [
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "example",
+      "page": "Cards",
+      "example": "Example",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "titles-text-and-links",
+      "page": "Cards",
+      "example": "Titles, text, and links",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "images",
+      "page": "Cards",
+      "example": "Images",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "images-2",
+      "page": "Cards",
+      "example": "Images",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "kitchen-sink",
+      "page": "Cards",
+      "example": "Kitchen sink",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "header-and-footer",
+      "page": "Cards",
+      "example": "Header and footer",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "header-and-footer-2",
+      "page": "Cards",
+      "example": "Header and footer",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "header-and-footer-4",
+      "page": "Cards",
+      "example": "Header and footer",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "grid",
+      "page": "Cards",
+      "example": "Grid",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "utilities",
+      "page": "Cards",
+      "example": "Utilities",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "custom-css",
+      "page": "Cards",
+      "example": "Custom CSS",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "navigation",
+      "page": "Cards",
+      "example": "Navigation",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "navigation-2",
+      "page": "Cards",
+      "example": "Navigation",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "image-caps",
+      "page": "Cards",
+      "example": "Image caps",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "image-overlays",
+      "page": "Cards",
+      "example": "Image overlays",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "card-row",
+      "page": "Cards",
+      "example": "Card row",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "card-row-2",
+      "page": "Cards",
+      "example": "Card row",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "theme-variants",
+      "page": "Cards",
+      "example": "Theme variants",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "theme-variants-2",
+      "page": "Cards",
+      "example": "Theme variants",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "translucent-cards",
+      "page": "Cards",
+      "example": "Translucent cards",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "translucent-cards-2",
+      "page": "Cards",
+      "example": "Translucent cards",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "card-groups",
+      "page": "Cards",
+      "example": "Card groups",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "grid-cards",
+      "page": "Cards",
+      "example": "Grid cards",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "grid-cards-2",
+      "page": "Cards",
+      "example": "Grid cards",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "grid-cards-3",
+      "page": "Cards",
+      "example": "Grid cards",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-card.html",
+      "id": "grid-cards-4",
+      "page": "Cards",
+      "example": "Grid cards",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-placeholder.html",
+      "id": "example",
+      "page": "Placeholder",
+      "example": "Example",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-checkbox.html",
+      "id": "description",
+      "page": "Checkbox",
+      "example": "Description",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-field.html",
+      "id": "example",
+      "page": "Field",
+      "example": "Example",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-field.html",
+      "id": "textarea",
+      "page": "Field",
+      "example": "Textarea",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-field.html",
+      "id": "grouped",
+      "page": "Field",
+      "example": "Grouped",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-field.html",
+      "id": "group-cards",
+      "page": "Field",
+      "example": "Group cards",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-field.html",
+      "id": "combobox",
+      "page": "Field",
+      "example": "Combobox",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-field.html",
+      "id": "overhead-label",
+      "page": "Field",
+      "example": "Overhead label",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-field.html",
+      "id": "descriptions",
+      "page": "Field",
+      "example": "Descriptions",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-form-adorn.html",
+      "id": "with-form-field",
+      "page": "Form adorn",
+      "example": "With form field",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-form-control.html",
+      "id": "with-form-field",
+      "page": "Form controls",
+      "example": "With form field",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-input-group.html",
+      "id": "with-form-field",
+      "page": "Input group",
+      "example": "With form field",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-radio.html",
+      "id": "description",
+      "page": "Radio",
+      "example": "Description",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-range.html",
+      "id": "with-form-field",
+      "page": "Range",
+      "example": "With form field",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-validation.html",
+      "id": "custom-styles",
+      "page": "Validation",
+      "example": "Custom styles",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-validation.html",
+      "id": "browser-defaults",
+      "page": "Validation",
+      "example": "Browser defaults",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-validation.html",
+      "id": "server-side",
+      "page": "Validation",
+      "example": "Server-side",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/forms-validation.html",
+      "id": "tooltips",
+      "page": "Validation",
+      "example": "Tooltips",
+      "markup": "changed"
+    }
+  ]
 }
