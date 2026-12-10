@@ -14,7 +14,8 @@
 // Bootstrap doesn't handle. `js-api …` scenarios are the tests of
 // pages/js-api.html, named like the tests, and `states …` scenarios the
 // state pairs of pages/states.html (states.spec.js), named after the table
-// and the indeterminate column.
+// and the indeterminate column. `scenario: 'overlays'` entries name a `case` of
+// pages/overlays.html (overlays.spec.js), like `placement` ones for placement.spec.js.
 export default [
   {
     walkthrough: 'combobox', step: 'Space picks an option, closes the list and focuses the toggle', issue: 509

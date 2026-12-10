@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overlay stacking</title>
+    <meta
+      name="description"
+      content="Overlay stacking: a dialog opened from a dialog, a drawer from a dialog and the reverse, a drawer over a fullscreen dialog, a tooltip and a popover inside a dialog and a drawer, and a toast shown while a dialog is open. Dialogs and drawers live in the top layer, where z-index doesn't apply, so the order they open in decides what is on top. The smoke suite opens each combination and checks which element receives the clicks."
+    />
+    <meta name="playground-tags" content="components, javascript, dialog, drawer, tooltip, popover, toast" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <style>
+      /* Tall enough that the page scrolls, so a scroll lock shows. */
+      main {
+        min-block-size: 150vh;
+      }
+
+      .pg-case {
+        padding-block: 1rem;
+        border-block-start: 1px solid var(--bs-border-color);
+      }
+    </style>
+    <script type="module" src="/pages/overlays.js"></script>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <main class="container py-5">
+      <header data-playground-chrome>
+        <p class="mb-2"><a href="/">Playground</a> / Pages</p>
+        <h1>Overlay stacking</h1>
+        <p class="fs-lg fg-2">
+          Dialogs and drawers are native <code>&lt;dialog&gt;</code> elements opened with <code>showModal()</code>, so
+          they sit in the top layer, where <code>z-index</code> doesn't apply: between two of them, the one opened last
+          is on top. Each case below opens a combination and says what should be on top.
+        </p>
+        <p class="fg-2">
+          Opening a dialog from a dialog with <code>data-bs-toggle="dialog"</code> swaps them instead of stacking them,
+          so these buttons call <code>show()</code> from JavaScript. The smoke suite asserts the stacking with
+          <code>elementFromPoint</code> and a real click.
+        </p>
+      </header>
+
+      <section class="pg-case" id="case-dialog-in-dialog" aria-labelledby="dialog-in-dialog">
+        <h2 class="h4" id="dialog-in-dialog">Dialog from a dialog</h2>
+        <p class="fg-2" data-playground-chrome>
+          Open the first dialog, then the second from inside it. The second is on top and takes the clicks.
+          <kbd>Esc</kbd> closes it and gives the first one back, with the focus on its opener. The page stays locked
+          until the last one closes.
+        </p>
+        <p>
+          <button type="button" class="btn-solid theme-secondary" data-bs-toggle="dialog" data-bs-target="#nest-a">
+            Open dialog A
+          </button>
+        </p>
+        <dialog class="dialog" id="nest-a" aria-labelledby="nest-a-label">
+          <div class="dialog-header">
+            <h3 class="dialog-title h5" id="nest-a-label">Dialog A</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+          </div>
+          <div class="dialog-body">
+            <button type="button" class="btn-solid theme-secondary" data-pg-open="dialog" data-pg-target="#nest-b">
+              Open dialog B
+            </button>
+          </div>
+        </dialog>
+        <dialog class="dialog" id="nest-b" aria-labelledby="nest-b-label">
+          <div class="dialog-header">
+            <h3 class="dialog-title h5" id="nest-b-label">Dialog B</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+          </div>
+          <div class="dialog-body">
+            <p>Dialog B must sit above dialog A.</p>
+            <button type="button" class="btn-solid theme-secondary" data-pg-probe>Probe</button>
+          </div>
+        </dialog>
+      </section>
+
+      <section class="pg-case" id="case-drawer-from-dialog" aria-labelledby="drawer-from-dialog">
+        <h2 class="h4" id="drawer-from-dialog">Drawer from a dialog</h2>
+        <p class="fg-2" data-playground-chrome>
+          The drawer opens after the dialog, so it is on top of it even though the z-index map puts the drawer under the
+          dialog.
+        </p>
+        <p>
+          <button type="button" class="btn-solid theme-secondary" data-bs-toggle="dialog" data-bs-target="#dd-dialog">
+            Open the dialog
+          </button>
+        </p>
+        <dialog class="dialog" id="dd-dialog" aria-labelledby="dd-dialog-label">
+          <div class="dialog-header">
+            <h3 class="dialog-title h5" id="dd-dialog-label">Dialog</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+          </div>
+          <div class="dialog-body">
+            <button type="button" class="btn-solid theme-secondary" data-pg-open="drawer" data-pg-target="#dd-drawer">
+              Open the drawer
+            </button>
+          </div>
+        </dialog>
+        <dialog class="drawer drawer-end" id="dd-drawer" aria-labelledby="dd-drawer-label">
+          <div class="drawer-header">
+            <h3 class="drawer-title h5" id="dd-drawer-label">Drawer</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+          </div>
+          <div class="drawer-body">
+            <p>The drawer must sit above the dialog.</p>
+            <button type="button" class="btn-solid theme-secondary" data-pg-probe>Probe</button>
+          </div>
+        </dialog>
+      </section>
+
+      <section class="pg-case" id="case-dialog-from-drawer" aria-labelledby="dialog-from-drawer">
+        <h2 class="h4" id="dialog-from-drawer">Dialog from a drawer</h2>
+        <p class="fg-2" data-playground-chrome>The dialog opens after the drawer, so it is on top of it.</p>
+        <p>
+          <button type="button" class="btn-solid theme-secondary" data-bs-toggle="drawer" data-bs-target="#da-drawer">
+            Open the drawer
+          </button>
+        </p>
+        <dialog class="drawer drawer-start" id="da-drawer" aria-labelledby="da-drawer-label">
+          <div class="drawer-header">
+            <h3 class="drawer-title h5" id="da-drawer-label">Drawer</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+          </div>
+          <div class="drawer-body">
+            <button type="button" class="btn-solid theme-secondary" data-pg-open="dialog" data-pg-target="#da-dialog">
+              Open the dialog
+            </button>
+          </div>
+        </dialog>
+        <dialog class="dialog" id="da-dialog" aria-labelledby="da-dialog-label">
+          <div class="dialog-header">
+            <h3 class="dialog-title h5" id="da-dialog-label">Dialog</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+          </div>
+          <div class="dialog-body">
+            <p>The dialog must sit above the drawer.</p>
+            <button type="button" class="btn-solid theme-secondary" data-pg-probe>Probe</button>
+          </div>
+        </dialog>
+      </section>
+
+      <section class="pg-case" id="case-fullscreen-dialog-drawer" aria-labelledby="fullscreen-dialog-drawer">
+        <h2 class="h4" id="fullscreen-dialog-drawer">Drawer over a fullscreen dialog</h2>
+        <p class="fg-2" data-playground-chrome>
+          A drawer opened from a fullscreen dialog is on top of it, and closes back to it.
+        </p>
+        <p>
+          <button type="button" class="btn-solid theme-secondary" data-bs-toggle="dialog" data-bs-target="#fs-dialog">
+            Open the fullscreen dialog
+          </button>
+        </p>
+        <dialog class="dialog dialog-fullscreen" id="fs-dialog" aria-labelledby="fs-dialog-label">
+          <div class="dialog-header">
+            <h3 class="dialog-title h5" id="fs-dialog-label">Fullscreen dialog</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+          </div>
+          <div class="dialog-body">
+            <button type="button" class="btn-solid theme-secondary" data-pg-open="drawer" data-pg-target="#fs-drawer">
+              Open the drawer
+            </button>
+          </div>
+        </dialog>
+        <dialog class="drawer drawer-end" id="fs-drawer" aria-labelledby="fs-drawer-label">
+          <div class="drawer-header">
+            <h3 class="drawer-title h5" id="fs-drawer-label">Drawer</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+          </div>
+          <div class="drawer-body">
+            <p>The drawer must sit above the fullscreen dialog.</p>
+            <button type="button" class="btn-solid theme-secondary" data-pg-probe>Probe</button>
+          </div>
+        </dialog>
+      </section>
+
+      <section class="pg-case" id="case-tips-in-dialog" aria-labelledby="tips-in-dialog">
+        <h2 class="h4" id="tips-in-dialog">Tooltip and popover in a dialog</h2>
+        <p class="fg-2" data-playground-chrome>
+          Both are appended to the open dialog, so they are on top of it, and none is left once it closes.
+        </p>
+        <p>
+          <button type="button" class="btn-solid theme-secondary" data-bs-toggle="dialog" data-bs-target="#tips-dialog">
+            Open the dialog
+          </button>
+        </p>
+        <dialog class="dialog" id="tips-dialog" aria-labelledby="tips-dialog-label">
+          <div class="dialog-header">
+            <h3 class="dialog-title h5" id="tips-dialog-label">Dialog</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+          </div>
+          <div class="dialog-body">
+            <p>
+              <button
+                type="button"
+                class="btn-solid theme-secondary btn-sm"
+                data-bs-toggle="tooltip"
+                data-bs-title="Tooltip in the dialog"
+                data-pg-kind="tooltip"
+              >
+                Tooltip
+              </button>
+              <button
+                type="button"
+                class="btn-solid theme-secondary btn-sm"
+                data-bs-toggle="popover"
+                data-bs-title="Popover"
+                data-bs-content="Popover in the dialog."
+                data-pg-kind="popover"
+              >
+                Popover
+              </button>
+            </p>
+          </div>
+        </dialog>
+      </section>
+
+      <section class="pg-case" id="case-tips-in-drawer" aria-labelledby="tips-in-drawer">
+        <h2 class="h4" id="tips-in-drawer">Tooltip and popover in a drawer</h2>
+        <p class="fg-2" data-playground-chrome>
+          Same as in a dialog: appended to the open drawer, on top of it, gone once it closes.
+        </p>
+        <p>
+          <button type="button" class="btn-solid theme-secondary" data-bs-toggle="drawer" data-bs-target="#tips-drawer">
+            Open the drawer
+          </button>
+        </p>
+        <dialog class="drawer drawer-end" id="tips-drawer" aria-labelledby="tips-drawer-label">
+          <div class="drawer-header">
+            <h3 class="drawer-title h5" id="tips-drawer-label">Drawer</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+          </div>
+          <div class="drawer-body">
+            <p>
+              <button
+                type="button"
+                class="btn-solid theme-secondary btn-sm"
+                data-bs-toggle="tooltip"
+                data-bs-title="Tooltip in the drawer"
+                data-pg-kind="tooltip"
+              >
+                Tooltip
+              </button>
+              <button
+                type="button"
+                class="btn-solid theme-secondary btn-sm"
+                data-bs-toggle="popover"
+                data-bs-title="Popover"
+                data-bs-content="Popover in the drawer."
+                data-pg-kind="popover"
+              >
+                Popover
+              </button>
+            </p>
+          </div>
+        </dialog>
+      </section>
+
+      <section class="pg-case" id="case-toast-in-dialog" aria-labelledby="toast-in-dialog">
+        <h2 class="h4" id="toast-in-dialog">Toast in a dialog</h2>
+        <p class="fg-2" data-playground-chrome>
+          A toast inside the open dialog is on top of it. A toast from the page’s own container (the usual place, fixed
+          to a corner of the page) stays under a modal dialog, because the top layer wins over any z-index: it can only
+          be read once the dialog closes.
+        </p>
+        <p>
+          <button
+            type="button"
+            class="btn-solid theme-secondary"
+            data-bs-toggle="dialog"
+            data-bs-target="#toast-dialog"
+          >
+            Open the dialog
+          </button>
+        </p>
+        <dialog class="dialog" id="toast-dialog" aria-labelledby="toast-dialog-label">
+          <div class="dialog-header">
+            <h3 class="dialog-title h5" id="toast-dialog-label">Dialog</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+          </div>
+          <div class="dialog-body">
+            <button type="button" class="btn-solid theme-secondary" data-pg-toast="#toast-inside">
+              Show a toast in the dialog
+            </button>
+            <button type="button" class="btn-solid theme-secondary" data-pg-toast="#toast-page">
+              Show a toast from the page
+            </button>
+            <div class="toast-container position-static pt-3">
+              <div
+                class="toast"
+                id="toast-inside"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                data-bs-autohide="false"
+              >
+                <div class="toast-body">Toast inside the dialog.</div>
+              </div>
+            </div>
+          </div>
+        </dialog>
+      </section>
+
+      <div class="toast-container position-fixed bottom-0 start-0 p-3">
+        <div class="toast" id="toast-page" role="status" aria-live="polite" aria-atomic="true" data-bs-autohide="false">
+          <div class="toast-body">Toast in the page’s own container.</div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
