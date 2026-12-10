@@ -16,6 +16,8 @@
 // state pairs of pages/states.html (states.spec.js), named after the table
 // and the indeterminate column. `scenario: 'overlays'` entries name a `case` of
 // pages/overlays.html (overlays.spec.js), like `placement` ones for placement.spec.js.
+// `scenario: 'compositions'` entries name a `case` of pages/compositions.html
+// (compositions.spec.js) the same way.
 export default [
   {
     walkthrough: 'combobox', step: 'Space picks an option, closes the list and focuses the toggle', issue: 509
