@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forms matrix</title>
+    <meta
+      name="description"
+      content="Forms matrix: every form control (text inputs, color, file, range, select, textarea, check, radio, switch, OTP, combobox, datepicker) in the default, small and large sizes, plain, with a floating label, in an input group, with an adorn, valid, invalid, disabled, read only, required and in right to left. Sizes that Bootstrap doesn't have show n/a."
+    />
+    <meta name="playground-tags" content="forms, states, components" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <style>
+      .pg-matrix {
+        border-collapse: separate;
+        border-spacing: 1rem 0.75rem;
+        margin-inline: -1rem;
+      }
+
+      .pg-matrix th {
+        font-size: 0.75rem;
+        font-weight: 400;
+        text-align: start;
+      }
+
+      .pg-matrix tbody th {
+        white-space: nowrap;
+      }
+
+      .pg-matrix td {
+        vertical-align: top;
+      }
+
+      .pg-matrix td:not(.pg-na) {
+        min-inline-size: 11rem;
+      }
+
+      .pg-matrix td.pg-na {
+        font-size: 0.75rem;
+      }
+    </style>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <main class="container py-5">
+      <header class="mb-5" data-playground-chrome>
+        <p class="mb-2"><a href="/">Playground</a> / Pages</p>
+        <h1>Forms matrix</h1>
+        <p class="fs-lg fg-2">
+          Every form control in every size and layout, so a change to a sizing, control or validation token is judged
+          across all of them at once. Rows are the controls, columns the sizes.
+        </p>
+        <p class="fg-2">
+          Form controls only have <code>sm</code> and <code>lg</code> sizes: <code>xs</code> exists for buttons alone,
+          so that column shows <i>n/a</i> except next to an input group's button. Checks, radios, switches, ranges and
+          chips have no size at all. The combobox and datepicker popovers stay closed.
+        </p>
+        <p class="d-flex flex-wrap gap-2 mb-0">
+          <a href="#plain">Plain</a>
+          <a href="#floating">Floating label</a>
+          <a href="#group-prefix">Input group, prefix</a>
+          <a href="#group-suffix">Input group, suffix</a>
+          <a href="#group-button">Input group, button</a>
+          <a href="#adorn-icon">Adorn, icon</a>
+          <a href="#adorn-text">Adorn, text</a>
+          <a href="#valid-feedback">Valid, with feedback</a>
+          <a href="#valid">Valid, no feedback</a>
+          <a href="#invalid-feedback">Invalid, with feedback</a>
+          <a href="#invalid">Invalid, no feedback</a>
+          <a href="#disabled">Disabled</a>
+          <a href="#readonly">Read only</a>
+          <a href="#required">Required</a>
+          <a href="#rtl">Right to left</a>
+        </p>
+      </header>
+
+      <!-- The script at the end of the page fills each [data-matrix] section
+           with a table: a row per control, a column per size. -->
+      <section class="mb-5" data-matrix="plain" aria-labelledby="plain">
+        <h2 class="h5" id="plain">Plain</h2>
+        <p class="fg-2" data-playground-chrome>A control on its own, in a form field.</p>
+      </section>
+      <section class="mb-5" data-matrix="floating" aria-labelledby="floating">
+        <h2 class="h5" id="floating">Floating label</h2>
+        <p class="fg-2" data-playground-chrome>
+          <code>.form-floating</code> around the control and its label. Only the controls Bootstrap documents there.
+        </p>
+      </section>
+      <section class="mb-5" data-matrix="group-prefix" aria-labelledby="group-prefix">
+        <h2 class="h5" id="group-prefix">Input group, prefix</h2>
+        <p class="fg-2" data-playground-chrome>
+          An <code>.input-group-text</code> before the control. The size class sits on the group.
+        </p>
+      </section>
+      <section class="mb-5" data-matrix="group-suffix" aria-labelledby="group-suffix">
+        <h2 class="h5" id="group-suffix">Input group, suffix</h2>
+        <p class="fg-2" data-playground-chrome>An <code>.input-group-text</code> after the control.</p>
+      </section>
+      <section class="mb-5" data-matrix="group-button" aria-labelledby="group-button">
+        <h2 class="h5" id="group-button">Input group, button</h2>
+        <p class="fg-2" data-playground-chrome>
+          A button after the control. The <i>xs</i> column keeps the default input and shrinks the button, since
+          <code>btn-xs</code> is the only extra-small size.
+        </p>
+      </section>
+      <section class="mb-5" data-matrix="adorn-icon" aria-labelledby="adorn-icon">
+        <h2 class="h5" id="adorn-icon">Adorn, icon</h2>
+        <p class="fg-2" data-playground-chrome>
+          <code>.form-adorn</code> with an icon and a <code>.form-ghost</code> input.
+        </p>
+      </section>
+      <section class="mb-5" data-matrix="adorn-text" aria-labelledby="adorn-text">
+        <h2 class="h5" id="adorn-text">Adorn, text</h2>
+        <p class="fg-2" data-playground-chrome>
+          <code>.form-adorn</code> with a <code>.form-adorn-text</code> before the input.
+        </p>
+      </section>
+      <section class="mb-5" data-matrix="valid-feedback" aria-labelledby="valid-feedback">
+        <h2 class="h5" id="valid-feedback">Valid, with feedback</h2>
+        <p class="fg-2" data-playground-chrome><code>.is-valid</code> and a <code>.valid-feedback</code> message.</p>
+      </section>
+      <section class="mb-5" data-matrix="valid" aria-labelledby="valid">
+        <h2 class="h5" id="valid">Valid, no feedback</h2>
+        <p class="fg-2" data-playground-chrome><code>.is-valid</code> alone.</p>
+      </section>
+      <section class="mb-5" data-matrix="invalid-feedback" aria-labelledby="invalid-feedback">
+        <h2 class="h5" id="invalid-feedback">Invalid, with feedback</h2>
+        <p class="fg-2" data-playground-chrome>
+          <code>.is-invalid</code> and an <code>.invalid-feedback</code> message.
+        </p>
+      </section>
+      <section class="mb-5" data-matrix="invalid" aria-labelledby="invalid">
+        <h2 class="h5" id="invalid">Invalid, no feedback</h2>
+        <p class="fg-2" data-playground-chrome><code>.is-invalid</code> alone.</p>
+      </section>
+      <section class="mb-5" data-matrix="disabled" aria-labelledby="disabled">
+        <h2 class="h5" id="disabled">Disabled</h2>
+        <p class="fg-2" data-playground-chrome>The <code>disabled</code> attribute.</p>
+      </section>
+      <section class="mb-5" data-matrix="readonly" aria-labelledby="readonly">
+        <h2 class="h5" id="readonly">Read only</h2>
+        <p class="fg-2" data-playground-chrome>The <code>readonly</code> attribute, on the controls that accept it.</p>
+      </section>
+      <section class="mb-5" data-matrix="required" aria-labelledby="required">
+        <h2 class="h5" id="required">Required</h2>
+        <p class="fg-2" data-playground-chrome>
+          The <code>required</code> attribute. v6 has no required indicator class, so nothing marks it but the browser's
+          own validation.
+        </p>
+      </section>
+      <section class="mb-5" data-matrix="rtl" aria-labelledby="rtl">
+        <h2 class="h5" id="rtl">Right to left</h2>
+        <p class="fg-2" data-playground-chrome>The plain section again, in a <code>dir="rtl"</code> table.</p>
+      </section>
+    </main>
+
+    <script>
+      const SIZES = [
+        ['default', ''],
+        ['xs', 'xs'],
+        ['sm', 'sm'],
+        ['lg', 'lg']
+      ]
+
+      const TEXT = ['text', 'email', 'password', 'number', 'search', 'url', 'tel', 'date', 'time']
+      const CHECKS = ['checkbox', 'radio', 'switch']
+      const ROWS = [
+        ...TEXT,
+        'color',
+        'file',
+        'range',
+        'select',
+        'multiple select',
+        'textarea',
+        ...CHECKS,
+        'OTP',
+        'chips',
+        'combobox',
+        'datepicker'
+      ]
+
+      // The rows that start a script and a popup: the page keeps them to the plain, invalid, disabled, read only and right to left sections, so the overlay and Tab walk checks stay fast.
+      const SCRIPTED = ['OTP', 'chips', 'combobox', 'datepicker']
+
+      // What each row accepts in each section, and which sizes it has.
+      const IN =
+        (...rows) =>
+        (row) =>
+          rows.includes(row)
+      const NOT =
+        (...rows) =>
+        (row) =>
+          !rows.includes(row)
+      const SUPPORT = {
+        plain: () => true,
+        rtl: () => true,
+        floating: IN(...TEXT, 'select', 'textarea'),
+        'group-prefix': IN(...TEXT, 'file', 'select', 'textarea', 'checkbox', 'radio'),
+        'group-suffix': IN(...TEXT, 'file', 'select', 'textarea'),
+        'group-button': IN(...TEXT, 'file', 'select', 'textarea'),
+        'adorn-icon': IN(...TEXT),
+        'adorn-text': IN(...TEXT),
+        'valid-feedback': NOT('range', ...SCRIPTED),
+        valid: NOT('range', ...SCRIPTED),
+        'invalid-feedback': NOT('range'),
+        invalid: NOT('range', ...SCRIPTED),
+        disabled: () => true,
+        readonly: IN(...TEXT, 'textarea', 'OTP', 'combobox', 'datepicker'),
+        required: NOT('range', 'color', ...SCRIPTED)
+      }
+
+      const SIZED = NOT('range', 'chips', ...CHECKS)
+      const hasSize = (row, size) => size === 'default' || (size !== 'xs' && SIZED(row))
+
+      const SEARCH_ICON =
+        '<svg class="bi" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>'
+
+      const slug = (value) => value.replaceAll(' ', '-').toLowerCase()
+
+      // The control alone. `sizeClass` is already the full class, like form-control-sm.
+      function control(row, { id, size, state, attributes, describedby }) {
+        const label = `${row} ${size}`
+        const sizeClass = size ? ` form-control-${size}` : ''
+        const aria = `aria-label="${label}"${describedby ? ` aria-describedby="${describedby}"` : ''}`
+        const invalid = state === 'is-invalid' ? ' aria-invalid="true"' : ''
+        const cls = state ? ` ${state}` : ''
+        const attrs = attributes ? ` ${attributes}` : ''
+
+        if (TEXT.includes(row)) {
+          return `<input type="${row}" class="form-control${sizeClass}${cls}" id="${id}" ${aria}${invalid}${attrs}>`
+        }
+
+        switch (row) {
+          case 'color':
+            return `<input type="color" class="form-control${sizeClass}${cls}" id="${id}" ${aria}${invalid}${attrs}>`
+          case 'file':
+            return `<input type="file" class="form-control${sizeClass}${cls}" id="${id}" ${aria}${invalid}${attrs}>`
+          case 'range':
+            return `<div class="form-range"><input type="range" class="form-range-input" id="${id}" ${aria}${attrs}></div>`
+          case 'select':
+            return `<select class="form-control${sizeClass}${cls}" id="${id}" ${aria}${invalid}${attrs}><option value="">Choose…</option><option>One</option><option>Two</option></select>`
+          case 'multiple select':
+            return `<select class="form-control${sizeClass}${cls}" id="${id}" multiple size="3" ${aria}${invalid}${attrs}><option>One</option><option>Two</option><option>Three</option></select>`
+          case 'textarea':
+            return `<textarea class="form-control${sizeClass}${cls}" id="${id}" rows="2" ${aria}${invalid}${attrs}></textarea>`
+          case 'OTP':
+            return `<div class="otp otp-connected${size ? ` otp-${size}` : ''}${cls}" data-bs-otp><input type="text" class="otp-input" id="${id}" maxlength="4" inputmode="numeric" autocomplete="one-time-code" ${aria}${invalid}${attrs}></div>`
+          case 'chips':
+            return `<div class="combobox-control${cls}" data-bs-toggle="combobox" data-bs-name="${id}" data-bs-multiple="true"><input class="form-ghost combobox-input" id="${id}" placeholder="Add a tag" ${aria}${invalid}${attrs}></div><div class="menu" aria-label="Tags"><button class="menu-item" type="button" data-bs-value="one">One</button><button class="menu-item" type="button" data-bs-value="two">Two</button></div>`
+          case 'combobox':
+            return `<div class="combobox" data-bs-toggle="combobox" data-bs-name="${id}"><input class="form-control${sizeClass}${cls} combobox-input" id="${id}" placeholder="Choose…" ${aria}${invalid}${attrs}></div><div class="menu" aria-label="Options"><button class="menu-item" type="button" data-bs-value="one">One</button><button class="menu-item" type="button" data-bs-value="two">Two</button></div>`
+          case 'datepicker':
+            return `<input type="text" class="form-control${sizeClass}${cls}" id="${id}" data-bs-toggle="datepicker" data-bs-locale="en-US" autocomplete="off" placeholder="Choose date…" ${aria}${invalid}${attrs}>`
+          default:
+            // checkbox, radio, switch
+            return ''
+        }
+      }
+
+      function check(row, { id, state, attributes, describedby, grouped }) {
+        const invalid = state === 'is-invalid' ? ' aria-invalid="true"' : ''
+        const attrs = `${attributes ? ` ${attributes}` : ''}${describedby ? ` aria-describedby="${describedby}"` : ''}`
+        const type = row === 'radio' ? 'radio' : 'checkbox'
+        const cls = state ? ` ${state}` : ''
+        if (grouped) {
+          return `<input type="${type}" class="${type === 'radio' ? 'radio' : 'check'}${cls}" id="${id}" aria-label="${row}"${invalid}${attrs}>`
+        }
+
+        if (row === 'switch') {
+          return `<div class="form-field"><div class="switch"><input type="checkbox" class="${state}" id="${id}" role="switch" switch${invalid}${attrs}></div><div class="form-field-content"><label for="${id}">switch</label></div></div>`
+        }
+
+        return `<div class="form-field"><input type="${type}" class="${type === 'radio' ? 'radio' : 'check'}${cls}" id="${id}"${invalid}${attrs}><div class="form-field-content"><label for="${id}">${row}</label></div></div>`
+      }
+
+      function build(section, row, size) {
+        const sizeName = size === 'default' ? '' : size
+        const id = `m-${section}-${slug(row)}-${size}`
+        const options = { id, size: sizeName, state: '', attributes: '', describedby: '' }
+        const feedback = section.endsWith('-feedback')
+        const kind = section.replace('-feedback', '')
+        const isCheck = CHECKS.includes(row)
+
+        if (kind === 'valid' || kind === 'invalid') {
+          options.state = `is-${kind}`
+        }
+
+        if (kind === 'disabled' || kind === 'readonly' || kind === 'required') {
+          options.attributes = kind
+        }
+
+        const message = kind === 'valid' ? 'valid' : 'invalid'
+        if (feedback) {
+          options.describedby = `${id}-feedback`
+        }
+
+        const feedbackMarkup = feedback
+          ? `<div id="${id}-feedback" class="${message}-feedback">${kind === 'valid' ? 'Looks good!' : 'Please check this.'}</div>`
+          : ''
+
+        // Layouts
+        if (section === 'floating') {
+          const inner = control(row, options)
+          const withPlaceholder = inner.includes('<input') ? inner.replace('<input ', '<input placeholder=" " ') : inner
+          const labelled = withPlaceholder.replace(/ aria-label="[^"]*"/, '')
+          return `<div class="form-floating"><label for="${id}">${row}</label>${labelled}</div>`
+        }
+
+        if (section.startsWith('group-')) {
+          const groupSize = sizeName === 'xs' ? '' : sizeName
+          const groupClass = `input-group${groupSize ? ` input-group-${groupSize}` : ''}`
+          const inner = isCheck
+            ? `<div class="input-group-text">${check(row, { ...options, grouped: true })}</div><input type="text" class="form-control" aria-label="${row} text">`
+            : control(row, { ...options, size: '' })
+          if (section === 'group-prefix') {
+            return isCheck
+              ? `<div class="${groupClass}">${inner}</div>`
+              : `<div class="${groupClass}"><span class="input-group-text">@</span>${inner}</div>`
+          }
+
+          if (section === 'group-suffix') {
+            return `<div class="${groupClass}">${inner}<span class="input-group-text">.com</span></div>`
+          }
+
+          const buttonSize = sizeName ? ` btn-${sizeName}` : ''
+          return `<div class="${groupClass}">${inner}<button type="button" class="btn-outline theme-secondary${buttonSize}">Go</button></div>`
+        }
+
+        if (section.startsWith('adorn-')) {
+          const type = row === 'datepicker' ? 'text' : row
+          const adorn =
+            section === 'adorn-icon'
+              ? `<div class="form-adorn-icon" aria-hidden="true">${SEARCH_ICON}</div>`
+              : '<span class="form-adorn-text" aria-hidden="true">$</span>'
+          const picker =
+            row === 'datepicker' ? ' data-bs-toggle="datepicker" data-bs-locale="en-US" autocomplete="off"' : ''
+          return `<label class="form-control${sizeName ? ` form-control-${sizeName}` : ''} form-adorn">${adorn}<input type="${type}" class="form-ghost" id="${id}" aria-label="${row} ${size}"${picker}></label>`
+        }
+
+        if (isCheck) {
+          // The check styles take the feedback from inside the form field.
+          return check(row, options).replace(/<\/div><\/div>$/, `${feedbackMarkup}</div></div>`)
+        }
+
+        return `<div class="form-field">${control(row, options)}${feedbackMarkup}</div>`
+      }
+
+      for (const section of document.querySelectorAll('[data-matrix]')) {
+        const name = section.dataset.matrix
+        const table = document.createElement('table')
+        table.className = 'pg-matrix'
+        table.setAttribute('aria-labelledby', section.getAttribute('aria-labelledby'))
+        if (name === 'rtl') {
+          table.dir = 'rtl'
+        }
+
+        const head = table.createTHead().insertRow()
+        const corner = document.createElement('th')
+        corner.scope = 'col'
+        corner.innerHTML = '<span class="visually-hidden">Control</span>'
+        head.append(corner)
+        for (const [label] of SIZES) {
+          const th = document.createElement('th')
+          th.scope = 'col'
+          th.textContent = label
+          head.append(th)
+        }
+
+        const body = table.createTBody()
+        for (const row of ROWS) {
+          if (!SUPPORT[name](row)) {
+            continue
+          }
+
+          const tr = body.insertRow()
+          const th = document.createElement('th')
+          th.scope = 'row'
+          th.textContent = row
+          tr.append(th)
+          for (const [size] of SIZES) {
+            const td = tr.insertCell()
+            const buttonXs = name === 'group-button' && size === 'xs'
+            if (!hasSize(row, size) && !buttonXs) {
+              td.className = 'pg-na'
+              td.textContent = 'n/a'
+              continue
+            }
+
+            td.innerHTML = build(name, row, size)
+          }
+        }
+
+        section.append(table)
+      }
+    </script>
+  </body>
+</html>
