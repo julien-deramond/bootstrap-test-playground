@@ -50,6 +50,10 @@ Each page describes itself in its `<head>`, and the index picks it up:
 
 Without a description, the header's lead paragraph (`.fs-lg`) is used. Every `<h2 id="…">` becomes a searchable example heading, and the Bootstrap classes in the markup, outside `data-playground-chrome`, become searchable classes. Kitchen sink pages are tagged `components` or `forms`. Give new pages a description and a few tags, reusing existing tags where they fit, so they stay easy to find.
 
+## Native HTML elements
+
+[`pages/elements.html`](../pages/elements.html) shows the HTML elements Bootstrap's reboot styles, with no Bootstrap class: sections, text, lists, tables, forms (every input type, `select`, `meter`, `progress`, in their disabled, read only, invalid, checked and indeterminate states), embedded content and interactive elements (`details`, an open and a modal `dialog`, a popover). Each group is written once and shown twice, in a light and a dark column (`data-bs-theme` on each), so `color-scheme` and `light-dark()` meet the browser's own controls. The *Bootstrap CSS* switch in the page's header, or `?css=none`, disables the shared stylesheets to show the same markup with the browser's defaults and see what the reboot changes. It belongs to this page: the toolbar's *Styles* menu has no such value.
+
 ## Starter screens
 
 Adapted from Bootstrap's own examples (`site/src/assets/examples/`). Like the real screens, each one credits its source with a `playground-source` meta tag (see below). They load the shared styles, so they show the working copy, or whichever config you pick in the toolbar.
