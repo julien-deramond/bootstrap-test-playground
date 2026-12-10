@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Placement matrix</title>
+    <meta
+      name="description"
+      content="Placement matrix: a tooltip, a popover and a menu opened from the center, the corners and the edges of the viewport, inside a scrollable panel, inside a transformed container and inside a fixed container, with the placement (top, right, bottom, left) and the menu alignment picked in the URL. The smoke suite opens every one in LTR and RTL and checks it stays in the viewport, off its trigger and unclipped."
+    />
+    <meta name="playground-tags" content="components, javascript, rtl" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <style>
+      /* A screen tall, so its cells sit in the corners, at the edges and at
+         the center of the viewport once the page is scrolled to it. */
+      .pg-stage {
+        position: relative;
+        height: 100vh;
+        min-height: 28rem;
+        border-block: 1px solid var(--bs-border-color);
+      }
+
+      .pg-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: start;
+        inline-size: max-content;
+      }
+
+      .pg-stage > .pg-cell {
+        position: absolute;
+      }
+
+      .pg-at-top-start {
+        inset-block-start: 0;
+        inset-inline-start: 0;
+      }
+
+      .pg-at-top-center {
+        inset-block-start: 0;
+        inset-inline-start: 50%;
+        translate: -50% 0;
+      }
+
+      .pg-at-top-end {
+        inset-block-start: 0;
+        inset-inline-end: 0;
+      }
+
+      .pg-at-middle-start {
+        inset-block-start: 50%;
+        inset-inline-start: 0;
+        translate: 0 -50%;
+      }
+
+      .pg-at-center {
+        inset-block-start: 50%;
+        inset-inline-start: 50%;
+        translate: -50% -50%;
+      }
+
+      .pg-at-middle-end {
+        inset-block-start: 50%;
+        inset-inline-end: 0;
+        translate: 0 -50%;
+      }
+
+      .pg-at-bottom-start {
+        inset-block-end: 0;
+        inset-inline-start: 0;
+      }
+
+      .pg-at-bottom-center {
+        inset-block-end: 0;
+        inset-inline-start: 50%;
+        translate: -50% 0;
+      }
+
+      .pg-at-bottom-end {
+        inset-block-end: 0;
+        inset-inline-end: 0;
+      }
+
+      /* A scroll container with overflow: auto, taller and wider than its
+         box. The cells sit at its top, its middle and its bottom edge. */
+      .pg-scroll {
+        position: relative;
+        block-size: 18rem;
+        overflow: auto;
+        border: 1px solid var(--bs-border-color);
+      }
+
+      .pg-scroll-content {
+        position: relative;
+        block-size: 36rem;
+        inline-size: 150%;
+      }
+
+      .pg-scroll-content > .pg-cell {
+        position: absolute;
+      }
+
+      .pg-in-top-start {
+        inset-block-start: 0;
+        inset-inline-start: 0;
+      }
+
+      .pg-in-middle-center {
+        inset-block-start: 50%;
+        inset-inline-start: 50%;
+      }
+
+      .pg-in-bottom-end {
+        inset-block-end: 0;
+        inset-inline-end: 0;
+      }
+
+      .pg-transformed {
+        padding: 2rem;
+        border: 1px solid var(--bs-border-color);
+        transform: translate(1rem, 0.5rem) scale(0.9);
+      }
+
+      /* A box fixed to the bottom of the viewport, between the stage's bottom
+         cells so it never covers one. The page keeps room for it, so it never
+         covers a focused control either. */
+      .pg-fixed {
+        position: fixed;
+        inset-block-end: 0;
+        inset-inline-start: 25%;
+        z-index: 10;
+        padding: 0.5rem;
+        border: 1px solid var(--bs-border-color);
+        background-color: var(--bs-body-bg);
+      }
+
+      html {
+        scroll-padding-block-end: 8rem;
+      }
+
+      main {
+        padding-block-end: 8rem;
+      }
+    </style>
+    <script type="module" src="/pages/placement.js"></script>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="container py-5" data-playground-chrome>
+        <p class="mb-2"><a href="/">Playground</a> / Pages</p>
+        <h1>Placement matrix</h1>
+        <p class="fs-lg fg-2">
+          A tooltip, a popover and a menu from the same spot, in every place their position can go wrong: the corners,
+          the edges and the center of the viewport, a scrollable panel, a transformed container and a fixed one. The
+          placement and the menu alignment come from the URL, and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> flips the
+          direction.
+        </p>
+        <nav aria-label="Placement">
+          <p class="mb-2">
+            Placement:
+            <a href="?placement=top">top</a>, <a href="?placement=right">right</a>,
+            <a href="?placement=bottom">bottom</a>, <a href="?placement=left">left</a>. Menu alignment:
+            <a href="?align=start">start</a>, <a href="?align=end">end</a>.
+          </p>
+        </nav>
+        <p class="fg-2">
+          The smoke suite opens each one and checks the floating element is inside the viewport, doesn't cover its
+          trigger and isn't cut off by a scroll container. Where it ends up is what counts, not the placement asked for:
+          Floating UI is allowed to flip and shift.
+        </p>
+      </header>
+
+      <section class="pg-stage" aria-labelledby="viewport">
+        <h2 class="visually-hidden" id="viewport">Viewport</h2>
+        <div class="pg-cell pg-at-top-start" data-pg-group="viewport" data-pg-position="top-start">
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="tooltip"
+            data-bs-title="Tooltip"
+            data-pg-kind="tooltip"
+          >
+            Tip
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="popover"
+            data-bs-title="Popover"
+            data-bs-content="Popover content that runs over a few words."
+            data-pg-kind="popover"
+          >
+            Pop
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="menu"
+            aria-expanded="false"
+            data-pg-kind="menu"
+          >
+            Menu
+          </button>
+          <div class="menu">
+            <a class="menu-item" href="#">Action</a>
+            <a class="menu-item" href="#">Another action</a>
+            <a class="menu-item" href="#">Something else</a>
+          </div>
+        </div>
+        <div class="pg-cell pg-at-top-center" data-pg-group="viewport" data-pg-position="top-center">
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="tooltip"
+            data-bs-title="Tooltip"
+            data-pg-kind="tooltip"
+          >
+            Tip
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="popover"
+            data-bs-title="Popover"
+            data-bs-content="Popover content that runs over a few words."
+            data-pg-kind="popover"
+          >
+            Pop
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="menu"
+            aria-expanded="false"
+            data-pg-kind="menu"
+          >
+            Menu
+          </button>
+          <div class="menu">
+            <a class="menu-item" href="#">Action</a>
+            <a class="menu-item" href="#">Another action</a>
+            <a class="menu-item" href="#">Something else</a>
+          </div>
+        </div>
+        <div class="pg-cell pg-at-top-end" data-pg-group="viewport" data-pg-position="top-end">
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="tooltip"
+            data-bs-title="Tooltip"
+            data-pg-kind="tooltip"
+          >
+            Tip
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="popover"
+            data-bs-title="Popover"
+            data-bs-content="Popover content that runs over a few words."
+            data-pg-kind="popover"
+          >
+            Pop
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="menu"
+            aria-expanded="false"
+            data-pg-kind="menu"
+          >
+            Menu
+          </button>
+          <div class="menu">
+            <a class="menu-item" href="#">Action</a>
+            <a class="menu-item" href="#">Another action</a>
+            <a class="menu-item" href="#">Something else</a>
+          </div>
+        </div>
+        <div class="pg-cell pg-at-middle-start" data-pg-group="viewport" data-pg-position="middle-start">
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="tooltip"
+            data-bs-title="Tooltip"
+            data-pg-kind="tooltip"
+          >
+            Tip
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="popover"
+            data-bs-title="Popover"
+            data-bs-content="Popover content that runs over a few words."
+            data-pg-kind="popover"
+          >
+            Pop
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="menu"
+            aria-expanded="false"
+            data-pg-kind="menu"
+          >
+            Menu
+          </button>
+          <div class="menu">
+            <a class="menu-item" href="#">Action</a>
+            <a class="menu-item" href="#">Another action</a>
+            <a class="menu-item" href="#">Something else</a>
+          </div>
+        </div>
+        <div class="pg-cell pg-at-center" data-pg-group="viewport" data-pg-position="center">
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="tooltip"
+            data-bs-title="Tooltip"
+            data-pg-kind="tooltip"
+          >
+            Tip
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="popover"
+            data-bs-title="Popover"
+            data-bs-content="Popover content that runs over a few words."
+            data-pg-kind="popover"
+          >
+            Pop
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="menu"
+            aria-expanded="false"
+            data-pg-kind="menu"
+          >
+            Menu
+          </button>
+          <div class="menu">
+            <a class="menu-item" href="#">Action</a>
+            <a class="menu-item" href="#">Another action</a>
+            <a class="menu-item" href="#">Something else</a>
+          </div>
+        </div>
+        <div class="pg-cell pg-at-middle-end" data-pg-group="viewport" data-pg-position="middle-end">
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="tooltip"
+            data-bs-title="Tooltip"
+            data-pg-kind="tooltip"
+          >
+            Tip
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="popover"
+            data-bs-title="Popover"
+            data-bs-content="Popover content that runs over a few words."
+            data-pg-kind="popover"
+          >
+            Pop
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="menu"
+            aria-expanded="false"
+            data-pg-kind="menu"
+          >
+            Menu
+          </button>
+          <div class="menu">
+            <a class="menu-item" href="#">Action</a>
+            <a class="menu-item" href="#">Another action</a>
+            <a class="menu-item" href="#">Something else</a>
+          </div>
+        </div>
+        <div class="pg-cell pg-at-bottom-start" data-pg-group="viewport" data-pg-position="bottom-start">
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="tooltip"
+            data-bs-title="Tooltip"
+            data-pg-kind="tooltip"
+          >
+            Tip
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="popover"
+            data-bs-title="Popover"
+            data-bs-content="Popover content that runs over a few words."
+            data-pg-kind="popover"
+          >
+            Pop
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="menu"
+            aria-expanded="false"
+            data-pg-kind="menu"
+          >
+            Menu
+          </button>
+          <div class="menu">
+            <a class="menu-item" href="#">Action</a>
+            <a class="menu-item" href="#">Another action</a>
+            <a class="menu-item" href="#">Something else</a>
+          </div>
+        </div>
+        <div class="pg-cell pg-at-bottom-center" data-pg-group="viewport" data-pg-position="bottom-center">
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="tooltip"
+            data-bs-title="Tooltip"
+            data-pg-kind="tooltip"
+          >
+            Tip
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="popover"
+            data-bs-title="Popover"
+            data-bs-content="Popover content that runs over a few words."
+            data-pg-kind="popover"
+          >
+            Pop
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="menu"
+            aria-expanded="false"
+            data-pg-kind="menu"
+          >
+            Menu
+          </button>
+          <div class="menu">
+            <a class="menu-item" href="#">Action</a>
+            <a class="menu-item" href="#">Another action</a>
+            <a class="menu-item" href="#">Something else</a>
+          </div>
+        </div>
+        <div class="pg-cell pg-at-bottom-end" data-pg-group="viewport" data-pg-position="bottom-end">
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="tooltip"
+            data-bs-title="Tooltip"
+            data-pg-kind="tooltip"
+          >
+            Tip
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="popover"
+            data-bs-title="Popover"
+            data-bs-content="Popover content that runs over a few words."
+            data-pg-kind="popover"
+          >
+            Pop
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="menu"
+            aria-expanded="false"
+            data-pg-kind="menu"
+          >
+            Menu
+          </button>
+          <div class="menu">
+            <a class="menu-item" href="#">Action</a>
+            <a class="menu-item" href="#">Another action</a>
+            <a class="menu-item" href="#">Something else</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="container py-5" aria-labelledby="containers">
+        <h2 class="h4 mb-4" id="containers">Containers</h2>
+
+        <h3 class="h5 mb-3" id="scroll">Scroll container</h3>
+        <div class="pg-scroll mb-5" data-pg-scroller tabindex="0" role="group" aria-labelledby="scroll">
+          <div class="pg-scroll-content">
+            <div class="pg-cell pg-in-top-start" data-pg-group="scroll" data-pg-position="top-start">
+              <button
+                type="button"
+                class="btn-solid theme-secondary btn-sm"
+                data-bs-toggle="tooltip"
+                data-bs-title="Tooltip"
+                data-pg-kind="tooltip"
+              >
+                Tip
+              </button>
+              <button
+                type="button"
+                class="btn-solid theme-secondary btn-sm"
+                data-bs-toggle="popover"
+                data-bs-title="Popover"
+                data-bs-content="Popover content that runs over a few words."
+                data-pg-kind="popover"
+              >
+                Pop
+              </button>
+              <button
+                type="button"
+                class="btn-solid theme-secondary btn-sm"
+                data-bs-toggle="menu"
+                aria-expanded="false"
+                data-pg-kind="menu"
+              >
+                Menu
+              </button>
+              <div class="menu">
+                <a class="menu-item" href="#">Action</a>
+                <a class="menu-item" href="#">Another action</a>
+                <a class="menu-item" href="#">Something else</a>
+              </div>
+            </div>
+            <div class="pg-cell pg-in-middle-center" data-pg-group="scroll" data-pg-position="middle-center">
+              <button
+                type="button"
+                class="btn-solid theme-secondary btn-sm"
+                data-bs-toggle="tooltip"
+                data-bs-title="Tooltip"
+                data-pg-kind="tooltip"
+              >
+                Tip
+              </button>
+              <button
+                type="button"
+                class="btn-solid theme-secondary btn-sm"
+                data-bs-toggle="popover"
+                data-bs-title="Popover"
+                data-bs-content="Popover content that runs over a few words."
+                data-pg-kind="popover"
+              >
+                Pop
+              </button>
+              <button
+                type="button"
+                class="btn-solid theme-secondary btn-sm"
+                data-bs-toggle="menu"
+                aria-expanded="false"
+                data-pg-kind="menu"
+              >
+                Menu
+              </button>
+              <div class="menu">
+                <a class="menu-item" href="#">Action</a>
+                <a class="menu-item" href="#">Another action</a>
+                <a class="menu-item" href="#">Something else</a>
+              </div>
+            </div>
+            <div class="pg-cell pg-in-bottom-end" data-pg-group="scroll" data-pg-position="bottom-end">
+              <button
+                type="button"
+                class="btn-solid theme-secondary btn-sm"
+                data-bs-toggle="tooltip"
+                data-bs-title="Tooltip"
+                data-pg-kind="tooltip"
+              >
+                Tip
+              </button>
+              <button
+                type="button"
+                class="btn-solid theme-secondary btn-sm"
+                data-bs-toggle="popover"
+                data-bs-title="Popover"
+                data-bs-content="Popover content that runs over a few words."
+                data-pg-kind="popover"
+              >
+                Pop
+              </button>
+              <button
+                type="button"
+                class="btn-solid theme-secondary btn-sm"
+                data-bs-toggle="menu"
+                aria-expanded="false"
+                data-pg-kind="menu"
+              >
+                Menu
+              </button>
+              <div class="menu">
+                <a class="menu-item" href="#">Action</a>
+                <a class="menu-item" href="#">Another action</a>
+                <a class="menu-item" href="#">Something else</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="h5 mb-3" id="transformed">Transformed ancestor</h3>
+        <div class="pg-transformed mb-5" role="group" aria-labelledby="transformed">
+          <div class="pg-cell" data-pg-group="transformed" data-pg-position="center">
+            <button
+              type="button"
+              class="btn-solid theme-secondary btn-sm"
+              data-bs-toggle="tooltip"
+              data-bs-title="Tooltip"
+              data-pg-kind="tooltip"
+            >
+              Tip
+            </button>
+            <button
+              type="button"
+              class="btn-solid theme-secondary btn-sm"
+              data-bs-toggle="popover"
+              data-bs-title="Popover"
+              data-bs-content="Popover content that runs over a few words."
+              data-pg-kind="popover"
+            >
+              Pop
+            </button>
+            <button
+              type="button"
+              class="btn-solid theme-secondary btn-sm"
+              data-bs-toggle="menu"
+              aria-expanded="false"
+              data-pg-kind="menu"
+            >
+              Menu
+            </button>
+            <div class="menu">
+              <a class="menu-item" href="#">Action</a>
+              <a class="menu-item" href="#">Another action</a>
+              <a class="menu-item" href="#">Something else</a>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="h5 mb-3" id="fixed-heading">Fixed ancestor</h3>
+        <p>The box fixed to the bottom of the viewport holds the last set.</p>
+      </section>
+
+      <div class="pg-fixed" role="group" aria-label="Fixed ancestor">
+        <div class="pg-cell" data-pg-group="fixed" data-pg-position="center">
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="tooltip"
+            data-bs-title="Tooltip"
+            data-pg-kind="tooltip"
+          >
+            Tip
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="popover"
+            data-bs-title="Popover"
+            data-bs-content="Popover content that runs over a few words."
+            data-pg-kind="popover"
+          >
+            Pop
+          </button>
+          <button
+            type="button"
+            class="btn-solid theme-secondary btn-sm"
+            data-bs-toggle="menu"
+            aria-expanded="false"
+            data-pg-kind="menu"
+          >
+            Menu
+          </button>
+          <div class="menu">
+            <a class="menu-item" href="#">Action</a>
+            <a class="menu-item" href="#">Another action</a>
+            <a class="menu-item" href="#">Something else</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
