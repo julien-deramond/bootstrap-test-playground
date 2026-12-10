@@ -348,6 +348,7 @@ export default [
       '/kitchen-sink/components-tab.html',
       '/kitchen-sink/components-tooltip.html',
       '/pages/color-modes.html',
+      '/pages/compositions.html',
       '/pages/custom-property-prefix.html',
       '/pages/focus.html',
       '/pages/forced-colors.html',
