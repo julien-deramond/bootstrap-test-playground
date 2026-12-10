@@ -29,6 +29,10 @@ for (const variant of VARIANTS) {
             await expect.soft(section, `example #${id}`).toHaveScreenshot(baseline([...name, `${id}.png`]))
           }
         } else {
+          // An indeterminate <progress> animates in the browser's own shadow
+          // DOM, out of reach of Playwright's `animations: 'disabled'`, so no
+          // two screenshots match. Its track keeps its space and goes blank.
+          await page.addStyleTag({ content: 'progress:indeterminate { visibility: hidden; }' })
           await expect.soft(page).toHaveScreenshot(baseline([...name, 'page.png']), { fullPage: true })
         }
       })
