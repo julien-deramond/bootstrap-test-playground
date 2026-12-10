@@ -556,7 +556,7 @@ export default [
     rule: 'color-contrast',
     colors: '#ffffff on #0087fe',
     configs: ['no-gradients'],
-    pages: ['/kitchen-sink/components-nav.html'],
+    pages: ['/kitchen-sink/components-nav.html', '/pages/compositions.html'],
     issue: 183
   },
   {
@@ -603,6 +603,7 @@ export default [
     configs: ['compact'],
     pages: [
       '/kitchen-sink/components-pagination.html',
+      '/pages/compositions.html',
       '/pages/elements.html',
       '/pages/marketing-product.html'
     ],
@@ -638,6 +639,7 @@ export default [
     themes: ['dark'],
     configs: ['gray-cool'],
     pages: [
+      '/pages/compositions.html',
       '/pages/icons.html',
       '/screens/cards.html',
       '/screens/dashboard.html'
@@ -696,6 +698,7 @@ export default [
     themes: ['dark'],
     configs: ['gray-warm'],
     pages: [
+      '/pages/compositions.html',
       '/pages/icons.html',
       '/screens/cards.html',
       '/screens/dashboard.html'
