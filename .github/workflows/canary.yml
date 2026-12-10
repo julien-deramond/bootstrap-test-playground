@@ -150,8 +150,16 @@ jobs:
           bot="41898282+github-actions[bot]@users.noreply.github.com"
           number=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:$BRANCH&state=open" --jq '.[0].number // empty')
 
-          # Someone took the pull request over: don't force-push over their commits.
-          if [ -n "$number" ] && git fetch -q origin "$BRANCH" && git log --format=%ae "origin/main..origin/$BRANCH" | grep -Fxqv "$bot"; then
+          # Someone took the pull request over: don't force-push over their
+          # commits. Ask the compare API, not git: this checkout is shallow, so
+          # main's commits already in the branch would look like the branch's own.
+          # Merge commits (main merged into the branch) carry no work of their own.
+          if [ -n "$number" ]; then
+            authors=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$BRANCH" --jq '.commits[] | select((.parents | length) == 1) | .commit.author.email')
+          else
+            authors=
+          fi
+          if [ -n "$authors" ] && printf '%s\n' "$authors" | grep -Fxqv "$bot"; then
             gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$number/comments" --silent \
               -f body="main moved to \`${to:0:7}\`, but this branch has commits of its own, so the canary left it alone. The new report is in the [run's *canary-report* artifact]($run_url). Merge or close this pull request to let the canary take over again."
             echo "The canary branch has commits of its own: left it alone."
