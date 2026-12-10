@@ -1,0 +1,29 @@
+/*
+ * Page glue for screens/products.html. Everything else comes from Bootstrap.
+ *
+ * Custom CSS this screen needed, for upstream token requests:
+ * - a sidebar and content layout with a fixed sidebar column (`.grid-cols-*`
+ *   only has equal columns)
+ * - an auto-fill grid of cards (`.grid-cols-*` has no minimum column width)
+ * - a placeholder picture box: the card image has no empty state
+ */
+
+@layer custom {
+  .products-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  }
+
+  .products-thumb {
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+}

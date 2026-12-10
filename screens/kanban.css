@@ -1,0 +1,21 @@
+/*
+ * Page glue for screens/kanban.html. Everything else comes from Bootstrap.
+ *
+ * Custom CSS this screen needed, for upstream token requests:
+ * - a board that scrolls sideways with fixed-width columns (no column-width or
+ *   horizontal scroll container utility)
+ * - the scroll container takes tabindex="0" so the keyboard can scroll it
+ * Not covered: dragging cards between columns (no drag and drop in Bootstrap).
+ */
+
+@layer custom {
+  .kanban-board {
+    padding-block-end: var(--spacer-3);
+    overflow-x: auto;
+  }
+
+  .kanban-column {
+    flex: 0 0 18rem;
+    width: 18rem;
+  }
+}

@@ -366,6 +366,7 @@ export default [
       '/screens/login-03.html',
       '/screens/login-04.html',
       '/screens/login-05.html',
+      '/screens/products.html',
       '/screens/signup-01.html',
       '/screens/signup-02.html',
       '/screens/signup-03.html',

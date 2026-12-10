@@ -1,0 +1,521 @@
+<!doctype html>
+<!-- Original Bootstrap v6 screen, modelled on common app shapes. Not ported from shadcn/ui, so no source credit. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Screens: Kanban</title>
+    <meta
+      name="description"
+      content="A project board with columns of cards, labels, due dates, stacked avatars and a card menu."
+    />
+    <meta name="playground-tags" content="cards, menu, avatar, layout" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <link rel="stylesheet" href="/screens/kanban.css" />
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <!-- Icons: Lucide (ISC License), https://lucide.dev -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol
+        id="plus"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol
+        id="ellipsis"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="19" cy="12" r="1" />
+        <circle cx="5" cy="12" r="1" />
+      </symbol>
+      <symbol
+        id="calendar"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M8 2v4" />
+        <path d="M16 2v4" />
+        <rect width="18" height="18" x="3" y="4" rx="2" />
+        <path d="M3 10h18" />
+      </symbol>
+    </svg>
+
+    <main class="d-flex flex-column gap-7 p-5 md:p-9">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex flex-column gap-1">
+          <h1 class="fs-xl fw-semibold mb-0">Release 2.4 board</h1>
+          <p class="fg-3 mb-0">Ten cards across four columns, due before the holidays.</p>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="avatar-stack avatar-stack-sm">
+            <span class="avatar avatar-sm" role="img" aria-label="Ada Lovelace">AL</span
+            ><span class="avatar avatar-sm" role="img" aria-label="Grace Hopper">GH</span
+            ><span class="avatar avatar-sm" role="img" aria-label="Alan Turing">AT</span
+            ><span class="avatar avatar-sm" role="img" aria-label="Edsger Dijkstra">ED</span>
+          </div>
+          <button type="button" class="btn-solid theme-secondary btn-sm">
+            <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#plus" /></svg> New card
+          </button>
+        </div>
+      </div>
+
+      <div class="kanban-board" role="region" aria-label="Board columns" tabindex="0">
+        <div class="d-flex align-items-start gap-5">
+          <section class="kanban-column d-flex flex-column gap-3" aria-labelledby="kb-col-0">
+            <div class="d-flex align-items-center justify-content-between gap-2 px-1">
+              <h2 class="fs-sm fw-semibold mb-0" id="kb-col-0">Backlog</h2>
+              <span class="badge badge-subtle theme-secondary rounded-pill">3</span>
+            </div>
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+              <li>
+                <article class="card shadow-xs" aria-labelledby="kb-card-1">
+                  <div class="card-body gap-3 p-4">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                      <h3 class="fs-sm fw-medium mb-0" id="kb-card-1">Audit the checkout copy</h3>
+                      <button
+                        type="button"
+                        class="btn-text theme-secondary btn-icon btn-sm"
+                        data-bs-toggle="menu"
+                        data-bs-placement="bottom-end"
+                        aria-expanded="false"
+                        aria-label="Actions for Audit the checkout copy"
+                      >
+                        <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                      </button>
+                      <div class="menu">
+                        <button class="menu-item" type="button">Open</button>
+                        <button class="menu-item" type="button">Assign</button>
+                        <button class="menu-item" type="button">Move to…</button>
+                        <hr class="menu-divider" />
+                        <button class="menu-item theme-danger" type="button">Delete</button>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="badge badge-subtle theme-secondary rounded-2 fw-normal">Content</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span class="d-flex align-items-center gap-1 fs-xs fg-3"
+                        ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar" /></svg>
+                        <span class="visually-hidden">Due</span> Dec 14</span
+                      >
+                      <div class="avatar-stack avatar-stack-xs">
+                        <span class="avatar avatar-xs" role="img" aria-label="Ada Lovelace">AL</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="card shadow-xs" aria-labelledby="kb-card-2">
+                  <div class="card-body gap-3 p-4">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                      <h3 class="fs-sm fw-medium mb-0" id="kb-card-2">Draft the changelog for 2.4</h3>
+                      <button
+                        type="button"
+                        class="btn-text theme-secondary btn-icon btn-sm"
+                        data-bs-toggle="menu"
+                        data-bs-placement="bottom-end"
+                        aria-expanded="false"
+                        aria-label="Actions for Draft the changelog for 2.4"
+                      >
+                        <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                      </button>
+                      <div class="menu">
+                        <button class="menu-item" type="button">Open</button>
+                        <button class="menu-item" type="button">Assign</button>
+                        <button class="menu-item" type="button">Move to…</button>
+                        <hr class="menu-divider" />
+                        <button class="menu-item theme-danger" type="button">Delete</button>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="badge badge-subtle theme-secondary rounded-2 fw-normal">Docs</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span class="d-flex align-items-center gap-1 fs-xs fg-3"
+                        ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar" /></svg>
+                        <span class="visually-hidden">Due</span> Dec 18</span
+                      >
+                      <div class="avatar-stack avatar-stack-xs">
+                        <span class="avatar avatar-xs" role="img" aria-label="Grace Hopper">GH</span
+                        ><span class="avatar avatar-xs" role="img" aria-label="Alan Turing">AT</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="card shadow-xs" aria-labelledby="kb-card-3">
+                  <div class="card-body gap-3 p-4">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                      <h3 class="fs-sm fw-medium mb-0" id="kb-card-3">Replace the legacy date picker</h3>
+                      <button
+                        type="button"
+                        class="btn-text theme-secondary btn-icon btn-sm"
+                        data-bs-toggle="menu"
+                        data-bs-placement="bottom-end"
+                        aria-expanded="false"
+                        aria-label="Actions for Replace the legacy date picker"
+                      >
+                        <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                      </button>
+                      <div class="menu">
+                        <button class="menu-item" type="button">Open</button>
+                        <button class="menu-item" type="button">Assign</button>
+                        <button class="menu-item" type="button">Move to…</button>
+                        <hr class="menu-divider" />
+                        <button class="menu-item theme-danger" type="button">Delete</button>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="badge badge-subtle theme-secondary rounded-2 fw-normal">Tech debt</span
+                      ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">Forms</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span class="d-flex align-items-center gap-1 fs-xs fg-3"
+                        ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar" /></svg>
+                        <span class="visually-hidden">Due</span> Jan 8</span
+                      >
+                      <div class="avatar-stack avatar-stack-xs">
+                        <span class="avatar avatar-xs" role="img" aria-label="Edsger Dijkstra">ED</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ul>
+            <button type="button" class="btn-text theme-secondary btn-sm justify-content-start">
+              <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#plus" /></svg> Add a card
+            </button>
+          </section>
+          <section class="kanban-column d-flex flex-column gap-3" aria-labelledby="kb-col-1">
+            <div class="d-flex align-items-center justify-content-between gap-2 px-1">
+              <h2 class="fs-sm fw-semibold mb-0" id="kb-col-1">In progress</h2>
+              <span class="badge badge-subtle theme-primary rounded-pill">2</span>
+            </div>
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+              <li>
+                <article class="card shadow-xs" aria-labelledby="kb-card-4">
+                  <div class="card-body gap-3 p-4">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                      <h3 class="fs-sm fw-medium mb-0" id="kb-card-4">Rebuild the settings navigation</h3>
+                      <button
+                        type="button"
+                        class="btn-text theme-secondary btn-icon btn-sm"
+                        data-bs-toggle="menu"
+                        data-bs-placement="bottom-end"
+                        aria-expanded="false"
+                        aria-label="Actions for Rebuild the settings navigation"
+                      >
+                        <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                      </button>
+                      <div class="menu">
+                        <button class="menu-item" type="button">Open</button>
+                        <button class="menu-item" type="button">Assign</button>
+                        <button class="menu-item" type="button">Move to…</button>
+                        <hr class="menu-divider" />
+                        <button class="menu-item theme-danger" type="button">Delete</button>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="badge badge-subtle theme-secondary rounded-2 fw-normal">Design</span
+                      ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">Accessibility</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span class="d-flex align-items-center gap-1 fs-xs fg-3"
+                        ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar" /></svg>
+                        <span class="visually-hidden">Due</span> Dec 11</span
+                      >
+                      <div class="avatar-stack avatar-stack-xs">
+                        <span class="avatar avatar-xs" role="img" aria-label="Ada Lovelace">AL</span
+                        ><span class="avatar avatar-xs" role="img" aria-label="Margaret Hamilton">MH</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="card shadow-xs" aria-labelledby="kb-card-5">
+                  <div class="card-body gap-3 p-4">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                      <h3 class="fs-sm fw-medium mb-0" id="kb-card-5">Fix focus loss when a dialog closes</h3>
+                      <button
+                        type="button"
+                        class="btn-text theme-secondary btn-icon btn-sm"
+                        data-bs-toggle="menu"
+                        data-bs-placement="bottom-end"
+                        aria-expanded="false"
+                        aria-label="Actions for Fix focus loss when a dialog closes"
+                      >
+                        <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                      </button>
+                      <div class="menu">
+                        <button class="menu-item" type="button">Open</button>
+                        <button class="menu-item" type="button">Assign</button>
+                        <button class="menu-item" type="button">Move to…</button>
+                        <hr class="menu-divider" />
+                        <button class="menu-item theme-danger" type="button">Delete</button>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="badge badge-subtle theme-secondary rounded-2 fw-normal">Bug</span
+                      ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">Accessibility</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span class="d-flex align-items-center gap-1 fs-xs fg-3"
+                        ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar" /></svg>
+                        <span class="visually-hidden">Due</span> Dec 12</span
+                      >
+                      <div class="avatar-stack avatar-stack-xs">
+                        <span class="avatar avatar-xs" role="img" aria-label="Alan Turing">AT</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ul>
+            <button type="button" class="btn-text theme-secondary btn-sm justify-content-start">
+              <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#plus" /></svg> Add a card
+            </button>
+          </section>
+          <section class="kanban-column d-flex flex-column gap-3" aria-labelledby="kb-col-2">
+            <div class="d-flex align-items-center justify-content-between gap-2 px-1">
+              <h2 class="fs-sm fw-semibold mb-0" id="kb-col-2">In review</h2>
+              <span class="badge badge-subtle theme-warning rounded-pill">3</span>
+            </div>
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+              <li>
+                <article class="card shadow-xs" aria-labelledby="kb-card-6">
+                  <div class="card-body gap-3 p-4">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                      <h3 class="fs-sm fw-medium mb-0" id="kb-card-6">Add keyboard shortcuts to the board</h3>
+                      <button
+                        type="button"
+                        class="btn-text theme-secondary btn-icon btn-sm"
+                        data-bs-toggle="menu"
+                        data-bs-placement="bottom-end"
+                        aria-expanded="false"
+                        aria-label="Actions for Add keyboard shortcuts to the board"
+                      >
+                        <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                      </button>
+                      <div class="menu">
+                        <button class="menu-item" type="button">Open</button>
+                        <button class="menu-item" type="button">Assign</button>
+                        <button class="menu-item" type="button">Move to…</button>
+                        <hr class="menu-divider" />
+                        <button class="menu-item theme-danger" type="button">Delete</button>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="badge badge-subtle theme-secondary rounded-2 fw-normal">Feature</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span class="d-flex align-items-center gap-1 fs-xs fg-3"
+                        ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar" /></svg>
+                        <span class="visually-hidden">Due</span> Dec 10</span
+                      >
+                      <div class="avatar-stack avatar-stack-xs">
+                        <span class="avatar avatar-xs" role="img" aria-label="Grace Hopper">GH</span
+                        ><span class="avatar avatar-xs" role="img" aria-label="Edsger Dijkstra">ED</span
+                        ><span class="avatar avatar-xs" role="img" aria-label="Linus Torvalds">LT</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="card shadow-xs" aria-labelledby="kb-card-7">
+                  <div class="card-body gap-3 p-4">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                      <h3 class="fs-sm fw-medium mb-0" id="kb-card-7">Move the toast stack to the top layer</h3>
+                      <button
+                        type="button"
+                        class="btn-text theme-secondary btn-icon btn-sm"
+                        data-bs-toggle="menu"
+                        data-bs-placement="bottom-end"
+                        aria-expanded="false"
+                        aria-label="Actions for Move the toast stack to the top layer"
+                      >
+                        <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                      </button>
+                      <div class="menu">
+                        <button class="menu-item" type="button">Open</button>
+                        <button class="menu-item" type="button">Assign</button>
+                        <button class="menu-item" type="button">Move to…</button>
+                        <hr class="menu-divider" />
+                        <button class="menu-item theme-danger" type="button">Delete</button>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="badge badge-subtle theme-secondary rounded-2 fw-normal">Tech debt</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span class="d-flex align-items-center gap-1 fs-xs fg-3"
+                        ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar" /></svg>
+                        <span class="visually-hidden">Due</span> Dec 13</span
+                      >
+                      <div class="avatar-stack avatar-stack-xs">
+                        <span class="avatar avatar-xs" role="img" aria-label="Margaret Hamilton">MH</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="card shadow-xs" aria-labelledby="kb-card-8">
+                  <div class="card-body gap-3 p-4">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                      <h3 class="fs-sm fw-medium mb-0" id="kb-card-8">Tidy the empty states</h3>
+                      <button
+                        type="button"
+                        class="btn-text theme-secondary btn-icon btn-sm"
+                        data-bs-toggle="menu"
+                        data-bs-placement="bottom-end"
+                        aria-expanded="false"
+                        aria-label="Actions for Tidy the empty states"
+                      >
+                        <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                      </button>
+                      <div class="menu">
+                        <button class="menu-item" type="button">Open</button>
+                        <button class="menu-item" type="button">Assign</button>
+                        <button class="menu-item" type="button">Move to…</button>
+                        <hr class="menu-divider" />
+                        <button class="menu-item theme-danger" type="button">Delete</button>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="badge badge-subtle theme-secondary rounded-2 fw-normal">Design</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span class="d-flex align-items-center gap-1 fs-xs fg-3"
+                        ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar" /></svg>
+                        <span class="visually-hidden">Due</span> Dec 15</span
+                      >
+                      <div class="avatar-stack avatar-stack-xs">
+                        <span class="avatar avatar-xs" role="img" aria-label="Ada Lovelace">AL</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ul>
+            <button type="button" class="btn-text theme-secondary btn-sm justify-content-start">
+              <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#plus" /></svg> Add a card
+            </button>
+          </section>
+          <section class="kanban-column d-flex flex-column gap-3" aria-labelledby="kb-col-3">
+            <div class="d-flex align-items-center justify-content-between gap-2 px-1">
+              <h2 class="fs-sm fw-semibold mb-0" id="kb-col-3">Done</h2>
+              <span class="badge badge-subtle theme-success rounded-pill">2</span>
+            </div>
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+              <li>
+                <article class="card shadow-xs" aria-labelledby="kb-card-9">
+                  <div class="card-body gap-3 p-4">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                      <h3 class="fs-sm fw-medium mb-0" id="kb-card-9">Ship the new onboarding emails</h3>
+                      <button
+                        type="button"
+                        class="btn-text theme-secondary btn-icon btn-sm"
+                        data-bs-toggle="menu"
+                        data-bs-placement="bottom-end"
+                        aria-expanded="false"
+                        aria-label="Actions for Ship the new onboarding emails"
+                      >
+                        <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                      </button>
+                      <div class="menu">
+                        <button class="menu-item" type="button">Open</button>
+                        <button class="menu-item" type="button">Assign</button>
+                        <button class="menu-item" type="button">Move to…</button>
+                        <hr class="menu-divider" />
+                        <button class="menu-item theme-danger" type="button">Delete</button>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="badge badge-subtle theme-secondary rounded-2 fw-normal">Content</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span class="d-flex align-items-center gap-1 fs-xs fg-3"
+                        ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar" /></svg>
+                        <span class="visually-hidden">Due</span> Dec 2</span
+                      >
+                      <div class="avatar-stack avatar-stack-xs">
+                        <span class="avatar avatar-xs" role="img" aria-label="Linus Torvalds">LT</span
+                        ><span class="avatar avatar-xs" role="img" aria-label="Grace Hopper">GH</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="card shadow-xs" aria-labelledby="kb-card-10">
+                  <div class="card-body gap-3 p-4">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                      <h3 class="fs-sm fw-medium mb-0" id="kb-card-10">Upgrade the build to the latest toolchain</h3>
+                      <button
+                        type="button"
+                        class="btn-text theme-secondary btn-icon btn-sm"
+                        data-bs-toggle="menu"
+                        data-bs-placement="bottom-end"
+                        aria-expanded="false"
+                        aria-label="Actions for Upgrade the build to the latest toolchain"
+                      >
+                        <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                      </button>
+                      <div class="menu">
+                        <button class="menu-item" type="button">Open</button>
+                        <button class="menu-item" type="button">Assign</button>
+                        <button class="menu-item" type="button">Move to…</button>
+                        <hr class="menu-divider" />
+                        <button class="menu-item theme-danger" type="button">Delete</button>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="badge badge-subtle theme-secondary rounded-2 fw-normal">Tech debt</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span class="d-flex align-items-center gap-1 fs-xs fg-3"
+                        ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar" /></svg>
+                        <span class="visually-hidden">Due</span> Dec 5</span
+                      >
+                      <div class="avatar-stack avatar-stack-xs">
+                        <span class="avatar avatar-xs" role="img" aria-label="Alan Turing">AT</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ul>
+            <button type="button" class="btn-text theme-secondary btn-sm justify-content-start">
+              <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#plus" /></svg> Add a card
+            </button>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
