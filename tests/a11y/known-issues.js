@@ -370,6 +370,28 @@ export default [
     issue: 253
   },
   {
+    // The page shows a light column in a dark page and the other way round,
+    // so each theme's failures happen in both.
+    rule: 'color-contrast',
+    colors: '#0087fe on #ffffff',
+    pages: ['/pages/elements.html'],
+    issue: 253
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#657383 on #06080a',
+    configs: ['gray-cool'],
+    pages: ['/pages/elements.html'],
+    reason: 'gray-cool config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#7f6e60 on #0a0705',
+    configs: ['gray-warm'],
+    pages: ['/pages/elements.html'],
+    reason: 'gray-warm config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
+  },
+  {
     rule: 'color-contrast',
     colors: '#dedede on #0070fa',
     pages: [
@@ -579,6 +601,7 @@ export default [
     configs: ['compact'],
     pages: [
       '/kitchen-sink/components-pagination.html',
+      '/pages/elements.html',
       '/pages/marketing-product.html'
     ],
     reason: 'compact config: its denser controls, pagination and link lists go under WCAG 2.2\'s 24px target size on purpose'

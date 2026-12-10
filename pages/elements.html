@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Native HTML elements</title>
+    <meta
+      name="description"
+      content="Native HTML elements: every element the reboot styles, with no Bootstrap class, grouped as sections, text, lists, tables, forms, embedded content and interactive elements. Native controls show their states, light and dark side by side. A toggle (or ?css=none) removes Bootstrap's CSS to show the browser's own rendering and the reboot's delta."
+    />
+    <meta name="playground-tags" content="forms, table, color-modes" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <style>
+      .pg-columns {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+        gap: 1rem;
+        margin-block-end: 2rem;
+      }
+
+      /* Each column sets its own color mode and paints it, so the two read
+         as a pair. Without Bootstrap's CSS the variables are undefined and
+         the browser's own colors apply. */
+      .pg-column {
+        padding: 1rem;
+        overflow-x: auto;
+        color: var(--bs-body-color, CanvasText);
+        background-color: var(--bs-bg-body, Canvas);
+        border: 1px solid GrayText;
+      }
+
+      .pg-column > :first-child {
+        margin-block-start: 0;
+      }
+
+      .pg-column > :last-child {
+        margin-block-end: 0;
+      }
+
+      .pg-switch {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      /* The dialog is shown inline, where it falls in the flow. */
+      .pg-column dialog[open] {
+        position: static;
+      }
+    </style>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <header data-playground-chrome>
+        <p><a href="/">Playground</a> / Pages</p>
+        <h1>Native HTML elements</h1>
+        <p>
+          Every element
+          <a href="https://github.com/twbs/bootstrap/blob/main/scss/content/_reboot.scss"
+            ><code>scss/content/_reboot.scss</code></a
+          >
+          styles, with no Bootstrap class, so the page shows the reboot, <code>color-scheme</code> and
+          <code>light-dark()</code> meeting the browser's own controls. Each group is repeated in a light and a dark
+          column.
+        </p>
+        <p class="pg-switch">
+          <input type="checkbox" id="pg-css-toggle" checked />
+          <label for="pg-css-toggle">Bootstrap CSS</label>
+        </p>
+        <p id="pg-css-status" role="status">
+          Bootstrap's CSS is on. Turn it off, or open <code>?css=none</code>, to see the same markup unstyled.
+        </p>
+        <nav aria-label="Groups">
+          <ul>
+            <li><a href="#sections">Sections</a></li>
+            <li><a href="#text">Text</a></li>
+            <li><a href="#lists">Lists</a></li>
+            <li><a href="#tables">Tables</a></li>
+            <li><a href="#forms">Forms</a></li>
+            <li><a href="#embedded">Embedded</a></li>
+            <li><a href="#interactive">Interactive</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <h2 id="sections">Sections</h2>
+      <div class="pg-columns" data-group="tpl-sections"></div>
+
+      <h2 id="text">Text</h2>
+      <div class="pg-columns" data-group="tpl-text"></div>
+
+      <h2 id="lists">Lists</h2>
+      <div class="pg-columns" data-group="tpl-lists"></div>
+
+      <h2 id="tables">Tables</h2>
+      <div class="pg-columns" data-group="tpl-tables"></div>
+
+      <h2 id="forms">Forms</h2>
+      <div class="pg-columns" data-group="tpl-forms"></div>
+
+      <h2 id="embedded">Embedded</h2>
+      <div class="pg-columns" data-group="tpl-embedded"></div>
+
+      <h2 id="interactive">Interactive</h2>
+      <div class="pg-columns" data-group="tpl-interactive"></div>
+    </main>
+
+    <!-- Each group is written once and cloned into a light and a dark column,
+         so the two never drift. -->
+    <template id="tpl-sections">
+      <header>
+        <h3>Header</h3>
+        <p>The introduction of a section.</p>
+      </header>
+      <nav aria-label="Example navigation">
+        <a href="#sections">First link</a> · <a href="#sections">Second link</a>
+      </nav>
+      <section aria-label="Example section">
+        <h4>Section</h4>
+        <p>A thematic grouping of content.</p>
+        <article>
+          <h5>Article</h5>
+          <p>A self-contained piece of content.</p>
+        </article>
+        <aside aria-label="Example aside">
+          <h6>Aside</h6>
+          <p>Content related to its surroundings.</p>
+        </aside>
+      </section>
+      <address>
+        Jane Doe<br />
+        1 Example Street<br />
+        <a href="mailto:jane@example.com">jane@example.com</a>
+      </address>
+      <hr />
+      <footer>
+        <p><small>Footer: small print.</small></p>
+      </footer>
+    </template>
+
+    <template id="tpl-text">
+      <h1>Heading 1</h1>
+      <h2>Heading 2</h2>
+      <h3>Heading 3</h3>
+      <h4>Heading 4</h4>
+      <h5>Heading 5</h5>
+      <h6>Heading 6</h6>
+      <p>
+        A paragraph with a <a href="#text">link</a>, <a>an anchor without href</a>, <strong>strong</strong>,
+        <b>bold</b>, <em>emphasis</em>, <i>italic</i>, <u>underline</u>, <s>strikethrough</s>, <del>deleted</del>,
+        <ins>inserted</ins>, <small>small</small>, <mark>mark</mark>, <abbr title="Cascading Style Sheets">CSS</abbr>,
+        <cite>cite</cite>, <q>inline quote</q>, <dfn>definition</dfn>, <time datetime="2026-12-10">10 December</time>,
+        H<sub>2</sub>O, E = mc<sup>2</sup>, <bdi>bdi</bdi>, <span lang="fr">français</span>, a<wbr />long<wbr />word and
+        a line<br />break.
+      </p>
+      <p>
+        Computer output: <code>code</code>, <kbd>Ctrl</kbd> + <kbd>K</kbd>, <samp>sample output</samp>,
+        <var>variable</var>.
+      </p>
+      <pre><code>&lt;p&gt;Preformatted code&lt;/p&gt;
+  keeps   its   whitespace</code></pre>
+      <blockquote>
+        <p>A blockquote.</p>
+      </blockquote>
+      <figure>
+        <blockquote>
+          <p>A blockquote in a figure.</p>
+        </blockquote>
+        <figcaption><cite>Someone</cite>, a source</figcaption>
+      </figure>
+      <hr />
+    </template>
+
+    <template id="tpl-lists">
+      <ul>
+        <li>An unordered list</li>
+        <li>
+          With a nested list
+          <ul>
+            <li>Nested item</li>
+            <li>
+              Nested again
+              <ol>
+                <li>Ordered item</li>
+              </ol>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <ol>
+        <li>An ordered list</li>
+        <li>
+          With a nested list
+          <ol>
+            <li>Nested item</li>
+            <li>Another one</li>
+          </ol>
+        </li>
+      </ol>
+      <ol reversed start="3">
+        <li>Reversed from three</li>
+        <li>Two</li>
+        <li>One</li>
+      </ol>
+      <menu>
+        <li>A menu</li>
+        <li>Is a list</li>
+      </menu>
+      <dl>
+        <dt>Description term</dt>
+        <dd>Its description.</dd>
+        <dt>Another term</dt>
+        <dd>One description.</dd>
+        <dd>And a second one.</dd>
+      </dl>
+    </template>
+
+    <template id="tpl-tables">
+      <table>
+        <caption>
+          A table with a header, a body and a footer
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Value</th>
+            <th scope="col">Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">First</th>
+            <td>1</td>
+            <td>A cell</td>
+          </tr>
+          <tr>
+            <th scope="row">Second</th>
+            <td>2</td>
+            <td>Another cell</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Total</th>
+            <td>3</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+      <table>
+        <caption>
+          A table with a column group and spans
+        </caption>
+        <colgroup>
+          <col />
+          <col span="2" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">Spanning</th>
+            <td colspan="2">Two columns</td>
+          </tr>
+          <tr>
+            <th scope="row" rowspan="2">Rows</th>
+            <td>A</td>
+            <td>B</td>
+          </tr>
+          <tr>
+            <td>C</td>
+            <td>D</td>
+          </tr>
+        </tbody>
+      </table>
+    </template>
+
+    <template id="tpl-forms">
+      <form action="#forms" onsubmit="return false">
+        <fieldset>
+          <legend>Text inputs</legend>
+          <p>
+            <label for="f-text">Text</label>
+            <input type="text" id="f-text" name="text" placeholder="Placeholder" />
+          </p>
+          <p>
+            <label for="f-text-value">With a value</label>
+            <input type="text" id="f-text-value" name="text-value" value="A value" />
+          </p>
+          <p>
+            <label for="f-text-disabled">Disabled</label>
+            <input type="text" id="f-text-disabled" name="text-disabled" value="Disabled" disabled />
+          </p>
+          <p>
+            <label for="f-text-readonly">Read only</label>
+            <input type="text" id="f-text-readonly" name="text-readonly" value="Read only" readonly />
+          </p>
+          <p>
+            <label for="f-text-required">Required and invalid</label>
+            <input type="text" id="f-text-required" name="text-required" required aria-invalid="true" />
+          </p>
+          <p>
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" name="email" placeholder="name@example.com" />
+          </p>
+          <p>
+            <label for="f-password">Password</label>
+            <input type="password" id="f-password" name="password" value="secret" autocomplete="off" />
+          </p>
+          <p>
+            <label for="f-search">Search</label>
+            <input type="search" id="f-search" name="search" value="Search" />
+          </p>
+          <p>
+            <label for="f-number">Number</label>
+            <input type="number" id="f-number" name="number" value="3" min="0" max="10" />
+          </p>
+          <p>
+            <label for="f-textarea">Textarea</label>
+            <textarea id="f-textarea" name="textarea" rows="3">Some text</textarea>
+          </p>
+          <p>
+            <label for="f-textarea-disabled">Disabled textarea</label>
+            <textarea id="f-textarea-disabled" name="textarea-disabled" rows="2" disabled>Disabled</textarea>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Date and time, color, file, range</legend>
+          <p>
+            <label for="f-date">Date</label>
+            <input type="date" id="f-date" name="date" value="2026-12-10" />
+          </p>
+          <p>
+            <label for="f-date-disabled">Disabled date</label>
+            <input type="date" id="f-date-disabled" name="date-disabled" value="2026-12-10" disabled />
+          </p>
+          <p>
+            <label for="f-datetime">Date and time</label>
+            <input type="datetime-local" id="f-datetime" name="datetime" value="2026-12-10T14:30" />
+          </p>
+          <p>
+            <label for="f-month">Month</label>
+            <input type="month" id="f-month" name="month" value="2026-12" />
+          </p>
+          <p>
+            <label for="f-week">Week</label>
+            <input type="week" id="f-week" name="week" value="2026-W50" />
+          </p>
+          <p>
+            <label for="f-time">Time</label>
+            <input type="time" id="f-time" name="time" value="14:30" />
+          </p>
+          <p>
+            <label for="f-color">Color</label>
+            <input type="color" id="f-color" name="color" value="#0d6efd" />
+          </p>
+          <p>
+            <label for="f-color-disabled">Disabled color</label>
+            <input type="color" id="f-color-disabled" name="color-disabled" value="#0d6efd" disabled />
+          </p>
+          <p>
+            <label for="f-file">File</label>
+            <input type="file" id="f-file" name="file" />
+          </p>
+          <p>
+            <label for="f-file-multiple">Several files</label>
+            <input type="file" id="f-file-multiple" name="file-multiple" multiple />
+          </p>
+          <p>
+            <label for="f-file-disabled">Disabled file</label>
+            <input type="file" id="f-file-disabled" name="file-disabled" disabled />
+          </p>
+          <p>
+            <label for="f-range">Range</label>
+            <input type="range" id="f-range" name="range" min="0" max="100" value="40" />
+          </p>
+          <p>
+            <label for="f-range-disabled">Disabled range</label>
+            <input type="range" id="f-range-disabled" name="range-disabled" min="0" max="100" value="40" disabled />
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Select</legend>
+          <p>
+            <label for="f-select">Select</label>
+            <select id="f-select" name="select">
+              <option>One</option>
+              <option selected>Two</option>
+              <optgroup label="A group">
+                <option>Three</option>
+                <option disabled>Four, disabled</option>
+              </optgroup>
+            </select>
+          </p>
+          <p>
+            <label for="f-select-disabled">Disabled select</label>
+            <select id="f-select-disabled" name="select-disabled" disabled>
+              <option>One</option>
+            </select>
+          </p>
+          <p>
+            <label for="f-select-required">Required and invalid</label>
+            <select id="f-select-required" name="select-required" required aria-invalid="true">
+              <option value="">Choose…</option>
+              <option>One</option>
+            </select>
+          </p>
+          <p>
+            <label for="f-select-multiple">Multiple</label>
+            <select id="f-select-multiple" name="select-multiple" multiple size="3">
+              <option>One</option>
+              <option selected>Two</option>
+              <option>Three</option>
+            </select>
+          </p>
+          <p>
+            <label for="f-datalist">Datalist</label>
+            <input id="f-datalist" name="datalist" list="f-datalist-options" />
+            <datalist id="f-datalist-options">
+              <option value="Apple"></option>
+              <option value="Banana"></option>
+            </datalist>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Checks and radios</legend>
+          <p>
+            <input type="checkbox" id="f-check" name="check" />
+            <label for="f-check">Checkbox</label>
+          </p>
+          <p>
+            <input type="checkbox" id="f-check-checked" name="check-checked" checked />
+            <label for="f-check-checked">Checked</label>
+          </p>
+          <p>
+            <input type="checkbox" id="f-check-indeterminate" name="check-indeterminate" data-indeterminate />
+            <label for="f-check-indeterminate">Indeterminate</label>
+          </p>
+          <p>
+            <input type="checkbox" id="f-check-disabled" name="check-disabled" disabled />
+            <label for="f-check-disabled">Disabled</label>
+          </p>
+          <p>
+            <input type="checkbox" id="f-check-disabled-checked" name="check-disabled-checked" checked disabled />
+            <label for="f-check-disabled-checked">Disabled and checked</label>
+          </p>
+          <p>
+            <input type="radio" id="f-radio-1" name="radio" />
+            <label for="f-radio-1">Radio</label>
+          </p>
+          <p>
+            <input type="radio" id="f-radio-2" name="radio" checked />
+            <label for="f-radio-2">Checked radio</label>
+          </p>
+          <p>
+            <input type="radio" id="f-radio-3" name="radio-disabled" disabled />
+            <label for="f-radio-3">Disabled radio</label>
+          </p>
+          <p>
+            <input type="radio" id="f-radio-4" name="radio-disabled" checked disabled />
+            <label for="f-radio-4">Disabled and checked</label>
+          </p>
+        </fieldset>
+
+        <fieldset disabled>
+          <legend>A disabled fieldset</legend>
+          <p>
+            <label for="f-fs-text">Text</label>
+            <input type="text" id="f-fs-text" name="fs-text" value="Disabled by its fieldset" />
+          </p>
+          <p>
+            <button type="button">Button</button>
+          </p>
+        </fieldset>
+
+        <p>
+          <button type="button">Button</button>
+          <button type="submit">Submit</button>
+          <button type="reset">Reset</button>
+          <button type="button" disabled>Disabled</button>
+          <input type="button" value="Input button" />
+          <input type="submit" value="Input submit" />
+          <input type="reset" value="Input reset" />
+          <input type="button" value="Disabled input button" disabled />
+        </p>
+
+        <p>
+          <label for="f-output-a">A</label>
+          <input type="number" id="f-output-a" name="a" value="2" />
+          +
+          <label for="f-output-b">B</label>
+          <input type="number" id="f-output-b" name="b" value="3" />
+          =
+          <output name="result" for="f-output-a f-output-b">5</output>
+        </p>
+
+        <p>
+          <label for="f-meter">Meter</label>
+          <meter id="f-meter" min="0" max="100" low="30" high="70" optimum="80" value="60">60</meter>
+        </p>
+        <p>
+          <label for="f-meter-low">Meter, low</label>
+          <meter id="f-meter-low" min="0" max="100" low="30" high="70" optimum="80" value="10">10</meter>
+        </p>
+        <p>
+          <label for="f-meter-high">Meter, optimum</label>
+          <meter id="f-meter-high" min="0" max="100" low="30" high="70" optimum="80" value="90">90</meter>
+        </p>
+        <p>
+          <label for="f-progress">Progress</label>
+          <progress id="f-progress" max="100" value="40">40%</progress>
+        </p>
+        <p>
+          <label for="f-progress-indeterminate">Progress, indeterminate</label>
+          <progress id="f-progress-indeterminate" max="100">Loading</progress>
+        </p>
+      </form>
+    </template>
+
+    <template id="tpl-embedded">
+      <p>
+        <img
+          alt="A blue square with a white circle"
+          width="96"
+          height="96"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%230d6efd'/%3E%3Ccircle cx='48' cy='48' r='28' fill='%23fff'/%3E%3C/svg%3E"
+        />
+      </p>
+      <figure>
+        <picture>
+          <source
+            media="(min-width: 99999px)"
+            srcset="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 48'%3E%3Crect width='96' height='48' fill='%23198754'/%3E%3C/svg%3E"
+          />
+          <img
+            alt="A blue rectangle"
+            width="192"
+            height="96"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 96'%3E%3Crect width='192' height='96' fill='%230d6efd'/%3E%3C/svg%3E"
+          />
+        </picture>
+        <figcaption>A picture in a figure with a caption.</figcaption>
+      </figure>
+      <p>
+        <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="A circle that follows the text color">
+          <circle cx="24" cy="24" r="20" fill="currentColor" />
+        </svg>
+      </p>
+      <p>
+        <iframe
+          title="An empty frame"
+          tabindex="-1"
+          width="240"
+          height="80"
+          srcdoc='&lt;p style="font-family:sans-serif"&gt;An iframe&lt;/p&gt;'
+        ></iframe>
+      </p>
+      <p>
+        <audio controls aria-label="An audio player without a source"></audio>
+      </p>
+      <p>
+        <canvas width="120" height="60" role="img" aria-label="An empty canvas">An empty canvas</canvas>
+      </p>
+    </template>
+
+    <template id="tpl-interactive">
+      <details>
+        <summary>Details, closed</summary>
+        <p>Hidden content.</p>
+      </details>
+      <details open>
+        <summary>Details, open</summary>
+        <p>Visible content.</p>
+      </details>
+      <details>
+        <summary>Details, with a nested one</summary>
+        <details>
+          <summary>Nested</summary>
+          <p>Nested content.</p>
+        </details>
+      </details>
+      <dialog open aria-labelledby="dlg-title">
+        <h3 id="dlg-title">An unstyled dialog</h3>
+        <p>Shown with the <code>open</code> attribute, so it renders in the flow.</p>
+        <form method="dialog">
+          <button type="submit">Close</button>
+        </form>
+      </dialog>
+      <p>
+        <button type="button" data-dialog-modal>Open it as a modal</button>
+      </p>
+      <dialog data-modal aria-labelledby="dlg-modal-title">
+        <h3 id="dlg-modal-title">A modal dialog</h3>
+        <p>With a backdrop.</p>
+        <form method="dialog">
+          <button type="submit">Close</button>
+        </form>
+      </dialog>
+      <p>
+        <button type="button" popovertarget="pop">Toggle a popover</button>
+      </p>
+      <div id="pop" popover>A native popover.</div>
+      <p>
+        <a href="#interactive">A link</a>, <a href="#interactive" tabindex="-1">out of the tab order</a>,
+        <span contenteditable="true" role="textbox" aria-label="An editable span">an editable span</span>.
+      </p>
+    </template>
+
+    <script type="module">
+      const params = new URLSearchParams(location.search)
+      const toggle = document.getElementById('pg-css-toggle')
+      const status = document.getElementById('pg-css-status')
+
+      // Gives each clone its own ids, and the attributes that point to them.
+      const IDREFS = ['id', 'for', 'aria-labelledby', 'aria-describedby', 'list', 'popovertarget']
+      const prefix = (root, mode) => {
+        for (const attr of IDREFS) {
+          for (const el of root.querySelectorAll(`[${attr}]`)) {
+            el.setAttribute(
+              attr,
+              el
+                .getAttribute(attr)
+                .split(' ')
+                .map((value) => `${mode}-${value}`)
+                .join(' ')
+            )
+          }
+        }
+      }
+
+      for (const container of document.querySelectorAll('[data-group]')) {
+        const template = document.getElementById(container.dataset.group)
+        for (const mode of ['light', 'dark']) {
+          const column = document.createElement('div')
+          column.className = 'pg-column'
+          column.dataset.bsTheme = mode
+          column.setAttribute('role', 'group')
+          column.setAttribute('aria-label', `${mode[0].toUpperCase()}${mode.slice(1)} mode`)
+          column.append(template.content.cloneNode(true))
+          prefix(column, mode)
+          // Landmarks need a name of their own in each column.
+          for (const landmark of column.querySelectorAll('nav[aria-label], section[aria-label], aside[aria-label]')) {
+            landmark.setAttribute('aria-label', `${landmark.getAttribute('aria-label')}, ${mode}`)
+          }
+          container.append(column)
+        }
+      }
+
+      for (const input of document.querySelectorAll('[data-indeterminate]')) {
+        input.indeterminate = true
+      }
+
+      for (const button of document.querySelectorAll('[data-dialog-modal]')) {
+        button.addEventListener('click', () =>
+          button.closest('.pg-column').querySelector('dialog[data-modal]').showModal()
+        )
+      }
+
+      // The page's own switch: it disables the playground's shared stylesheets
+      // (the toolbar's config and Styles menu keep working underneath), so the
+      // same markup renders with the browser's defaults alone.
+      const apply = (on) => {
+        for (const link of document.querySelectorAll('link[data-playground-styles]')) {
+          link.toggleAttribute('disabled', !on)
+        }
+        toggle.checked = on
+        document.documentElement.dataset.cssNone = on ? 'false' : 'true'
+        status.textContent = on
+          ? "Bootstrap's CSS is on. Turn it off, or open ?css=none, to see the same markup unstyled."
+          : "Bootstrap's CSS is off: the browser's own rendering. Turn it on to see the reboot's delta."
+        const url = new URL(location.href)
+        if (on) {
+          url.searchParams.delete('css')
+        } else {
+          url.searchParams.set('css', 'none')
+        }
+        history.replaceState(null, '', url)
+      }
+
+      toggle.addEventListener('change', () => apply(toggle.checked))
+      if (params.get('css') === 'none') {
+        apply(false)
+      }
+    </script>
+  </body>
+</html>
