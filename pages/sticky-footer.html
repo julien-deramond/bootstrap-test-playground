@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Adapted from Bootstrap's "sticky-footer" example (site/src/assets/examples/sticky-footer/). -->
+<html lang="en" class="h-100">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sticky footer</title>
+    <meta name="description" content="Footer pinned to the bottom of the viewport with flexbox." />
+    <meta name="playground-tags" content="sticky, layout, footer" />
+    <meta
+      name="playground-source"
+      content="Bootstrap example “sticky-footer”"
+      data-url="https://github.com/twbs/bootstrap/tree/main/site/src/assets/examples/sticky-footer"
+      data-license="MIT"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <link rel="stylesheet" href="/pages/sticky-footer.css" />
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body class="d-flex flex-column h-100">
+    <!-- Begin page content -->
+    <main class="flex-shrink-0">
+      <div class="container">
+        <h1 class="mt-5">Sticky footer</h1>
+        <p class="fs-lg fw-light">
+          Pin a footer to the bottom of the viewport in desktop browsers with this custom HTML and CSS.
+        </p>
+        <p>
+          Use
+          <a href="/pages/sticky-footer-navbar.html">the sticky footer with a fixed navbar</a>
+          if need be, too.
+        </p>
+      </div>
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-1">
+      <div class="container">
+        <span class="fg-2">Place sticky footer content here.</span>
+      </div>
+    </footer>
+  </body>
+</html>
