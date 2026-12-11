@@ -366,6 +366,7 @@ export default [
       '/screens/login-03.html',
       '/screens/login-04.html',
       '/screens/login-05.html',
+      '/screens/products.html',
       '/screens/signup-01.html',
       '/screens/signup-02.html',
       '/screens/signup-03.html',
@@ -613,6 +614,15 @@ export default [
     reason: 'compact config: its denser controls, pagination and link lists go under WCAG 2.2\'s 24px target size on purpose'
   },
   {
+    // The pagination's third link is 24px wide on macOS fonts and under it on
+    // Linux, so the entry only expects it there.
+    rule: 'target-size',
+    configs: ['compact'],
+    platforms: ['linux'],
+    pages: ['/screens/products.html'],
+    reason: 'compact config: its denser pagination goes under WCAG 2.2\'s 24px target size on purpose'
+  },
+  {
     rule: 'color-contrast',
     colors: '#657383 on #06080a',
     themes: ['dark'],
@@ -631,7 +641,9 @@ export default [
       '/pages/js-api.html',
       '/screens/cards.html',
       '/screens/dashboard.html',
+      '/screens/kanban.html',
       '/screens/playground.html',
+      '/screens/products.html',
       '/screens/tasks.html'
     ],
     reason: 'gray-cool config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
@@ -666,7 +678,9 @@ export default [
       '/pages/focus.html',
       '/pages/states.html',
       '/screens/cards.html',
+      '/screens/kanban.html',
       '/screens/playground.html',
+      '/screens/products.html',
       '/screens/tasks.html'
     ],
     reason: 'gray-cool config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
@@ -690,7 +704,9 @@ export default [
       '/pages/js-api.html',
       '/screens/cards.html',
       '/screens/dashboard.html',
+      '/screens/kanban.html',
       '/screens/playground.html',
+      '/screens/products.html',
       '/screens/tasks.html'
     ],
     reason: 'gray-warm config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
@@ -725,7 +741,9 @@ export default [
       '/pages/focus.html',
       '/pages/states.html',
       '/screens/cards.html',
+      '/screens/kanban.html',
       '/screens/playground.html',
+      '/screens/products.html',
       '/screens/tasks.html'
     ],
     reason: 'gray-warm config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
