@@ -1,5 +1,6 @@
-// The layout pages (pages/layout-*.html) at every breakpoint of the page's
-// config: at each breakpoint's minimum width and one pixel below it, where the
+// The layout pages (pages/layout-*.html) and the navbar pages, whose `expand`
+// classes switch at each breakpoint (pages/navbars.html, navbars-drawer.html
+// and navbar-static.html), at every breakpoint of the page's config: at each breakpoint's minimum width and one pixel below it, where the
 // layout changes. The breakpoints are read in the page from the
 // `--breakpoint-*` tokens (the toolbar's breakpoint indicator reads them the
 // same way), so a config with other breakpoints, like `breakpoints-custom`,
@@ -16,7 +17,14 @@ import {
   VARIANTS, baseline, inScope, openPage
 } from './shared.js'
 
-const PAGES = ['/pages/layout-grid.html', '/pages/layout-cssgrid.html', '/pages/layout-containers.html']
+const PAGES = [
+  '/pages/layout-grid.html',
+  '/pages/layout-cssgrid.html',
+  '/pages/layout-containers.html',
+  '/pages/navbars.html',
+  '/pages/navbars-drawer.html',
+  '/pages/navbar-static.html'
+]
 const SMALLEST_WIDTH = 320
 const HEIGHT = 800
 

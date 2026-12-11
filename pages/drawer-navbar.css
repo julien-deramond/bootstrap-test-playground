@@ -1,0 +1,51 @@
+/* Adapted from Bootstrap's "drawer-navbar" example. */
+html,
+body {
+  overflow-x: hidden; /* Prevent scroll on narrow devices */
+}
+
+body {
+  padding-block-start: 56px;
+}
+
+/* The drawer slides in from the inline end, so RTL mirrors it. The nav link
+   colors come from Bootstrap, so they follow the color mode and the config. */
+@media (max-width: 991.98px) {
+  .drawer-collapse {
+    position: fixed;
+    inset-block: 56px 0; /* Height of the navbar */
+    inset-inline-start: 100%;
+    inline-size: 100%;
+    padding-inline: 1rem;
+    overflow-y: auto;
+    visibility: hidden;
+    background-color: #343a40;
+    transition: transform .3s ease-in-out, visibility .3s ease-in-out;
+  }
+
+  .drawer-collapse.open {
+    visibility: visible;
+    transform: translateX(-100%);
+  }
+
+  [dir="rtl"] .drawer-collapse {
+    transform: none;
+  }
+
+  [dir="rtl"] .drawer-collapse.open {
+    transform: translateX(100%);
+  }
+}
+
+.nav-scroller .nav-link {
+  padding-block: .75rem;
+  font-size: .875rem;
+}
+
+.nav-scroller .active {
+  font-weight: 500;
+}
+
+.bg-purple {
+  background-color: #6f42c1;
+}
