@@ -1493,5 +1493,57 @@ export default [
     target: /^button\[aria-label="Option"\]$/,
     pages: ['/pages/stress-text.html'],
     reason: 'the empty content case: a combobox option with no text has no size, only an aria-label'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#657383 on #06080a',
+    themes: ['dark'],
+    configs: ['gray-cool'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'gray-cool config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#657383 on #0b0f12',
+    themes: ['dark'],
+    configs: ['gray-cool'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'gray-cool config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#7f6e60 on #0a0705',
+    themes: ['dark'],
+    configs: ['gray-warm'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'gray-warm config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#7f6e60 on #110d0a',
+    themes: ['dark'],
+    configs: ['gray-warm'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'gray-warm config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#737373 on #f5f5f5',
+    themes: ['light'],
+    configs: ['shadcn'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'shadcn config: shadcn/ui\'s own muted text color, under 4.5:1 on the toast header\'s background in light'
+  },
+  {
+    rule: 'target-size',
+    configs: ['compact'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'compact config: its denser controls, pagination and link lists go under WCAG 2.2\'s 24px target size on purpose'
+  },
+  {
+    rule: 'target-size',
+    configs: ['root-62-5'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'root-62-5 config: its 62.5% root shrinks what is sized in `rem` under the 24px target size (see its README)'
   }
 ]
