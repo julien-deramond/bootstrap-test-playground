@@ -5,7 +5,7 @@
 ```text
 index.html               Home: every page, with search and filters
 pages/                   Starter screens (dashboard, checkout and sign-in forms, product and pricing marketing), utility API checks, focus rings, state matrix, forced colors, print, the JavaScript API, Bootstrap in shadow roots, the layout pages (`layout-grid`, `layout-cssgrid`, `layout-containers`)
-screens/                 Real app screens ported from shadcn/ui (dashboard, tasks, authentication, playground, cards, login and signup blocks), plus original kanban and products screens
+screens/                 Real app screens ported from shadcn/ui (dashboard, tasks, authentication, playground, cards, mail, music, login and signup blocks), plus original kanban and products screens
 kitchen-sink/            One page per component or form doc, with all of its docs examples (generated)
 compare.html             Any page in two to four panes, side by side or stacked
 matrix.html              One page or example under several configs, themes and directions
@@ -64,7 +64,7 @@ Adapted from Bootstrap's own examples (`site/src/assets/examples/`). Like the re
 
 ## Real screens
 
-Modern application screens ported from [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT): its examples (`apps/v4/app/(app)/examples/`), the cards showcase from its home page, and its login and signup blocks. Each one is rebuilt with Bootstrap v6 components and utilities, and the little custom CSS they need sticks to Bootstrap's tokens. That way they follow the color mode, the direction, the *Primary* hue and the configs. Charts are inline SVG, so there's no chart library.
+Modern application screens ported from [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT): its examples (`apps/v4/app/(app)/examples/`, and `mail` and `music` from older commits of `apps/www/app/(app)/examples/`, since shadcn/ui removed them), the cards showcase from its home page, and its login and signup blocks. Each one is rebuilt with Bootstrap v6 components and utilities, and the little custom CSS they need sticks to Bootstrap's tokens. That way they follow the color mode, the direction, the *Primary* hue and the configs. Charts are inline SVG, so there's no chart library.
 
 `screens/kanban.html` (a project board) and `screens/products.html` (a product listing with filters) are not ports: they model common app shapes with Bootstrap v6 components, so they carry no `playground-source`. They're meant as realistic test beds: the places where a screen needs custom CSS point to what Bootstrap is missing, and each screen lists its custom CSS in the comment at the top of its `.css` file.
 

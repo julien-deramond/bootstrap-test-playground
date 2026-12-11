@@ -1,0 +1,589 @@
+<!doctype html>
+<!-- Adapted from shadcn/ui’s "mail" example (apps/www/app/(app)/examples/mail/, at the last commit before shadcn/ui removed it), MIT License. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Screens: Mail</title>
+    <meta
+      name="description"
+      content="A three-pane mail client with folders, an inbox list with tabs and search, and a message view with a reply form."
+    />
+    <meta name="playground-tags" content="nav, tabs, badge, avatar, forms, layout" />
+    <meta
+      name="playground-source"
+      content="shadcn/ui example “mail”"
+      data-url="https://github.com/shadcn-ui/ui/tree/e7f8cd4566357f4ed01d4c6edbddd642be2f65bd/apps/www/app/(app)/examples/mail"
+      data-license="MIT"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <link rel="stylesheet" href="/screens/mail.css" />
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <!-- Icons: Lucide (ISC License), https://lucide.dev -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol
+        id="search"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+      <symbol
+        id="inbox"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+        <path
+          d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+        />
+      </symbol>
+      <symbol
+        id="file"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      </symbol>
+      <symbol
+        id="send"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m22 2-7 20-4-9-9-4Z" />
+        <path d="M22 2 11 13" />
+      </symbol>
+      <symbol
+        id="archive-x"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect width="20" height="5" x="2" y="3" rx="1" />
+        <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
+        <path d="m9.5 17 5-5" />
+        <path d="m9.5 12 5 5" />
+      </symbol>
+      <symbol
+        id="trash"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3 6h18" />
+        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+        <line x1="10" x2="10" y1="11" y2="17" />
+        <line x1="14" x2="14" y1="11" y2="17" />
+      </symbol>
+      <symbol
+        id="archive"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect width="20" height="5" x="2" y="3" rx="1" />
+        <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
+        <path d="M10 12h4" />
+      </symbol>
+      <symbol
+        id="clock"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </symbol>
+      <symbol
+        id="reply"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="9 17 4 12 9 7" />
+        <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
+      </symbol>
+      <symbol
+        id="reply-all"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="7 17 2 12 7 7" />
+        <polyline points="12 17 7 12 12 7" />
+        <path d="M22 18v-2a4 4 0 0 0-4-4H7" />
+      </symbol>
+      <symbol
+        id="forward"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="15 17 20 12 15 7" />
+        <path d="M4 18v-2a4 4 0 0 1 4-4h12" />
+      </symbol>
+      <symbol
+        id="ellipsis"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="19" cy="12" r="1" />
+        <circle cx="5" cy="12" r="1" />
+      </symbol>
+    </svg>
+
+    <main class="mail-layout">
+      <nav class="mail-pane p-3 d-flex flex-column gap-3" aria-label="Mailboxes">
+        <label for="account" class="visually-hidden">Account</label>
+        <select class="form-control form-control-sm" id="account">
+          <option>alicia@example.com</option>
+          <option>alicia@gmail.com</option>
+          <option>alicia@me.com</option>
+        </select>
+        <ul class="nav flex-column fs-sm">
+          <li class="nav-item">
+            <a class="nav-link flex-grow-1 justify-content-start active" href="#" aria-current="page"
+              ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#inbox" /></svg> Inbox
+              <span class="ms-auto fs-xs fg-2">128</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link flex-grow-1 justify-content-start" href="#"
+              ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#file" /></svg> Drafts
+              <span class="ms-auto fs-xs fg-2">9</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link flex-grow-1 justify-content-start" href="#"
+              ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#send" /></svg> Sent</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link flex-grow-1 justify-content-start" href="#"
+              ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#archive-x" /></svg> Junk
+              <span class="ms-auto fs-xs fg-2">23</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link flex-grow-1 justify-content-start" href="#"
+              ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#trash" /></svg> Trash</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link flex-grow-1 justify-content-start" href="#"
+              ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#archive" /></svg> Archive</a
+            >
+          </li>
+        </ul>
+        <hr class="my-0" />
+        <ul class="nav flex-column fs-sm">
+          <li class="nav-item">
+            <a class="nav-link flex-grow-1 justify-content-start" href="#"
+              >Social <span class="ms-auto fs-xs fg-2">972</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link flex-grow-1 justify-content-start" href="#"
+              >Updates <span class="ms-auto fs-xs fg-2">342</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link flex-grow-1 justify-content-start" href="#"
+              >Forums <span class="ms-auto fs-xs fg-2">128</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link flex-grow-1 justify-content-start" href="#"
+              >Shopping <span class="ms-auto fs-xs fg-2">8</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link flex-grow-1 justify-content-start" href="#"
+              >Promotions <span class="ms-auto fs-xs fg-2">21</span></a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <section class="mail-pane d-flex flex-column" aria-labelledby="mail-title">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 px-4 py-3">
+          <h1 class="fs-lg fw-bold mb-0" id="mail-title">Inbox</h1>
+          <div class="nav nav-pills" role="tablist" aria-label="Filter mail">
+            <button
+              class="nav-link active"
+              id="mail-all-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#mail-all"
+              type="button"
+              role="tab"
+              aria-controls="mail-all"
+              aria-selected="true"
+            >
+              All mail
+            </button>
+            <button
+              class="nav-link"
+              id="mail-unread-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#mail-unread"
+              type="button"
+              role="tab"
+              aria-controls="mail-unread"
+              aria-selected="false"
+            >
+              Unread
+            </button>
+          </div>
+        </div>
+        <form class="px-4 pb-4" role="search" onsubmit="return false">
+          <label for="mail-search" class="visually-hidden">Search mail</label>
+          <input type="search" class="form-control" id="mail-search" placeholder="Search" />
+        </form>
+        <div class="tab-content mail-scroll overflow-auto">
+          <div class="tab-pane active" id="mail-all" role="tabpanel" aria-labelledby="mail-all-tab" tabindex="0">
+            <ul class="list-unstyled d-flex flex-column gap-2 p-4 pt-0 mb-0">
+              <li>
+                <button
+                  type="button"
+                  class="mail-item d-flex flex-column align-items-start gap-2 w-100 p-3 rounded-5 text-start"
+                  aria-current="true"
+                >
+                  <span class="d-flex align-items-center gap-2 w-100">
+                    <span class="fw-semibold">William Smith</span>
+                    <span class="fs-xs fg-2 ms-auto">Oct 22</span>
+                  </span>
+                  <span class="fs-xs fw-medium">Meeting Tomorrow</span>
+                  <span class="mail-snippet fs-xs fg-2"
+                    >Hi, let’s have a meeting tomorrow to discuss the project. I’ve been reviewing the project details
+                    and have some ideas I’d like to share. It’s crucial that we align on our next steps to ensure the
+                    project’s success.</span
+                  >
+                  <span class="d-flex align-items-center gap-2"
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">meeting</span
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">work</span
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">important</span></span
+                  >
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="mail-item d-flex flex-column align-items-start gap-2 w-100 p-3 rounded-5 text-start"
+                >
+                  <span class="d-flex align-items-center gap-2 w-100">
+                    <span class="fw-semibold">Alice Smith</span>
+                    <span class="fs-xs fg-2 ms-auto">Oct 22</span>
+                  </span>
+                  <span class="fs-xs fw-medium">Re: Project Update</span>
+                  <span class="mail-snippet fs-xs fg-2"
+                    >Thank you for the project update. It looks great! I’ve gone through the report, and the progress is
+                    impressive. The team has done a fantastic job, and I appreciate the hard work everyone has put
+                    in.</span
+                  >
+                  <span class="d-flex align-items-center gap-2"
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">work</span
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">important</span></span
+                  >
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="mail-item d-flex flex-column align-items-start gap-2 w-100 p-3 rounded-5 text-start"
+                >
+                  <span class="d-flex align-items-center gap-2 w-100">
+                    <span class="fw-semibold">Bob Johnson</span>
+                    <span class="fs-xs fg-2 ms-auto">Apr 10</span>
+                  </span>
+                  <span class="fs-xs fw-medium">Weekend Plans</span>
+                  <span class="mail-snippet fs-xs fg-2"
+                    >Any plans for the weekend? I was thinking of going hiking in the nearby mountains. It’s been a
+                    while since we had some outdoor fun. If you’re interested, let me know, and we can plan the
+                    details.</span
+                  >
+                  <span class="d-flex align-items-center gap-2"
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">personal</span></span
+                  >
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="mail-item d-flex flex-column align-items-start gap-2 w-100 p-3 rounded-5 text-start"
+                >
+                  <span class="d-flex align-items-center gap-2 w-100">
+                    <span class="fw-semibold">Emily Davis</span
+                    ><span class="mail-unread rounded-circle bg-primary" role="img" aria-label="Unread"></span>
+                    <span class="fs-xs fg-2 ms-auto">Mar 25</span>
+                  </span>
+                  <span class="fs-xs fw-medium">Re: Question about Budget</span>
+                  <span class="mail-snippet fs-xs fg-2"
+                    >I have a question about the budget for the upcoming project. It seems like there’s a discrepancy in
+                    the allocation of resources. I’ve reviewed the budget report and identified a few areas where we
+                    might be able to optimize our spending.</span
+                  >
+                  <span class="d-flex align-items-center gap-2"
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">work</span
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">budget</span></span
+                  >
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="mail-item d-flex flex-column align-items-start gap-2 w-100 p-3 rounded-5 text-start"
+                >
+                  <span class="d-flex align-items-center gap-2 w-100">
+                    <span class="fw-semibold">Michael Wilson</span
+                    ><span class="mail-unread rounded-circle bg-primary" role="img" aria-label="Unread"></span>
+                    <span class="fs-xs fg-2 ms-auto">Mar 10</span>
+                  </span>
+                  <span class="fs-xs fw-medium">Important Announcement</span>
+                  <span class="mail-snippet fs-xs fg-2"
+                    >I have an important announcement to make during our team meeting. It pertains to a strategic shift
+                    in our approach to the upcoming product launch. We’ve received valuable feedback from our beta
+                    testers.</span
+                  >
+                  <span class="d-flex align-items-center gap-2"
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">meeting</span
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">work</span
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">important</span></span
+                  >
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="mail-item d-flex flex-column align-items-start gap-2 w-100 p-3 rounded-5 text-start"
+                >
+                  <span class="d-flex align-items-center gap-2 w-100">
+                    <span class="fw-semibold">Sarah Brown</span>
+                    <span class="fs-xs fg-2 ms-auto">Feb 15</span>
+                  </span>
+                  <span class="fs-xs fw-medium">Re: Feedback on Proposal</span>
+                  <span class="mail-snippet fs-xs fg-2"
+                    >Thank you for your feedback on the proposal. It looks great! I’m pleased to hear that you found it
+                    promising. The team worked diligently to address all the key points you raised.</span
+                  >
+                  <span class="d-flex align-items-center gap-2"
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">work</span></span
+                  >
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="mail-item d-flex flex-column align-items-start gap-2 w-100 p-3 rounded-5 text-start"
+                >
+                  <span class="d-flex align-items-center gap-2 w-100">
+                    <span class="fw-semibold">David Lee</span>
+                    <span class="fs-xs fg-2 ms-auto">Jan 5</span>
+                  </span>
+                  <span class="fs-xs fw-medium">New Project Idea</span>
+                  <span class="mail-snippet fs-xs fg-2"
+                    >I’ve been brainstorming and came up with an exciting new project idea. Let’s discuss it over lunch
+                    this week. I’ve outlined the key points in the attached document.</span
+                  >
+                  <span class="d-flex align-items-center gap-2"
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">personal</span
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">brainstorming</span></span
+                  >
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="mail-item d-flex flex-column align-items-start gap-2 w-100 p-3 rounded-5 text-start"
+                >
+                  <span class="d-flex align-items-center gap-2 w-100">
+                    <span class="fw-semibold">Olivia Wilson</span>
+                    <span class="fs-xs fg-2 ms-auto">Dec 20</span>
+                  </span>
+                  <span class="fs-xs fw-medium">Vacation Plans</span>
+                  <span class="mail-snippet fs-xs fg-2"
+                    >Let’s plan our vacation for next month. I was thinking of visiting a tropical paradise. I’ve put
+                    together some destination options and I’d love your input.</span
+                  >
+                  <span class="d-flex align-items-center gap-2"
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">personal</span
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">travel</span></span
+                  >
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div class="tab-pane" id="mail-unread" role="tabpanel" aria-labelledby="mail-unread-tab" tabindex="0">
+            <ul class="list-unstyled d-flex flex-column gap-2 p-4 pt-0 mb-0">
+              <li>
+                <button
+                  type="button"
+                  class="mail-item d-flex flex-column align-items-start gap-2 w-100 p-3 rounded-5 text-start"
+                >
+                  <span class="d-flex align-items-center gap-2 w-100">
+                    <span class="fw-semibold">Emily Davis</span
+                    ><span class="mail-unread rounded-circle bg-primary" role="img" aria-label="Unread"></span>
+                    <span class="fs-xs fg-2 ms-auto">Mar 25</span>
+                  </span>
+                  <span class="fs-xs fw-medium">Re: Question about Budget</span>
+                  <span class="mail-snippet fs-xs fg-2"
+                    >I have a question about the budget for the upcoming project. It seems like there’s a discrepancy in
+                    the allocation of resources. I’ve reviewed the budget report and identified a few areas where we
+                    might be able to optimize our spending.</span
+                  >
+                  <span class="d-flex align-items-center gap-2"
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">work</span
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">budget</span></span
+                  >
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="mail-item d-flex flex-column align-items-start gap-2 w-100 p-3 rounded-5 text-start"
+                >
+                  <span class="d-flex align-items-center gap-2 w-100">
+                    <span class="fw-semibold">Michael Wilson</span
+                    ><span class="mail-unread rounded-circle bg-primary" role="img" aria-label="Unread"></span>
+                    <span class="fs-xs fg-2 ms-auto">Mar 10</span>
+                  </span>
+                  <span class="fs-xs fw-medium">Important Announcement</span>
+                  <span class="mail-snippet fs-xs fg-2"
+                    >I have an important announcement to make during our team meeting. It pertains to a strategic shift
+                    in our approach to the upcoming product launch. We’ve received valuable feedback from our beta
+                    testers.</span
+                  >
+                  <span class="d-flex align-items-center gap-2"
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">meeting</span
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">work</span
+                    ><span class="badge badge-subtle theme-secondary rounded-2 fw-normal">important</span></span
+                  >
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <article class="mail-pane d-flex flex-column" aria-labelledby="mail-subject">
+        <div class="d-flex flex-wrap align-items-center gap-1 p-2">
+          <button type="button" class="btn-text theme-secondary btn-icon btn-sm" aria-label="Archive">
+            <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#archive" /></svg></button
+          ><button type="button" class="btn-text theme-secondary btn-icon btn-sm" aria-label="Move to junk">
+            <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#archive-x" /></svg></button
+          ><button type="button" class="btn-text theme-secondary btn-icon btn-sm" aria-label="Move to trash">
+            <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#trash" /></svg></button
+          ><button type="button" class="btn-text theme-secondary btn-icon btn-sm" aria-label="Snooze">
+            <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#clock" /></svg>
+          </button>
+          <div class="d-flex align-items-center gap-1 ms-auto">
+            <button type="button" class="btn-text theme-secondary btn-icon btn-sm" aria-label="Reply">
+              <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#reply" /></svg></button
+            ><button type="button" class="btn-text theme-secondary btn-icon btn-sm" aria-label="Reply all">
+              <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#reply-all" /></svg></button
+            ><button type="button" class="btn-text theme-secondary btn-icon btn-sm" aria-label="Forward">
+              <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#forward" /></svg>
+            </button>
+            <button
+              type="button"
+              class="btn-text theme-secondary btn-icon btn-sm"
+              data-bs-toggle="menu"
+              data-bs-placement="bottom-end"
+              aria-expanded="false"
+              aria-label="More actions"
+            >
+              <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+            </button>
+            <div class="menu">
+              <button class="menu-item" type="button">Mark as unread</button>
+              <button class="menu-item" type="button">Star thread</button>
+              <button class="menu-item" type="button">Add label</button>
+              <button class="menu-item" type="button">Mute thread</button>
+            </div>
+          </div>
+        </div>
+        <hr class="my-0" />
+        <div class="d-flex align-items-start gap-3 p-4">
+          <span class="avatar" aria-hidden="true">WS</span>
+          <div class="d-flex flex-column gap-1">
+            <h2 class="fs-md fw-semibold mb-0" id="mail-subject">Meeting Tomorrow</h2>
+            <p class="fs-sm fg-2 mb-0">William Smith, Oct 22, 2023, 9:00 AM</p>
+            <p class="fs-xs fg-2 mb-0">Reply-To: williamsmith@example.com</p>
+          </div>
+        </div>
+        <hr class="my-0" />
+        <div class="mail-body p-4 fs-sm d-flex flex-column gap-3 flex-grow-1">
+          <p class="mb-0">
+            Hi, let’s have a meeting tomorrow to discuss the project. I’ve been reviewing the project details and have
+            some ideas I’d like to share. It’s crucial that we align on our next steps to ensure the project’s success.
+          </p>
+          <p class="mb-0">
+            Please come prepared with any questions or insights you may have. Looking forward to our meeting!
+          </p>
+          <p class="mb-0">Best regards, William</p>
+        </div>
+        <hr class="my-0" />
+        <form class="d-flex flex-column gap-3 p-4" onsubmit="return false">
+          <label for="mail-reply" class="visually-hidden">Reply to William Smith</label>
+          <textarea class="form-control" id="mail-reply" rows="4" placeholder="Reply William Smith…"></textarea>
+          <div class="d-flex align-items-center justify-content-between gap-3">
+            <div class="form-field">
+              <div class="switch"><input type="checkbox" id="mail-mute" role="switch" switch /></div>
+              <label for="mail-mute" class="fs-xs">Mute this thread</label>
+            </div>
+            <button type="submit" class="btn-solid theme-secondary btn-sm">Send</button>
+          </div>
+        </form>
+      </article>
+    </main>
+  </body>
+</html>
