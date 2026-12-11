@@ -211,6 +211,7 @@ export default [
       '/kitchen-sink/forms-layout.html',
       '/kitchen-sink/forms-overview.html',
       '/kitchen-sink/forms-validation.html',
+      '/pages/album.html',
       '/pages/checkout.html',
       '/pages/coexistence.html',
       '/pages/focus.html',
@@ -340,6 +341,7 @@ export default [
     colors: '#0087fe on #f6f7f8',
     themes: ['light'],
     pages: [
+      '/pages/blog.html',
       '/pages/checkout.html',
       '/pages/focus.html',
       '/pages/navbars.html',
@@ -364,6 +366,8 @@ export default [
       '/kitchen-sink/components-stepper.html',
       '/kitchen-sink/components-tab.html',
       '/kitchen-sink/components-tooltip.html',
+      '/pages/album.html',
+      '/pages/blog.html',
       '/pages/color-modes.html',
       '/pages/compositions.html',
       '/pages/custom-property-prefix.html',
@@ -629,6 +633,7 @@ export default [
     configs: ['compact'],
     pages: [
       '/kitchen-sink/components-pagination.html',
+      '/pages/blog.html',
       '/pages/compositions.html',
       '/pages/elements.html',
       '/pages/marketing-product.html'
@@ -1615,5 +1620,25 @@ export default [
     target: /li\.nav-item$/,
     pages: ['/pages/navbars.html'],
     reason: 'Bootstrap\'s navbars example: its navbars expand from a breakpoint in px (`sm` to `2xl`), so at 200% text their links are wider than the viewport, like the product example'
+  },
+  // pages/album.html and blog.html (#66)
+  {
+    rule: 'color-contrast',
+    colors: '#727272 on #080a0c',
+    themes: ['dark'],
+    pages: ['/pages/blog.html'],
+    reason: 'pages/blog.css hard-codes the post meta color of Bootstrap 5\'s blog example, which reads on a white page only'
+  },
+  {
+    rule: 'heading-order',
+    state: 'best-practice',
+    pages: ['/pages/blog.html'],
+    reason: 'Bootstrap\'s blog example: the featured posts, the sidebar sections and the recent posts use h3, h4 and h6 for their look, whatever the level before them'
+  },
+  {
+    rule: 'resize-text',
+    target: /div\.row\.g-0\.border/,
+    pages: ['/pages/blog.html'],
+    reason: 'Bootstrap\'s blog example: the featured post cards have a fixed height (.h-md-250, 250px), so at 200% text their text is cut'
   }
 ]
