@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- Adapted from Bootstrap's "drawer-navbar" example (site/src/assets/examples/drawer-navbar/). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Navbar: side drawer</title>
+    <meta
+      name="description"
+      content="A fixed navbar whose links slide in from the side below lg, with a scrolling secondary nav and a feed of updates. Adapted from Bootstrap’s drawer-navbar example."
+    />
+    <meta name="playground-tags" content="navbar, drawer, menu, layout, responsive, fixed" />
+    <meta
+      name="playground-source"
+      content="Bootstrap example “drawer-navbar”"
+      data-url="https://github.com/twbs/bootstrap/tree/main/site/src/assets/examples/drawer-navbar"
+      data-license="MIT"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <link rel="stylesheet" href="/pages/drawer-navbar.css" />
+    <script type="module" src="/src/js/main.js"></script>
+    <script type="module" src="/pages/drawer-navbar.js"></script>
+  </head>
+  <body class="bg-1">
+    <nav class="navbar lg:navbar-expand fixed-top" data-bs-theme="dark" aria-label="Main navigation">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Drawer navbar</a>
+        <button class="navbar-toggler p-0 border-0" type="button" id="navbarSideCollapse" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+
+        <div class="drawer-collapse" id="navbarsExampleDefault">
+          <ul class="navbar-nav me-auto mb-2 lg:mb-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Notifications</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Profile</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Switch account</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" role="button" data-bs-toggle="menu" aria-expanded="false">Settings</a>
+              <div class="menu">
+                <a class="menu-item" href="#">Action</a>
+                <a class="menu-item" href="#">Another action</a>
+                <a class="menu-item" href="#">Something else here</a>
+              </div>
+            </li>
+          </ul>
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn-outline theme-success" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <div class="nav-scroller bg-body shadow-sm">
+      <nav class="nav" aria-label="Secondary navigation">
+        <a class="nav-link active" aria-current="page" href="#">Dashboard</a>
+        <a class="nav-link" href="#">
+          Friends
+          <span class="badge theme-secondary rounded-pill align-text-bottom">27</span>
+        </a>
+        <a class="nav-link" href="#">Explore</a>
+        <a class="nav-link" href="#">Suggestions</a>
+        <a class="nav-link" href="#">Link</a>
+        <a class="nav-link" href="#">Link</a>
+        <a class="nav-link" href="#">Link</a>
+        <a class="nav-link" href="#">Link</a>
+        <a class="nav-link" href="#">Link</a>
+      </nav>
+    </div>
+
+    <main class="container">
+      <div class="d-flex align-items-center p-3 my-3 fg-white bg-purple rounded shadow-sm">
+        <img class="me-3" src="/favicon.svg" alt="" width="48" height="38">
+        <div class="lh-1">
+          <h1 class="h6 mb-0 fg-white lh-1">Bootstrap</h1>
+          <small>Since 2011</small>
+        </div>
+      </div>
+
+      <div class="my-3 p-3 bg-body rounded shadow-sm">
+        <h2 class="h6 border-bottom pb-2 mb-0">Recent updates</h2>
+        <div class="d-flex fg-2 pt-3">
+          <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" width="32" height="32" role="img" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="#007bff" /></svg>
+          <p class="pb-3 mb-0 small lh-sm border-bottom">
+            <strong class="d-block fg-body">@username</strong>
+            Some representative placeholder content, with some information about this user. Imagine this being some sort of status update, perhaps?
+          </p>
+        </div>
+        <div class="d-flex fg-2 pt-3">
+          <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" width="32" height="32" role="img" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="#e83e8c" /></svg>
+          <p class="pb-3 mb-0 small lh-sm border-bottom">
+            <strong class="d-block fg-body">@username</strong>
+            Some more representative placeholder content, related to this other user. Another status update, perhaps.
+          </p>
+        </div>
+        <div class="d-flex fg-2 pt-3">
+          <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" width="32" height="32" role="img" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="#6f42c1" /></svg>
+          <p class="pb-3 mb-0 small lh-sm border-bottom">
+            <strong class="d-block fg-body">@username</strong>
+            This user also gets some representative placeholder content. Maybe they did something interesting, and you really want to highlight this in the recent updates.
+          </p>
+        </div>
+        <small class="d-block text-end mt-3">
+          <a href="#">All updates</a>
+        </small>
+      </div>
+
+      <div class="my-3 p-3 bg-body rounded shadow-sm">
+        <h2 class="h6 border-bottom pb-2 mb-0">Suggestions</h2>
+        <div class="d-flex fg-2 pt-3">
+          <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" width="32" height="32" role="img" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="#007bff" /></svg>
+          <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+            <div class="d-flex justify-content-between">
+              <strong class="fg-body">Full Name</strong>
+              <a href="#">Follow</a>
+            </div>
+            <span class="d-block">@username</span>
+          </div>
+        </div>
+        <div class="d-flex fg-2 pt-3">
+          <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" width="32" height="32" role="img" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="#007bff" /></svg>
+          <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+            <div class="d-flex justify-content-between">
+              <strong class="fg-body">Full Name</strong>
+              <a href="#">Follow</a>
+            </div>
+            <span class="d-block">@username</span>
+          </div>
+        </div>
+        <div class="d-flex fg-2 pt-3">
+          <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" width="32" height="32" role="img" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="#007bff" /></svg>
+          <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+            <div class="d-flex justify-content-between">
+              <strong class="fg-body">Full Name</strong>
+              <a href="#">Follow</a>
+            </div>
+            <span class="d-block">@username</span>
+          </div>
+        </div>
+        <small class="d-block text-end mt-3">
+          <a href="#">All suggestions</a>
+        </small>
+      </div>
+    </main>
+  </body>
+</html>

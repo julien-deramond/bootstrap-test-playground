@@ -218,6 +218,12 @@ export default [
       '/pages/js-api.html',
       '/pages/marketing-pricing.html',
       '/pages/marketing-product.html',
+      '/pages/masonry.html',
+      '/pages/navbar-bottom.html',
+      '/pages/navbar-fixed.html',
+      '/pages/navbar-static.html',
+      '/pages/navbars-drawer.html',
+      '/pages/navbars.html',
       '/pages/print.html',
       '/pages/sign-in.html',
       '/pages/states.html',
@@ -333,6 +339,7 @@ export default [
     pages: [
       '/pages/checkout.html',
       '/pages/focus.html',
+      '/pages/navbars.html',
       '/pages/states.html',
       '/pages/stress-narrow.html',
       '/screens/login-03.html',
@@ -357,10 +364,13 @@ export default [
       '/pages/color-modes.html',
       '/pages/compositions.html',
       '/pages/custom-property-prefix.html',
+      '/pages/drawer-navbar.html',
       '/pages/focus.html',
       '/pages/forced-colors.html',
       '/pages/icons.html',
       '/pages/js-api.html',
+      '/pages/masonry.html',
+      '/pages/navbars-drawer.html',
       '/pages/reboot-only.html',
       '/pages/states.html',
       '/pages/stress-text.html',
@@ -1582,5 +1592,20 @@ export default [
     configs: ['root-62-5'],
     pages: ['/pages/stress-text.html'],
     reason: 'root-62-5 config: its 62.5% root shrinks what is sized in `rem` under the 24px target size (see its README)'
+  },
+
+  // pages/navbars.html and navbars-drawer.html (#67)
+  {
+    rule: 'color-contrast',
+    colors: '#008c45 on #ffffff',
+    state: 'open',
+    pages: ['/pages/navbars-drawer.html'],
+    issue: 183
+  },
+  {
+    rule: 'resize-text',
+    target: /li\.nav-item$/,
+    pages: ['/pages/navbars.html'],
+    reason: 'Bootstrap\'s navbars example: its navbars expand from a breakpoint in px (`sm` to `2xl`), so at 200% text their links are wider than the viewport, like the product example'
   }
 ]
