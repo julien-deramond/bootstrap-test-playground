@@ -64,6 +64,8 @@ Adapted from Bootstrap's own examples (`site/src/assets/examples/`). Like the re
 
 The navbar examples are there too ([#67](https://github.com/julien-deramond/bootstrap-test-playground/issues/67)): `navbars` (every `expand` breakpoint, a container, centered links, and `nav-overflow` with and without menus), `navbars-drawer`, `navbar-static`, `navbar-fixed`, `navbar-bottom`, `drawer-navbar` (links that slide in from the side) and `masonry`. Masonry isn't part of Bootstrap, so `masonry` loads it from a CDN only with `?masonry=1`, or from its switch, and shows the cards in Bootstrap's grid alone otherwise.
 
+The content and layout examples are there too ([#66](https://github.com/julien-deramond/bootstrap-test-playground/issues/66)): `starter-template`, `jumbotron`, `cover` (a full-height dark page), `sticky-footer` and `sticky-footer-navbar` (a footer pinned to the bottom of the viewport, with a fixed navbar and a drawer in the second).
+
 ## Real screens
 
 Modern application screens ported from [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT): its examples (`apps/v4/app/(app)/examples/`, and `mail` and `music` from older commits of `apps/www/app/(app)/examples/`, since shadcn/ui removed them), the cards showcase from its home page, and its login and signup blocks. Each one is rebuilt with Bootstrap v6 components and utilities, and the little custom CSS they need sticks to Bootstrap's tokens. That way they follow the color mode, the direction, the *Primary* hue and the configs. Charts are inline SVG, so there's no chart library.
