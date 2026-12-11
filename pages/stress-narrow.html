@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-playground-busy>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stress test: the dashboard and checkout at 320px</title>
+    <meta
+      name="description"
+      content="Stress test for narrow screens: the dashboard and checkout pages in frames 320px wide, the smallest width WCAG 1.4.10 reflow asks for, so their media queries answer as on a small phone. The visual suite captures the page at 320px."
+    />
+    <meta name="playground-tags" content="layout, responsive, stress, reflow, dashboard, checkout" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <style>
+      .pg-narrow-frames {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        align-items: flex-start;
+      }
+
+      /* A frame has its own viewport, so the page inside answers to a 320px
+         screen whatever the width of this one. The script below sets its
+         height to its content. */
+      .pg-narrow-frame {
+        inline-size: 320px;
+        max-inline-size: 100%;
+        block-size: 40rem;
+        border: 1px dashed var(--bs-border-color);
+      }
+    </style>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <main class="container py-5" aria-label="Narrow screens">
+      <header class="mb-5" data-playground-chrome>
+        <p class="mb-2"><a href="/">Playground</a> / Pages</p>
+        <h1>Stress test: the dashboard and checkout at 320px</h1>
+        <p class="fs-lg fg-2">
+          Two full pages in frames 320px wide, the narrowest screen WCAG 1.4.10 (reflow) asks a page to support. A frame
+          has its own viewport, so each page's media queries answer to 320px, not to the width of this one. Color mode,
+          direction and config follow this page. See
+          <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/69">#69</a>.
+        </p>
+      </header>
+
+      <div class="pg-narrow-frames">
+        <section aria-labelledby="dashboard">
+          <h2 class="h5" id="dashboard" data-playground-chrome>Dashboard</h2>
+          <iframe class="pg-narrow-frame" title="Dashboard at 320px" data-page="/pages/dashboard.html"></iframe>
+        </section>
+        <section aria-labelledby="checkout">
+          <h2 class="h5" id="checkout" data-playground-chrome>Checkout</h2>
+          <iframe class="pg-narrow-frame" title="Checkout at 320px" data-page="/pages/checkout.html"></iframe>
+        </section>
+      </div>
+    </main>
+
+    <script type="module">
+      // Opens each page in its frame with this page's own parameters (theme,
+      // dir, config, chrome, freeze), then sizes the frame to the page so
+      // nothing scrolls inside it. <html> stays busy until both are done, for
+      // the visual suite.
+      const params = new URLSearchParams(location.search)
+      params.set('embed', '')
+
+      const frames = [...document.querySelectorAll('iframe[data-page]')]
+      await Promise.all(
+        frames.map(
+          (frame) =>
+            new Promise((resolve) => {
+              frame.addEventListener('load', resolve, { once: true })
+              frame.src = `${frame.dataset.page}?${params}`
+            })
+        )
+      )
+
+      for (const frame of frames) {
+        const doc = frame.contentDocument
+        await doc.fonts.ready
+        frame.style.blockSize = `${doc.documentElement.scrollHeight}px`
+      }
+
+      delete document.documentElement.dataset.playgroundBusy
+    </script>
+  </body>
+</html>

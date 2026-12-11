@@ -28,6 +28,7 @@
 // If an entry stops matching on one of its pages, the run fails, so the entry
 // gets removed and the tracking issue checked (see "Upstream issue tracking"
 // in CLAUDE.md).
+/* eslint-disable max-lines -- one list of entries, grouped by issue: splitting it would only hide them */
 export default [
   {
     rule: 'color-contrast',
@@ -73,7 +74,8 @@ export default [
     pages: [
       '/kitchen-sink/components-navbar.html',
       '/pages/checkout.html',
-      '/pages/focus.html'
+      '/pages/focus.html',
+      '/pages/stress-narrow.html'
     ],
     issue: 183
   },
@@ -219,6 +221,7 @@ export default [
       '/pages/print.html',
       '/pages/sign-in.html',
       '/pages/states.html',
+      '/pages/stress-narrow.html',
       '/pages/stress-text.html',
       '/pages/utilities-only.html',
       '/screens/authentication.html',
@@ -330,6 +333,7 @@ export default [
       '/pages/checkout.html',
       '/pages/focus.html',
       '/pages/states.html',
+      '/pages/stress-narrow.html',
       '/screens/login-03.html',
       '/screens/login-04.html',
       '/screens/signup-03.html',
@@ -1152,6 +1156,13 @@ export default [
     target: /^#exampleGhostInput$/,
     pages: ['/kitchen-sink/forms-form-control.html'],
     issue: 380
+  },
+  // A frame takes the focus before its content does.
+  {
+    rule: 'focus-not-visible',
+    target: /iframe\.pg-narrow-frame$/,
+    pages: ['/pages/stress-narrow.html'],
+    reason: 'not a bug: the Tab walk stops on each frame, which draws no ring of its own, then moves into the page it shows'
   },
   // The walk allows 20 stops it didn't predict before it calls a trap, and the
   // datepicker popups that focus opens on the docs page add 55.
