@@ -1,0 +1,24 @@
+/*
+ * Page glue for screens/forms.html. Everything else comes from Bootstrap.
+ *
+ * Custom CSS this screen needed, for upstream token requests:
+ * - a sidebar and content layout with a fixed sidebar column (`.grid-cols-*`
+ *   only has equal columns)
+ * - a readable maximum width for the form column (no `max-width` utility in
+ *   rem steps between the container sizes)
+ */
+
+@layer custom {
+  .forms-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+  }
+
+  .forms-main {
+    max-inline-size: 42rem;
+  }
+}
