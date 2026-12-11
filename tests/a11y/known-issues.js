@@ -242,6 +242,7 @@ export default [
       '/screens/login-03.html',
       '/screens/login-04.html',
       '/screens/login-05.html',
+      '/screens/onboarding.html',
       '/screens/playground.html',
       '/screens/signup-01.html',
       '/screens/signup-02.html',
@@ -392,6 +393,7 @@ export default [
       '/screens/login-03.html',
       '/screens/login-04.html',
       '/screens/login-05.html',
+      '/screens/onboarding.html',
       '/screens/products.html',
       '/screens/signup-01.html',
       '/screens/signup-02.html',
@@ -514,10 +516,11 @@ export default [
   },
   {
     rule: 'aria-allowed-attr',
-    target: /^#(overlay-datepicker|datepicker\w+)$/,
+    target: /^#(overlay-datepicker|datepicker\w+|birthday)$/,
     pages: [
       '/kitchen-sink/forms-datepicker.html',
-      '/pages/color-modes.html'
+      '/pages/color-modes.html',
+      '/screens/onboarding.html'
     ],
     issue: 511
   },
@@ -671,6 +674,7 @@ export default [
       '/screens/forms.html',
       '/screens/kanban.html',
       '/screens/music.html',
+      '/screens/onboarding.html',
       '/screens/playground.html',
       '/screens/products.html',
       '/screens/tasks.html'
@@ -738,6 +742,7 @@ export default [
       '/screens/forms.html',
       '/screens/kanban.html',
       '/screens/music.html',
+      '/screens/onboarding.html',
       '/screens/playground.html',
       '/screens/products.html',
       '/screens/tasks.html'

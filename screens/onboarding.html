@@ -1,0 +1,137 @@
+<!doctype html>
+<!-- Original Bootstrap v6 screen, modelled on common app shapes. Not ported from shadcn/ui, so no source credit. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Screens: Onboarding</title>
+    <meta
+      name="description"
+      content="An onboarding flow with a stepper that shows where you are, a one-time code input to verify a phone number and a datepicker for the date of birth."
+    />
+    <meta name="playground-tags" content="forms, datepicker, nav, layout" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <link rel="stylesheet" href="/screens/onboarding.css" />
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <!-- Icons: Lucide (ISC License), https://lucide.dev -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol
+        id="calendar"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M8 2v4" />
+        <path d="M16 2v4" />
+        <rect width="18" height="18" x="3" y="4" rx="2" />
+        <path d="M3 10h18" />
+      </symbol>
+    </svg>
+    <main class="d-grid onboarding-layout gap-7 p-5 md:p-9">
+      <div class="d-flex flex-column gap-5">
+        <div class="d-flex flex-column gap-1">
+          <h1 class="fs-xl fw-semibold mb-0">Set up your account</h1>
+          <p class="fg-3 mb-0">It takes about two minutes.</p>
+        </div>
+        <nav aria-label="Progress">
+          <ol class="stepper stepper-vertical">
+            <li class="stepper-item align-items-start theme-success active">
+              <div class="pt-1">
+                <div class="fw-semibold">Create account</div>
+                <small class="fg-3">Email and password</small>
+              </div>
+            </li>
+            <li class="stepper-item align-items-start active" aria-current="step">
+              <div class="pt-1">
+                <div class="fw-semibold">Verify and personalize</div>
+                <small class="fg-3">Phone number and birthday</small>
+              </div>
+            </li>
+            <li class="stepper-item align-items-start">
+              <div class="pt-1">
+                <div class="fw-semibold">Choose a plan</div>
+                <small class="fg-3">Free or paid</small>
+              </div>
+            </li>
+            <li class="stepper-item align-items-start">
+              <div class="pt-1">
+                <div class="fw-semibold">Finish</div>
+                <small class="fg-3">Go to your dashboard</small>
+              </div>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <form class="card onboarding-card shadow-xs" aria-labelledby="step-title" onsubmit="return false">
+        <div class="card-body gap-5 p-5">
+          <div class="d-flex flex-column gap-1">
+            <p class="fs-sm fg-3 mb-0">Step 2 of 4</p>
+            <h2 class="fs-lg fw-semibold mb-0" id="step-title">Verify and personalize</h2>
+            <p class="fg-3 mb-0">We sent a code to your phone. Enter it below, then tell us your birthday.</p>
+          </div>
+          <hr class="my-0" />
+          <div class="d-flex flex-column gap-2">
+            <label class="form-label mb-0" for="otp-code">Verification code</label>
+            <div class="otp otp-connected" data-bs-otp data-bs-groups="[3,3]">
+              <input
+                type="text"
+                class="otp-input"
+                id="otp-code"
+                name="code"
+                placeholder="000000"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                aria-describedby="otp-help"
+                required
+              />
+            </div>
+            <div class="form-text mt-0" id="otp-help">
+              Enter the 6-digit code sent to the number ending in 42. <a href="#">Send a new code</a>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="birthday" class="form-label">Date of birth</label>
+            <div class="form-control form-adorn max-w-100" style="inline-size: 16rem">
+              <input
+                type="text"
+                class="form-ghost"
+                id="birthday"
+                name="birthday"
+                data-bs-toggle="datepicker"
+                data-bs-toggle-element="#birthday-button"
+                data-bs-show-on-focus="false"
+                data-bs-locale="en-GB"
+                data-bs-date-min="1900-01-01"
+                data-bs-vcp-options='{"disableDatesFuture": true}'
+                aria-describedby="birthday-help"
+                autocomplete="bday"
+                placeholder="DD/MM/YYYY"
+              />
+              <button type="button" class="btn-icon" id="birthday-button" aria-label="Choose date of birth">
+                <svg class="bi" aria-hidden="true"><use href="#calendar" /></svg>
+              </button>
+            </div>
+            <div class="form-text" id="birthday-help">
+              Enter DD/MM/YYYY, or use the calendar button. We only use it to check your age.
+            </div>
+          </div>
+          <div class="d-flex justify-content-between gap-3">
+            <button type="button" class="btn-outline theme-secondary">Back</button>
+            <button type="submit" class="btn-solid theme-primary">Continue</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

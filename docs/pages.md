@@ -5,7 +5,7 @@
 ```text
 index.html               Home: every page, with search and filters
 pages/                   Starter screens (dashboard, checkout and sign-in forms, product and pricing marketing), utility API checks, focus rings, state matrix, forced colors, print, the JavaScript API, Bootstrap in shadow roots, the layout pages (`layout-grid`, `layout-cssgrid`, `layout-containers`)
-screens/                 Real app screens ported from shadcn/ui (dashboard, tasks, authentication, playground, cards, mail, music, login and signup blocks), plus original kanban, products and forms screens
+screens/                 Real app screens ported from shadcn/ui (dashboard, tasks, authentication, playground, cards, mail, music, login and signup blocks), plus original kanban, products, forms and onboarding screens
 kitchen-sink/            One page per component or form doc, with all of its docs examples (generated)
 compare.html             Any page in two to four panes, side by side or stacked
 matrix.html              One page or example under several configs, themes and directions
@@ -70,7 +70,7 @@ The content and layout examples are there too ([#66](https://github.com/julien-d
 
 Modern application screens ported from [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT): its examples (`apps/v4/app/(app)/examples/`, and `mail` and `music` from older commits of `apps/www/app/(app)/examples/`, since shadcn/ui removed them), the cards showcase from its home page, and its login and signup blocks. Each one is rebuilt with Bootstrap v6 components and utilities, and the little custom CSS they need sticks to Bootstrap's tokens. That way they follow the color mode, the direction, the *Primary* hue and the configs. Charts are inline SVG, so there's no chart library.
 
-`screens/kanban.html` (a project board), `screens/products.html` (a product listing with filters) and `screens/forms.html` (a settings page with a sidebar, a profile form and notification preferences) are not ports: they model common app shapes with Bootstrap v6 components, so they carry no `playground-source`. They're meant as realistic test beds: the places where a screen needs custom CSS point to what Bootstrap is missing, and each screen lists its custom CSS in the comment at the top of its `.css` file.
+`screens/kanban.html` (a project board), `screens/products.html` (a product listing with filters), `screens/forms.html` (a settings page with a sidebar, a profile form and notification preferences) and `screens/onboarding.html` (a stepper, a one-time code input and a datepicker) are not ports: they model common app shapes with Bootstrap v6 components, so they carry no `playground-source`. They're meant as realistic test beds: the places where a screen needs custom CSS point to what Bootstrap is missing, and each screen lists its custom CSS in the comment at the top of its `.css` file.
 
 To see how close Bootstrap can get to the originals, open them with the `shadcn` config (*Config* in the toolbar, or `?config=shadcn`). It configures Bootstrap with shadcn/ui's default theme: neutral palette, near-black primary, `.625rem` radius, Geist, 36px controls and outer focus rings. See [`configs/shadcn/`](../configs/shadcn/).
 
