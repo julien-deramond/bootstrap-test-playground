@@ -90,6 +90,7 @@ export default [
       '/kitchen-sink/components-pagination.html',
       '/kitchen-sink/forms-field.html',
       '/kitchen-sink/forms-validation.html',
+      '/pages/dialogs.html',
       '/pages/focus.html',
       '/pages/forms-matrix.html',
       '/pages/states.html'
@@ -215,6 +216,7 @@ export default [
       '/pages/carousel.html',
       '/pages/checkout.html',
       '/pages/coexistence.html',
+      '/pages/dialogs.html',
       '/pages/focus.html',
       '/pages/forced-colors.html',
       '/pages/js-api.html',
@@ -222,6 +224,7 @@ export default [
       '/pages/marketing-pricing.html',
       '/pages/marketing-product.html',
       '/pages/masonry.html',
+      '/pages/menus.html',
       '/pages/navbar-bottom.html',
       '/pages/navbar-fixed.html',
       '/pages/navbar-static.html',
@@ -1347,6 +1350,30 @@ export default [
       '/kitchen-sink/components-carousel.html'
     ],
     issue: 376
+  },
+  {
+    rule: 'heading-order',
+    state: 'best-practice',
+    pages: ['/pages/dialogs.html'],
+    reason: 'Bootstrap\'s dialogs example: four static dialogs shown one under the other, each with its own heading outline (a title, then h5 and h6 headings), and the page has no h1 of its own'
+  },
+  {
+    rule: 'landmark-unique',
+    state: 'best-practice',
+    pages: ['/pages/menus.html'],
+    reason: 'Bootstrap\'s menus example: the same two-column menu shown twice, in light and in dark, so its navigation landmarks repeat'
+  },
+  {
+    rule: 'reflow',
+    target: /^dialog\.dialog\.dialog-example/,
+    pages: ['/pages/dialogs.html'],
+    reason: 'Bootstrap\'s dialogs example built for a desktop width: static dialogs 340px wide inside a padded column, 32px wider than a 320px viewport'
+  },
+  {
+    rule: 'resize-text',
+    target: /div\.pe-3\.py-2$/,
+    pages: ['/pages/menus.html'],
+    reason: 'Bootstrap\'s menus example: the mega menu switches to its two columns from the `lg` breakpoint, in px, so at 200% text the second column runs past the viewport'
   },
   {
     rule: 'reflow',
