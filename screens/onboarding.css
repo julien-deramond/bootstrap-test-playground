@@ -1,0 +1,32 @@
+/*
+ * Page glue for screens/onboarding.html. Everything else comes from Bootstrap.
+ *
+ * Custom CSS this screen needed, for upstream token requests:
+ * - a readable maximum width for the form card (no `max-width` utility in rem
+ *   steps between the container sizes)
+ * - the stepper sits in a sidebar column of a fixed width (`.grid-cols-*` only
+ *   has equal columns)
+ * - the inline SVG sprite sizing: Bootstrap has no icon class
+ */
+
+@layer custom {
+  .bi {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .onboarding-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 16rem minmax(0, 1fr);
+    }
+  }
+
+  .onboarding-card {
+    max-inline-size: 36rem;
+  }
+}
