@@ -1,0 +1,68 @@
+/*
+ * Page glue for screens/mail.html. Everything else comes from Bootstrap.
+ *
+ * Custom CSS this screen needed, for upstream token requests:
+ * - a three-pane layout with unequal columns (`.grid-cols-*` has only equal
+ *   columns). The original's panes are resizable and its nav collapses to
+ *   icons: Bootstrap has no resizable panes, so the 1:2:3 widths are fixed here
+ * - dividers between panes (no logical border utility on one side only)
+ * - a two-line clamp for the message preview (no `line-clamp` utility)
+ * - a list item that looks selected: `aria-current` has no style outside nav
+ *   and list group links
+ * - the scroll area's height (no max-height utility on the viewport unit)
+ * Not covered: the snooze popover with its calendar, and the date-fns relative dates.
+ */
+
+@layer custom {
+  .mail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    @media (min-width: 1024px) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 3fr);
+      min-height: 100vh;
+    }
+  }
+
+  .mail-pane {
+    min-width: 0;
+
+    & + & {
+      border-block-start: var(--bs-border-width) solid var(--bs-border-color);
+
+      @media (min-width: 1024px) {
+        border-block-start: 0;
+        border-inline-start: var(--bs-border-width) solid var(--bs-border-color);
+      }
+    }
+  }
+
+  .mail-scroll {
+    @media (min-width: 1024px) {
+      max-height: calc(100vh - 9rem);
+    }
+  }
+
+  .mail-item {
+    color: inherit;
+    background: transparent;
+    border: var(--bs-border-width) solid var(--bs-border-color);
+
+    &:hover,
+    &[aria-current="true"] {
+      background-color: var(--bs-bg-1);
+    }
+  }
+
+  .mail-snippet {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .mail-unread {
+    width: .5rem;
+    height: .5rem;
+  }
+}

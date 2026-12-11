@@ -564,7 +564,7 @@ export default [
     rule: 'color-contrast',
     colors: '#ffffff on #0087fe',
     configs: ['no-gradients'],
-    pages: ['/kitchen-sink/components-nav.html', '/pages/compositions.html'],
+    pages: ['/kitchen-sink/components-nav.html', '/pages/compositions.html', '/screens/mail.html'],
     issue: 183
   },
   {
@@ -646,6 +646,7 @@ export default [
       '/screens/cards.html',
       '/screens/dashboard.html',
       '/screens/kanban.html',
+      '/screens/music.html',
       '/screens/playground.html',
       '/screens/products.html',
       '/screens/tasks.html'
@@ -683,6 +684,7 @@ export default [
       '/pages/states.html',
       '/screens/cards.html',
       '/screens/kanban.html',
+      '/screens/mail.html',
       '/screens/playground.html',
       '/screens/products.html',
       '/screens/tasks.html'
@@ -709,6 +711,7 @@ export default [
       '/screens/cards.html',
       '/screens/dashboard.html',
       '/screens/kanban.html',
+      '/screens/music.html',
       '/screens/playground.html',
       '/screens/products.html',
       '/screens/tasks.html'
@@ -746,6 +749,7 @@ export default [
       '/pages/states.html',
       '/screens/cards.html',
       '/screens/kanban.html',
+      '/screens/mail.html',
       '/screens/playground.html',
       '/screens/products.html',
       '/screens/tasks.html'

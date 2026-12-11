@@ -1,0 +1,59 @@
+/*
+ * Page glue for screens/music.html. Everything else comes from Bootstrap.
+ *
+ * Custom CSS this screen needed, for upstream token requests:
+ * - a sidebar and content layout with a fixed sidebar column (`.grid-cols-*`
+ *   only has equal columns)
+ * - rows of albums that scroll sideways with fixed-width cards (no card width
+ *   or horizontal scroll container utility)
+ * - a square cover box: the card image has no empty state, and `ratio-*` has
+ *   no 3 by 4 option for the wide covers
+ * Not covered: the context menu on a right click, and the original's scroll
+ * area styling and its command menu.
+ */
+
+@layer custom {
+  .music-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 15rem minmax(0, 1fr);
+    }
+  }
+
+  .music-side {
+    background-color: var(--bs-bg-1);
+
+    @media (min-width: 1024px) {
+      border-inline-end: var(--bs-border-width) solid var(--bs-border-color);
+    }
+  }
+
+  .music-main {
+    min-width: 0;
+  }
+
+  .music-row {
+    padding-block-end: var(--spacer-3);
+    overflow-x: auto;
+  }
+
+  .music-album {
+    flex: 0 0 10rem;
+    width: 10rem;
+  }
+
+  .music-album-wide {
+    flex-basis: 15rem;
+    width: 15rem;
+  }
+
+  .music-art {
+    aspect-ratio: 1;
+  }
+
+  .music-art-wide {
+    aspect-ratio: 3 / 4;
+  }
+}

@@ -1,0 +1,803 @@
+<!doctype html>
+<!-- Adapted from shadcn/ui’s "music" example (apps/www/app/(app)/examples/music/, at the last commit before shadcn/ui removed it), MIT License. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Screens: Music</title>
+    <meta
+      name="description"
+      content="A music app with a library sidebar, a Music and Podcasts tabs row, album cards with menus and an empty state."
+    />
+    <meta name="playground-tags" content="nav, tabs, cards, menu, layout" />
+    <meta
+      name="playground-source"
+      content="shadcn/ui example “music”"
+      data-url="https://github.com/shadcn-ui/ui/tree/2c2fe97eb96b2c5c7d03d1ae2756a851c3790030/apps/www/app/(app)/examples/music"
+      data-license="MIT"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <link rel="stylesheet" href="/screens/music.css" />
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <!-- Icons: Lucide (ISC License), https://lucide.dev -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol
+        id="play"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polygon points="6 3 20 12 6 21 6 3" />
+      </symbol>
+      <symbol
+        id="plus"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol
+        id="ellipsis"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="19" cy="12" r="1" />
+        <circle cx="5" cy="12" r="1" />
+      </symbol>
+      <symbol
+        id="circle-play"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <polygon points="10 8 16 12 10 16 10 8" />
+      </symbol>
+      <symbol
+        id="layout-grid"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect width="7" height="7" x="3" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="14" rx="1" />
+        <rect width="7" height="7" x="3" y="14" rx="1" />
+      </symbol>
+      <symbol
+        id="radio"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+        <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+        <circle cx="12" cy="12" r="2" />
+        <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+        <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
+      </symbol>
+      <symbol
+        id="list-music"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M21 15V6" />
+        <path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
+        <path d="M12 12H3" />
+        <path d="M16 6H3" />
+        <path d="M12 18H3" />
+      </symbol>
+      <symbol
+        id="user"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </symbol>
+      <symbol
+        id="mic"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+        <line x1="12" x2="12" y1="19" y2="22" />
+      </symbol>
+      <symbol
+        id="search"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+    </svg>
+
+    <div class="music-layout">
+      <nav class="music-side p-4 d-flex flex-column gap-5" aria-label="Library">
+        <div class="d-flex flex-column gap-1">
+          <h2 class="fs-md fw-semibold px-3 mb-1">Discover</h2>
+          <ul class="nav flex-column fs-sm">
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start active" href="#" aria-current="page"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#circle-play" /></svg> Listen
+                Now</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#layout-grid" /></svg> Browse</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#radio" /></svg> Radio</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="d-flex flex-column gap-1">
+          <h2 class="fs-md fw-semibold px-3 mb-1">Library</h2>
+          <ul class="nav flex-column fs-sm">
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#list-music" /></svg> Playlists</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#play" /></svg> Songs</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#user" /></svg> Made for You</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#mic" /></svg> Artists</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#layout-grid" /></svg> Albums</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="d-flex flex-column gap-1">
+          <h2 class="fs-md fw-semibold px-3 mb-1">Playlists</h2>
+          <ul class="nav flex-column fs-sm">
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#list-music" /></svg> Recently
+                Added</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#list-music" /></svg> Recently
+                Played</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#list-music" /></svg> Top Songs</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#list-music" /></svg> Top
+                Albums</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#list-music" /></svg> Top
+                Artists</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#list-music" /></svg> Logic
+                Discography</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#list-music" /></svg> Bedtime
+                Beats</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#list-music" /></svg> Feeling
+                Happy</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#list-music" /></svg> I miss Y2K
+                Pop</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#list-music" /></svg> Runtober</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#list-music" /></svg> Mellow
+                Days</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#"
+                ><svg class="bi" width="16" height="16" aria-hidden="true"><use href="#list-music" /></svg> Eminem
+                Essentials</a
+              >
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <main class="music-main d-flex flex-column gap-5 p-5 lg:p-7">
+        <h1 class="visually-hidden">Music</h1>
+        <div class="d-flex align-items-center gap-3 border-bottom">
+          <div class="nav nav-tabs border-0" role="tablist" aria-label="Library kind">
+            <button
+              class="nav-link active"
+              id="music-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#music-pane"
+              type="button"
+              role="tab"
+              aria-controls="music-pane"
+              aria-selected="true"
+            >
+              Music
+            </button>
+            <button
+              class="nav-link"
+              id="podcasts-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#podcasts-pane"
+              type="button"
+              role="tab"
+              aria-controls="podcasts-pane"
+              aria-selected="false"
+            >
+              Podcasts
+            </button>
+          </div>
+          <button type="button" class="btn-solid theme-secondary btn-sm ms-auto">
+            <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#plus" /></svg> Add music
+          </button>
+        </div>
+        <div class="tab-content">
+          <div
+            class="tab-pane active d-flex flex-column gap-7"
+            id="music-pane"
+            role="tabpanel"
+            aria-labelledby="music-tab"
+            tabindex="0"
+          >
+            <section class="d-flex flex-column gap-4" aria-labelledby="listen-now">
+              <div>
+                <h2 class="fs-xl fw-semibold mb-1" id="listen-now">Listen Now</h2>
+                <p class="fg-3 mb-0">Top picks for you. Updated daily.</p>
+              </div>
+              <div class="music-row" role="region" aria-label="Top picks, scrolls sideways" tabindex="0">
+                <ul class="list-unstyled d-flex gap-5 mb-0">
+                  <li class="music-album music-album-wide">
+                    <article class="d-flex flex-column gap-2">
+                      <div
+                        class="music-art music-art-wide rounded-5 bg-2 position-relative"
+                        role="img"
+                        aria-label="Cover of Thinking Components"
+                      ></div>
+                      <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div class="d-flex flex-column">
+                          <h3 class="fs-sm fw-medium mb-0" id="ln-0">Thinking Components</h3>
+                          <p class="fs-xs fg-3 mb-0">Lena Logic</p>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn-text theme-secondary btn-icon btn-sm"
+                          data-bs-toggle="menu"
+                          data-bs-placement="bottom-end"
+                          aria-expanded="false"
+                          aria-label="Actions for Thinking Components"
+                        >
+                          <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                        </button>
+                        <div class="menu">
+                          <button class="menu-item" type="button">Add to Library</button>
+                          <button class="menu-item" type="button">Add to Playlist</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Play Next</button>
+                          <button class="menu-item" type="button">Play Later</button>
+                          <button class="menu-item" type="button">Create Station</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Like</button>
+                          <button class="menu-item" type="button">Share</button>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                  <li class="music-album music-album-wide">
+                    <article class="d-flex flex-column gap-2">
+                      <div
+                        class="music-art music-art-wide rounded-5 bg-2 position-relative"
+                        role="img"
+                        aria-label="Cover of Functional Fury"
+                      ></div>
+                      <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div class="d-flex flex-column">
+                          <h3 class="fs-sm fw-medium mb-0" id="ln-1">Functional Fury</h3>
+                          <p class="fs-xs fg-3 mb-0">Beth Binary</p>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn-text theme-secondary btn-icon btn-sm"
+                          data-bs-toggle="menu"
+                          data-bs-placement="bottom-end"
+                          aria-expanded="false"
+                          aria-label="Actions for Functional Fury"
+                        >
+                          <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                        </button>
+                        <div class="menu">
+                          <button class="menu-item" type="button">Add to Library</button>
+                          <button class="menu-item" type="button">Add to Playlist</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Play Next</button>
+                          <button class="menu-item" type="button">Play Later</button>
+                          <button class="menu-item" type="button">Create Station</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Like</button>
+                          <button class="menu-item" type="button">Share</button>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                  <li class="music-album music-album-wide">
+                    <article class="d-flex flex-column gap-2">
+                      <div
+                        class="music-art music-art-wide rounded-5 bg-2 position-relative"
+                        role="img"
+                        aria-label="Cover of React Rendezvous"
+                      ></div>
+                      <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div class="d-flex flex-column">
+                          <h3 class="fs-sm fw-medium mb-0" id="ln-2">React Rendezvous</h3>
+                          <p class="fs-xs fg-3 mb-0">Ethan Byte</p>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn-text theme-secondary btn-icon btn-sm"
+                          data-bs-toggle="menu"
+                          data-bs-placement="bottom-end"
+                          aria-expanded="false"
+                          aria-label="Actions for React Rendezvous"
+                        >
+                          <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                        </button>
+                        <div class="menu">
+                          <button class="menu-item" type="button">Add to Library</button>
+                          <button class="menu-item" type="button">Add to Playlist</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Play Next</button>
+                          <button class="menu-item" type="button">Play Later</button>
+                          <button class="menu-item" type="button">Create Station</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Like</button>
+                          <button class="menu-item" type="button">Share</button>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                  <li class="music-album music-album-wide">
+                    <article class="d-flex flex-column gap-2">
+                      <div
+                        class="music-art music-art-wide rounded-5 bg-2 position-relative"
+                        role="img"
+                        aria-label="Cover of Stateful Symphony"
+                      ></div>
+                      <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div class="d-flex flex-column">
+                          <h3 class="fs-sm fw-medium mb-0" id="ln-3">Stateful Symphony</h3>
+                          <p class="fs-xs fg-3 mb-0">Beth Binary</p>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn-text theme-secondary btn-icon btn-sm"
+                          data-bs-toggle="menu"
+                          data-bs-placement="bottom-end"
+                          aria-expanded="false"
+                          aria-label="Actions for Stateful Symphony"
+                        >
+                          <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                        </button>
+                        <div class="menu">
+                          <button class="menu-item" type="button">Add to Library</button>
+                          <button class="menu-item" type="button">Add to Playlist</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Play Next</button>
+                          <button class="menu-item" type="button">Play Later</button>
+                          <button class="menu-item" type="button">Create Station</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Like</button>
+                          <button class="menu-item" type="button">Share</button>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                  <li class="music-album music-album-wide">
+                    <article class="d-flex flex-column gap-2">
+                      <div
+                        class="music-art music-art-wide rounded-5 bg-2 position-relative"
+                        role="img"
+                        aria-label="Cover of Async Awakenings"
+                      ></div>
+                      <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div class="d-flex flex-column">
+                          <h3 class="fs-sm fw-medium mb-0" id="ln-4">Async Awakenings</h3>
+                          <p class="fs-xs fg-3 mb-0">Nina Netcode</p>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn-text theme-secondary btn-icon btn-sm"
+                          data-bs-toggle="menu"
+                          data-bs-placement="bottom-end"
+                          aria-expanded="false"
+                          aria-label="Actions for Async Awakenings"
+                        >
+                          <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                        </button>
+                        <div class="menu">
+                          <button class="menu-item" type="button">Add to Library</button>
+                          <button class="menu-item" type="button">Add to Playlist</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Play Next</button>
+                          <button class="menu-item" type="button">Play Later</button>
+                          <button class="menu-item" type="button">Create Station</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Like</button>
+                          <button class="menu-item" type="button">Share</button>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                  <li class="music-album music-album-wide">
+                    <article class="d-flex flex-column gap-2">
+                      <div
+                        class="music-art music-art-wide rounded-5 bg-2 position-relative"
+                        role="img"
+                        aria-label="Cover of The Art of Reusability"
+                      ></div>
+                      <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div class="d-flex flex-column">
+                          <h3 class="fs-sm fw-medium mb-0" id="ln-5">The Art of Reusability</h3>
+                          <p class="fs-xs fg-3 mb-0">Lena Logic</p>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn-text theme-secondary btn-icon btn-sm"
+                          data-bs-toggle="menu"
+                          data-bs-placement="bottom-end"
+                          aria-expanded="false"
+                          aria-label="Actions for The Art of Reusability"
+                        >
+                          <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                        </button>
+                        <div class="menu">
+                          <button class="menu-item" type="button">Add to Library</button>
+                          <button class="menu-item" type="button">Add to Playlist</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Play Next</button>
+                          <button class="menu-item" type="button">Play Later</button>
+                          <button class="menu-item" type="button">Create Station</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Like</button>
+                          <button class="menu-item" type="button">Share</button>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                </ul>
+              </div>
+            </section>
+            <hr class="my-0" />
+            <section class="d-flex flex-column gap-4" aria-labelledby="made-for-you">
+              <div>
+                <h2 class="fs-lg fw-semibold mb-1" id="made-for-you">Made for You</h2>
+                <p class="fg-3 mb-0">Your personal playlists. Updated daily.</p>
+              </div>
+              <div class="music-row" role="region" aria-label="Made for you, scrolls sideways" tabindex="0">
+                <ul class="list-unstyled d-flex gap-5 mb-0">
+                  <li class="music-album">
+                    <article class="d-flex flex-column gap-2">
+                      <div
+                        class="music-art rounded-5 bg-2 position-relative"
+                        role="img"
+                        aria-label="Cover of React Rendezvous"
+                      ></div>
+                      <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div class="d-flex flex-column">
+                          <h3 class="fs-sm fw-medium mb-0" id="mf-0">React Rendezvous</h3>
+                          <p class="fs-xs fg-3 mb-0">Ethan Byte</p>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn-text theme-secondary btn-icon btn-sm"
+                          data-bs-toggle="menu"
+                          data-bs-placement="bottom-end"
+                          aria-expanded="false"
+                          aria-label="Actions for React Rendezvous"
+                        >
+                          <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                        </button>
+                        <div class="menu">
+                          <button class="menu-item" type="button">Add to Library</button>
+                          <button class="menu-item" type="button">Add to Playlist</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Play Next</button>
+                          <button class="menu-item" type="button">Play Later</button>
+                          <button class="menu-item" type="button">Create Station</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Like</button>
+                          <button class="menu-item" type="button">Share</button>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                  <li class="music-album">
+                    <article class="d-flex flex-column gap-2">
+                      <div
+                        class="music-art rounded-5 bg-2 position-relative"
+                        role="img"
+                        aria-label="Cover of Async Awakenings"
+                      ></div>
+                      <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div class="d-flex flex-column">
+                          <h3 class="fs-sm fw-medium mb-0" id="mf-1">Async Awakenings</h3>
+                          <p class="fs-xs fg-3 mb-0">Nina Netcode</p>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn-text theme-secondary btn-icon btn-sm"
+                          data-bs-toggle="menu"
+                          data-bs-placement="bottom-end"
+                          aria-expanded="false"
+                          aria-label="Actions for Async Awakenings"
+                        >
+                          <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                        </button>
+                        <div class="menu">
+                          <button class="menu-item" type="button">Add to Library</button>
+                          <button class="menu-item" type="button">Add to Playlist</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Play Next</button>
+                          <button class="menu-item" type="button">Play Later</button>
+                          <button class="menu-item" type="button">Create Station</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Like</button>
+                          <button class="menu-item" type="button">Share</button>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                  <li class="music-album">
+                    <article class="d-flex flex-column gap-2">
+                      <div
+                        class="music-art rounded-5 bg-2 position-relative"
+                        role="img"
+                        aria-label="Cover of The Art of Reusability"
+                      ></div>
+                      <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div class="d-flex flex-column">
+                          <h3 class="fs-sm fw-medium mb-0" id="mf-2">The Art of Reusability</h3>
+                          <p class="fs-xs fg-3 mb-0">Lena Logic</p>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn-text theme-secondary btn-icon btn-sm"
+                          data-bs-toggle="menu"
+                          data-bs-placement="bottom-end"
+                          aria-expanded="false"
+                          aria-label="Actions for The Art of Reusability"
+                        >
+                          <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                        </button>
+                        <div class="menu">
+                          <button class="menu-item" type="button">Add to Library</button>
+                          <button class="menu-item" type="button">Add to Playlist</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Play Next</button>
+                          <button class="menu-item" type="button">Play Later</button>
+                          <button class="menu-item" type="button">Create Station</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Like</button>
+                          <button class="menu-item" type="button">Share</button>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                  <li class="music-album">
+                    <article class="d-flex flex-column gap-2">
+                      <div
+                        class="music-art rounded-5 bg-2 position-relative"
+                        role="img"
+                        aria-label="Cover of Stateful Symphony"
+                      ></div>
+                      <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div class="d-flex flex-column">
+                          <h3 class="fs-sm fw-medium mb-0" id="mf-3">Stateful Symphony</h3>
+                          <p class="fs-xs fg-3 mb-0">Beth Binary</p>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn-text theme-secondary btn-icon btn-sm"
+                          data-bs-toggle="menu"
+                          data-bs-placement="bottom-end"
+                          aria-expanded="false"
+                          aria-label="Actions for Stateful Symphony"
+                        >
+                          <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                        </button>
+                        <div class="menu">
+                          <button class="menu-item" type="button">Add to Library</button>
+                          <button class="menu-item" type="button">Add to Playlist</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Play Next</button>
+                          <button class="menu-item" type="button">Play Later</button>
+                          <button class="menu-item" type="button">Create Station</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Like</button>
+                          <button class="menu-item" type="button">Share</button>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                  <li class="music-album">
+                    <article class="d-flex flex-column gap-2">
+                      <div
+                        class="music-art rounded-5 bg-2 position-relative"
+                        role="img"
+                        aria-label="Cover of Hooked on Rhythm"
+                      ></div>
+                      <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div class="d-flex flex-column">
+                          <h3 class="fs-sm fw-medium mb-0" id="mf-4">Hooked on Rhythm</h3>
+                          <p class="fs-xs fg-3 mb-0">Wendy Web</p>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn-text theme-secondary btn-icon btn-sm"
+                          data-bs-toggle="menu"
+                          data-bs-placement="bottom-end"
+                          aria-expanded="false"
+                          aria-label="Actions for Hooked on Rhythm"
+                        >
+                          <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                        </button>
+                        <div class="menu">
+                          <button class="menu-item" type="button">Add to Library</button>
+                          <button class="menu-item" type="button">Add to Playlist</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Play Next</button>
+                          <button class="menu-item" type="button">Play Later</button>
+                          <button class="menu-item" type="button">Create Station</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Like</button>
+                          <button class="menu-item" type="button">Share</button>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                  <li class="music-album">
+                    <article class="d-flex flex-column gap-2">
+                      <div
+                        class="music-art rounded-5 bg-2 position-relative"
+                        role="img"
+                        aria-label="Cover of Middleware Melodies"
+                      ></div>
+                      <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div class="d-flex flex-column">
+                          <h3 class="fs-sm fw-medium mb-0" id="mf-5">Middleware Melodies</h3>
+                          <p class="fs-xs fg-3 mb-0">Sam Stack</p>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn-text theme-secondary btn-icon btn-sm"
+                          data-bs-toggle="menu"
+                          data-bs-placement="bottom-end"
+                          aria-expanded="false"
+                          aria-label="Actions for Middleware Melodies"
+                        >
+                          <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#ellipsis" /></svg>
+                        </button>
+                        <div class="menu">
+                          <button class="menu-item" type="button">Add to Library</button>
+                          <button class="menu-item" type="button">Add to Playlist</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Play Next</button>
+                          <button class="menu-item" type="button">Play Later</button>
+                          <button class="menu-item" type="button">Create Station</button>
+                          <hr class="menu-divider" />
+                          <button class="menu-item" type="button">Like</button>
+                          <button class="menu-item" type="button">Share</button>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                </ul>
+              </div>
+            </section>
+          </div>
+          <div class="tab-pane" id="podcasts-pane" role="tabpanel" aria-labelledby="podcasts-tab" tabindex="0">
+            <div class="d-flex flex-column gap-1 mb-4">
+              <h2 class="fs-xl fw-semibold mb-0">New Episodes</h2>
+              <p class="fg-3 mb-0">Your favorite podcasts. Updated daily.</p>
+            </div>
+            <div
+              class="music-empty d-flex flex-column align-items-center justify-content-center gap-2 text-center p-7 border-dashed rounded-5"
+            >
+              <svg class="bi" width="40" height="40" aria-hidden="true"><use href="#mic" /></svg>
+              <h3 class="fs-md fw-semibold mb-0">No episodes added</h3>
+              <p class="fs-sm fg-3 mb-3">You have not added any podcasts. Add one below.</p>
+              <button type="button" class="btn-outline theme-secondary btn-sm">Add podcast</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
