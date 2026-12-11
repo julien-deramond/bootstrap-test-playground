@@ -1,0 +1,196 @@
+<!doctype html>
+<!-- Original Bootstrap v6 screen, modelled on common app shapes. Not ported from shadcn/ui, so no source credit. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Screens: Forms</title>
+    <meta
+      name="description"
+      content="A settings page with a sidebar navigation, a profile form with text fields, a select, a textarea and repeated fields, and notification preferences with radios, checkboxes and switches."
+    />
+    <meta name="playground-tags" content="forms, nav, layout" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <link rel="stylesheet" href="/screens/forms.css" />
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <main class="d-grid forms-layout gap-7 p-5 md:p-9">
+      <div class="d-flex flex-column gap-5">
+        <div class="d-flex flex-column gap-1">
+          <h1 class="fs-xl fw-semibold mb-0">Settings</h1>
+          <p class="fg-3 mb-0">Manage your account and set your preferences.</p>
+        </div>
+        <nav aria-label="Settings">
+          <ul class="nav flex-column fs-sm">
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start active" href="#" aria-current="page">Profile</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#">Account</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#">Appearance</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#">Notifications</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link flex-grow-1 justify-content-start" href="#">Display</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="forms-main d-flex flex-column gap-7">
+        <form class="d-flex flex-column gap-5" aria-labelledby="profile-title" onsubmit="return false">
+          <div class="d-flex flex-column gap-1">
+            <h2 class="fs-lg fw-semibold mb-0" id="profile-title">Profile</h2>
+            <p class="fg-3 mb-0">This is how others will see you on the site.</p>
+          </div>
+          <hr class="my-0" />
+          <div>
+            <label for="username" class="form-label">Username</label>
+            <input
+              type="text"
+              class="form-control"
+              id="username"
+              value="jderamond"
+              autocomplete="username"
+              aria-describedby="username-help"
+            />
+            <div class="form-text" id="username-help">
+              This is your public display name. It can be your real name or a pseudonym.
+            </div>
+          </div>
+          <div>
+            <label for="email" class="form-label">Email</label>
+            <select class="form-control" id="email" aria-describedby="email-help">
+              <option value="">Select a verified email to display</option>
+              <option>julien@example.com</option>
+              <option>hello@example.com</option>
+            </select>
+            <div class="form-text" id="email-help">
+              You can manage verified email addresses in your account settings.
+            </div>
+          </div>
+          <div>
+            <label for="bio" class="form-label">Bio</label>
+            <textarea class="form-control" id="bio" rows="4" aria-describedby="bio-help">I own a computer.</textarea>
+            <div class="form-text" id="bio-help">
+              You can mention other users and organizations to link to them. Up to 160 characters.
+            </div>
+          </div>
+          <fieldset class="d-flex flex-column gap-2 border-0 p-0 m-0" aria-describedby="urls-help">
+            <legend class="form-label mb-0">URLs</legend>
+            <div class="form-text mt-0 mb-1" id="urls-help">
+              Add links to your website, blog or social media profiles.
+            </div>
+            <input type="url" class="form-control" aria-label="URL 1" value="https://example.com" />
+            <input type="url" class="form-control" aria-label="URL 2" value="http://twitter.com/example" />
+            <div>
+              <button type="button" class="btn-outline theme-secondary btn-sm">Add URL</button>
+            </div>
+          </fieldset>
+          <div>
+            <button type="submit" class="btn-solid theme-primary">Update profile</button>
+          </div>
+        </form>
+
+        <form class="d-flex flex-column gap-5" aria-labelledby="notifications-title" onsubmit="return false">
+          <div class="d-flex flex-column gap-1">
+            <h2 class="fs-lg fw-semibold mb-0" id="notifications-title">Notifications</h2>
+            <p class="fg-3 mb-0">Configure how you receive notifications.</p>
+          </div>
+          <hr class="my-0" />
+          <fieldset class="d-flex flex-column gap-2 border-0 p-0 m-0">
+            <legend class="form-label mb-1">Notify me about…</legend>
+            <div class="d-flex align-items-center gap-2">
+              <input type="radio" class="check" name="notify" id="notify-all" checked />
+              <label for="notify-all" class="form-label mb-0 fw-normal">All new messages</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="radio" class="check" name="notify" id="notify-mentions" />
+              <label for="notify-mentions" class="form-label mb-0 fw-normal">Direct messages and mentions</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="radio" class="check" name="notify" id="notify-none" />
+              <label for="notify-none" class="form-label mb-0 fw-normal">Nothing</label>
+            </div>
+          </fieldset>
+          <fieldset class="d-flex flex-column gap-3 border-0 p-0 m-0">
+            <legend class="form-label mb-1">Email notifications</legend>
+            <div class="d-flex align-items-center justify-content-between gap-3 border rounded-3 p-4">
+              <div>
+                <label for="mail-communication" class="form-label mb-0">Communication emails</label>
+                <div class="form-text mt-0" id="mail-communication-help">
+                  Receive emails about your account activity.
+                </div>
+              </div>
+              <div class="switch">
+                <input
+                  type="checkbox"
+                  id="mail-communication"
+                  role="switch"
+                  switch
+                  aria-describedby="mail-communication-help"
+                />
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-3 border rounded-3 p-4">
+              <div>
+                <label for="mail-marketing" class="form-label mb-0">Marketing emails</label>
+                <div class="form-text mt-0" id="mail-marketing-help">
+                  Receive emails about new products and features.
+                </div>
+              </div>
+              <div class="switch">
+                <input
+                  type="checkbox"
+                  id="mail-marketing"
+                  role="switch"
+                  switch
+                  aria-describedby="mail-marketing-help"
+                />
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-3 border rounded-3 p-4">
+              <div>
+                <label for="mail-security" class="form-label mb-0">Security emails</label>
+                <div class="form-text mt-0" id="mail-security-help">
+                  Receive emails about your account activity and security.
+                </div>
+              </div>
+              <div class="switch">
+                <input
+                  type="checkbox"
+                  id="mail-security"
+                  role="switch"
+                  switch
+                  checked
+                  disabled
+                  aria-describedby="mail-security-help"
+                />
+              </div>
+            </div>
+          </fieldset>
+          <div class="d-flex align-items-start gap-2">
+            <input type="checkbox" class="check mt-1" id="mobile" checked aria-describedby="mobile-help" />
+            <div>
+              <label for="mobile" class="form-label mb-0">Use different settings for my mobile devices</label>
+              <div class="form-text mt-0" id="mobile-help">
+                You can manage your mobile notifications in the <a href="#">mobile settings</a> page.
+              </div>
+            </div>
+          </div>
+          <div>
+            <button type="submit" class="btn-solid theme-primary">Update notifications</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>
