@@ -44,7 +44,8 @@ export default [
       '/kitchen-sink/components-list-group.html',
       '/pages/focus.html',
       '/pages/icons.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/stress-text.html'
     ],
     issue: 183
   },
@@ -218,6 +219,7 @@ export default [
       '/pages/print.html',
       '/pages/sign-in.html',
       '/pages/states.html',
+      '/pages/stress-text.html',
       '/pages/utilities-only.html',
       '/screens/authentication.html',
       '/screens/cards.html',
@@ -356,6 +358,7 @@ export default [
       '/pages/js-api.html',
       '/pages/reboot-only.html',
       '/pages/states.html',
+      '/pages/stress-text.html',
       '/pages/utility-api.html',
       '/screens/authentication.html',
       '/screens/login-01.html',
@@ -1406,5 +1409,141 @@ export default [
     target: /span\.tasks-title\.text-truncate/,
     pages: ['/screens/tasks.html'],
     reason: 'the tasks screen truncates long titles on purpose, like the shadcn/ui original (`.text-truncate` under a 31.25rem max width), and letter spacing makes two more titles reach the limit'
+  },
+
+  // pages/stress-text.html: long and unusual text (#69). The cases are what
+  // the text does at 320px, with text spacing and at 200%.
+  {
+    rule: 'reflow',
+    target: /^#\w+(-card-title)? (button\.btn-solid|a\.btn-solid|span\.badge|span\.chip|li\.nav-item)/,
+    pages: ['/pages/stress-text.html'],
+    issue: 543
+  },
+  {
+    rule: 'resize-text',
+    target: /^#\w+(-card-title)? (button\.btn-solid|a\.btn-solid|span\.badge|span\.chip|li\.nav-item)/,
+    pages: ['/pages/stress-text.html'],
+    issue: 543
+  },
+  {
+    rule: 'text-spacing',
+    target: /^#\w+ (button\.btn-solid|span\.badge|a\.nav-link)/,
+    pages: ['/pages/stress-text.html'],
+    issue: 543
+  },
+  {
+    rule: 'hidden-stop',
+    target: /(button\.btn-solid\.theme-primary|a\.nav-link(\.active)?)$/,
+    pages: ['/pages/stress-text.html'],
+    issue: 543
+  },
+  {
+    rule: 'reflow',
+    target: /^#\w+ li\.(page|breadcrumb)-item/,
+    pages: ['/pages/stress-text.html'],
+    issue: 544
+  },
+  {
+    rule: 'resize-text',
+    target: /^#\w+ li\.page-item/,
+    pages: ['/pages/stress-text.html'],
+    issue: 544
+  },
+  {
+    rule: 'hidden-stop',
+    target: /a\.page-link$/,
+    dirs: ['rtl'],
+    pages: ['/pages/stress-text.html'],
+    issue: 544
+  },
+  {
+    rule: 'reflow',
+    target: /^#word (li\.list-group-item|p)$/,
+    pages: ['/pages/stress-text.html'],
+    issue: 545
+  },
+  {
+    rule: 'reflow',
+    target: /^#word(-input)? (label\.form-label|input\.form-control)$/,
+    pages: ['/pages/stress-text.html'],
+    issue: 546
+  },
+  {
+    rule: 'aria-tooltip-name',
+    target: /\.tooltip\.tooltip-instant\.pg-stress-tooltip$/,
+    pages: ['/pages/stress-text.html'],
+    reason: 'the empty content case: the tooltip is shown with no text on purpose, so it has no name'
+  },
+  {
+    rule: 'empty-heading',
+    state: 'best-practice',
+    target: /^#empty-card-title$/,
+    pages: ['/pages/stress-text.html'],
+    reason: 'the empty content case: the card title is empty on purpose'
+  },
+  {
+    rule: 'target-size',
+    target: /^a\[aria-label="(Second m|M)enu item"\]$/,
+    pages: ['/pages/stress-text.html'],
+    reason: 'the empty content case: a menu item with no text has nothing to give it a height, only an aria-label'
+  },
+  {
+    rule: 'target-size',
+    state: 'open',
+    target: /^button\[aria-label="Option"\]$/,
+    pages: ['/pages/stress-text.html'],
+    reason: 'the empty content case: a combobox option with no text has no size, only an aria-label'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#657383 on #06080a',
+    themes: ['dark'],
+    configs: ['gray-cool'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'gray-cool config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#657383 on #0b0f12',
+    themes: ['dark'],
+    configs: ['gray-cool'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'gray-cool config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#7f6e60 on #0a0705',
+    themes: ['dark'],
+    configs: ['gray-warm'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'gray-warm config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#7f6e60 on #110d0a',
+    themes: ['dark'],
+    configs: ['gray-warm'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'gray-warm config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#737373 on #f5f5f5',
+    themes: ['light'],
+    configs: ['shadcn'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'shadcn config: shadcn/ui\'s own muted text color, under 4.5:1 on the toast header\'s background in light'
+  },
+  {
+    rule: 'target-size',
+    configs: ['compact'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'compact config: its denser controls, pagination and link lists go under WCAG 2.2\'s 24px target size on purpose'
+  },
+  {
+    rule: 'target-size',
+    configs: ['root-62-5'],
+    pages: ['/pages/stress-text.html'],
+    reason: 'root-62-5 config: its 62.5% root shrinks what is sized in `rem` under the 24px target size (see its README)'
   }
 ]
