@@ -212,6 +212,7 @@ export default [
       '/kitchen-sink/forms-overview.html',
       '/kitchen-sink/forms-validation.html',
       '/pages/album.html',
+      '/pages/carousel.html',
       '/pages/checkout.html',
       '/pages/coexistence.html',
       '/pages/focus.html',
@@ -369,6 +370,7 @@ export default [
       '/kitchen-sink/components-tooltip.html',
       '/pages/album.html',
       '/pages/blog.html',
+      '/pages/carousel.html',
       '/pages/color-modes.html',
       '/pages/compositions.html',
       '/pages/custom-property-prefix.html',
@@ -503,6 +505,7 @@ export default [
     target: /\[data-bs-slide-to=/,
     pages: [
       '/kitchen-sink/components-carousel.html',
+      '/pages/carousel.html',
       '/pages/focus.html'
     ],
     issue: 255
@@ -1645,5 +1648,12 @@ export default [
     target: /div\.row\.g-0\.border/,
     pages: ['/pages/blog.html'],
     reason: 'Bootstrap\'s blog example: the featured post cards have a fixed height (.h-md-250, 250px), so at 200% text their text is cut'
+  },
+  // pages/carousel.html (#66)
+  {
+    rule: 'hidden-stop',
+    target: /(button\.btn-icon\.btn-sm|carousel-indicators > button:nth-child\(\d\)|button\.active)/,
+    pages: ['/pages/carousel.html'],
+    reason: 'Bootstrap\'s carousel example: its fixed navbar has no scroll-padding, so walking back with Shift+Tab scrolls the carousel controls and indicators under it'
   }
 ]
