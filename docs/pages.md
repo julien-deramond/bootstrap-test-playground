@@ -68,6 +68,8 @@ The content and layout examples are there too ([#66](https://github.com/julien-d
 
 The `sidebars` example ([#65](https://github.com/julien-deramond/bootstrap-test-playground/issues/65)) lines up five sidebars: a dark and a light nav with a `.menu` on the profile link, an icon-only one with tooltips, collapsible groups and a list group. Its profile picture is an inline placeholder, not the GitHub avatar of the original.
 
+The `headers` and `footers` examples ([#65](https://github.com/julien-deramond/bootstrap-test-playground/issues/65)) stack the header patterns (simple, pills, with buttons, dark with search, with an avatar `.menu`, with a logo `.menu`, double, with icons) and the footer patterns (logo and links, social icons, centered links, link columns, a newsletter form). The avatars are an inline placeholder, not the GitHub avatar of the original, and the footers' year is fixed at 2026 so the screenshots stay stable.
+
 ## Real screens
 
 Modern application screens ported from [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT): its examples (`apps/v4/app/(app)/examples/`, and `mail` and `music` from older commits of `apps/www/app/(app)/examples/`, since shadcn/ui removed them), the cards showcase from its home page, and its login and signup blocks. Each one is rebuilt with Bootstrap v6 components and utilities, and the little custom CSS they need sticks to Bootstrap's tokens. That way they follow the color mode, the direction, the *Primary* hue and the configs. Charts are inline SVG, so there's no chart library.

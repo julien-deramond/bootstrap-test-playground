@@ -184,6 +184,8 @@ export default [
     pages: [
       '/kitchen-sink/components-card.html',
       '/pages/focus.html',
+      '/pages/footers.html',
+      '/pages/headers.html',
       '/pages/states.html'
     ],
     issue: 183
@@ -227,7 +229,9 @@ export default [
       '/pages/coexistence.html',
       '/pages/dialogs.html',
       '/pages/focus.html',
+      '/pages/footers.html',
       '/pages/forced-colors.html',
+      '/pages/headers.html',
       '/pages/js-api.html',
       '/pages/jumbotron.html',
       '/pages/marketing-pricing.html',
@@ -935,6 +939,7 @@ export default [
       '/kitchen-sink/components-progress.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
+      '/pages/headers.html',
       '/pages/states.html'
     ],
     reason: 'mono config: one base color for every hue, with the fixed `contrast` keys under 4.5:1 on it (see its README)'
@@ -953,6 +958,7 @@ export default [
       '/kitchen-sink/components-progress.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
+      '/pages/headers.html',
       '/pages/states.html'
     ],
     reason: 'mono config: one base color for every hue, with the fixed `contrast` keys under 4.5:1 on it (see its README)'
@@ -1095,6 +1101,7 @@ export default [
     pages: [
       '/kitchen-sink/components-dialog.html',
       '/kitchen-sink/components-menu.html',
+      '/pages/headers.html',
       '/screens/cards.html',
       '/screens/dashboard.html',
       '/screens/playground.html'
@@ -1392,6 +1399,12 @@ export default [
     state: 'best-practice',
     pages: ['/pages/menus.html'],
     reason: 'Bootstrap\'s menus example: the same two-column menu shown twice, in light and in dark, so its navigation landmarks repeat'
+  },
+  {
+    rule: 'landmark-unique',
+    state: 'best-practice',
+    pages: ['/pages/headers.html'],
+    reason: 'Bootstrap\'s headers example: eight headers stacked on one page, and the search forms of four of them repeat the same search landmark'
   },
   {
     rule: 'reflow',
