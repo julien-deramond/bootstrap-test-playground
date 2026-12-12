@@ -1,6 +1,6 @@
 // Comparison of one page under two to four sets of preferences, using the URL
 // overrides understood by public/playground-prefs.js. The state lives in the
-// URL: /compare.html?page=/pages/dashboard.html&a=theme%3Dlight&b=theme%3Ddark
+// URL: /compare.html?page=/pages/cheatsheet.html&a=theme%3Dlight&b=theme%3Ddark
 // Panes `c` and `d` add a third and a fourth pane. `mode` stacks the first two
 // panes instead (`overlay`, with `opacity`; `slider`, with `split`;
 // `difference`), each 0 to 100.
@@ -77,7 +77,7 @@ const toPath = value => {
   return url.origin === location.origin && url.protocol === location.protocol ? url.pathname : import.meta.env.BASE_URL
 }
 
-let page = toPath(state.get('page') ?? `${import.meta.env.BASE_URL}pages/dashboard.html`)
+let page = toPath(state.get('page') ?? `${import.meta.env.BASE_URL}pages/cheatsheet.html`)
 
 const pageSelect = document.getElementById('compare-page')
 pageSelect.innerHTML = [{ label: 'Home', pages: [{ url: import.meta.env.BASE_URL, title: 'Home' }] }, ...groups].map(group => `
