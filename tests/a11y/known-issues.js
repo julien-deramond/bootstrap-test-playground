@@ -183,9 +183,11 @@ export default [
     themes: ['dark'],
     pages: [
       '/kitchen-sink/components-card.html',
+      '/pages/features.html',
       '/pages/focus.html',
       '/pages/footers.html',
       '/pages/headers.html',
+      '/pages/heroes.html',
       '/pages/states.html'
     ],
     issue: 183
@@ -228,10 +230,12 @@ export default [
       '/pages/checkout.html',
       '/pages/coexistence.html',
       '/pages/dialogs.html',
+      '/pages/features.html',
       '/pages/focus.html',
       '/pages/footers.html',
       '/pages/forced-colors.html',
       '/pages/headers.html',
+      '/pages/heroes.html',
       '/pages/js-api.html',
       '/pages/jumbotron.html',
       '/pages/marketing-pricing.html',
@@ -395,6 +399,7 @@ export default [
       '/pages/compositions.html',
       '/pages/custom-property-prefix.html',
       '/pages/drawer-navbar.html',
+      '/pages/features.html',
       '/pages/focus.html',
       '/pages/forced-colors.html',
       '/pages/icons.html',
@@ -644,6 +649,14 @@ export default [
       '/pages/states.html'
     ],
     issue: 253
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#171a1d on #000000',
+    themes: ['light'],
+    configs: ['brand'],
+    pages: ['/pages/heroes.html'],
+    reason: 'brand config: it removes the `secondary` and `info` themes, so the dark hero\'s `fg-secondary` text and its `theme-info` and `theme-secondary` buttons lose their color and fall back to the page\'s dark text on the black section (see its README)'
   },
   {
     rule: 'scrollable-region-focusable',
