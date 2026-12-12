@@ -1,0 +1,38 @@
+---
+title: Scripts
+---
+
+## Switch
+
+<Example code={`<input type="checkbox" id="demoSwitch">
+<script>
+alert('a code sample in an example')
+</script>`} />
+
+Load Bootstrap like this:
+
+```html
+<script type="module" src="bootstrap.js"></script>
+<script>
+alert('a code sample in a fence')
+</script>
+```
+
+<script type="importmap">
+{ "imports": {} }
+</script>
+
+<script src="/remote.js"></script>
+
+<script>
+{`
+(function () {
+  const demoSwitch = document.getElementById('demoSwitch')
+  demoSwitch.addEventListener('change', () => document.querySelector('.demo-target').toggleAttribute('hidden'))
+})()
+`}
+</script>
+
+<script type="module">
+  document.getElementById('notOnThePage')
+</script>

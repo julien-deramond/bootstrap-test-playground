@@ -140,6 +140,11 @@ if (run('node', ['scripts/sync-kitchen-sink.mjs', fetchCommit(to)]).status !== 0
 const changedPages = spawnSync('git', ['status', '--porcelain', '--', 'kitchen-sink'], { cwd: root, encoding: 'utf8' }).stdout
   .split('\n').filter(Boolean).map(line => line.slice(3))
 console.log(changedPages.length ? `${changedPages.length} kitchen sink ${changedPages.length === 1 ? 'page' : 'pages'} changed.` : 'No kitchen sink page changed.')
+// The docs' snippets.js, which the sync copies too.
+const changedSnippets = spawnSync('git', ['status', '--porcelain', '--', 'src/js/generated'], { cwd: root, encoding: 'utf8' }).stdout.trim() !== ''
+if (changedSnippets) {
+  console.log('The docs\' snippets.js changed.')
+}
 
 // --- Checks -------------------------------------------------------------------
 
@@ -193,7 +198,7 @@ if (pr) {
 } else {
   const count = commits ? ` (${commits.length} upstream ${commits.length === 1 ? 'commit' : 'commits'})` : ''
   console.log('Commit it with:\n')
-  console.log(`  git add package.json package-lock.json sizes updates${changedPages.length ? ' kitchen-sink' : ''}`)
+  console.log(`  git add package.json package-lock.json sizes updates${changedPages.length ? ' kitchen-sink' : ''}${changedSnippets ? ' src/js/generated' : ''}`)
   console.log(`  git commit -m "chore(deps): update bootstrap to main@${short(to)}" -m "From ${short(from)} to ${short(to)}${count}${changedPages.length ? ', and resyncs the kitchen sink' : ''}: ${compareUrl}"`)
 }
 

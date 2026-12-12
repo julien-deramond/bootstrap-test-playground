@@ -7,7 +7,9 @@ import { readBootstrapIndex } from './scripts/lib/class-index.mjs'
 import { CATEGORIES, listConfigs, readKnownGaps } from './scripts/lib/configs.mjs'
 import { buildDist } from './scripts/lib/dist.mjs'
 import { EXPORT_FILES, exportIssue, listReproductions } from './scripts/lib/export-issue.mjs'
-import { docsDir, SECTIONS, syncPage } from './scripts/lib/kitchen-sink.mjs'
+import {
+  docsDir, SECTIONS, SNIPPETS_SOURCE, syncPage, writeSnippets
+} from './scripts/lib/kitchen-sink.mjs'
 import { collectPages, findHtmlFiles, PAGE_GROUPS } from './scripts/lib/pages.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
@@ -312,7 +314,7 @@ export default source`
       const docs = docsDir(dir)
       const watchDocs = fs.existsSync(docs)
       if (watchDocs) {
-        server.watcher.add(SECTIONS.map(({ dir: section }) => path.join(docs, section)))
+        server.watcher.add([...SECTIONS.map(({ dir: section }) => path.join(docs, section)), path.join(dir, SNIPPETS_SOURCE)])
       }
 
       const onFile = file => {
@@ -321,6 +323,16 @@ export default source`
         }
 
         refresh()
+        if (watchDocs && file === path.join(dir, SNIPPETS_SOURCE)) {
+          const { written, warnings } = writeSnippets(dir)
+          server.config.logger.info(`Kitchen sink: ${SNIPPETS_SOURCE} → ${written ? 'src/js/generated/snippets.js' : 'unchanged'}`, { timestamp: true })
+          for (const line of warnings) {
+            server.config.logger.warn(line, { timestamp: true })
+          }
+
+          return
+        }
+
         const mdx = path.relative(docs, file)
         const [section, name, ...rest] = mdx.split(path.sep)
         if (!watchDocs || rest.length > 0 || !name?.endsWith('.mdx') || SECTIONS.every(entry => entry.dir !== section)) {
@@ -393,6 +405,8 @@ export default defineConfig(async ({ mode }) => {
       // load the built dist; the sources come from node_modules or BOOTSTRAP_PATH.
       alias: [
         { find: /^bootstrap$/, replacement: path.join(dist, 'js/dist/index.js') },
+        // The docs' snippets.js (src/js/generated/) imports Bootstrap from `@bootstrap`.
+        { find: /^@bootstrap$/, replacement: path.join(root, 'src/js/snippets-shim.js') },
         { find: /^bootstrap\/(dist|js\/dist)\//, replacement: `${dist}/$1/` },
         ...(bootstrap.dir ? [{ find: /^bootstrap\//, replacement: `${bootstrap.dir}/` }] : [])
       ],

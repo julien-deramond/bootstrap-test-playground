@@ -142,7 +142,7 @@ jobs:
           # A forced run on an unchanged main has nothing to propose. Compare
           # the Bootstrap commit, not the lockfile: other entries can change
           # format with the npm version.
-          if [ "$to" = "${{ steps.check.outputs.from }}" ] && [ -z "$(git status --porcelain -- kitchen-sink)" ]; then
+          if [ "$to" = "${{ steps.check.outputs.from }}" ] && [ -z "$(git status --porcelain -- kitchen-sink src/js/generated)" ]; then
             echo "Nothing changed: no pull request. The report is in the run's artifact."
             exit 0
           fi
@@ -169,7 +169,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "$bot"
           git switch -C "$BRANCH"
-          git add package.json package-lock.json kitchen-sink sizes updates issues
+          git add package.json package-lock.json kitchen-sink src/js/generated sizes updates issues
           git commit -q -m "$title" -m "Opened by the nightly canary: $run_url"
           git push -q --force origin "$BRANCH"
 

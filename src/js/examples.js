@@ -1,6 +1,7 @@
-// Demo wiring for the examples, ported from Bootstrap's docs
-// (site/src/assets/partials/snippets.js). Everything is opt-in and guarded, so
-// pages without these elements are unaffected.
+// The playground's own demo wiring, on top of the docs' snippets.js
+// (src/js/generated/snippets.js, which src/js/main.js runs first). Only what the
+// docs don't do lives here. Everything is opt-in and guarded, so pages without
+// these elements are unaffected.
 
 // Buttons that show a toast by id. scripts/lib/kitchen-sink.mjs reads this map
 // too, to bring along toasts that the docs write outside their example.
@@ -9,40 +10,20 @@ export const liveToasts = {
   dialogToastBtn: 'dialogToast'
 }
 
-export function initExamples({ Carousel, Popover, Toast, Tooltip }) {
-  // Tooltips and popovers are opt-in.
-  for (const element of document.querySelectorAll('[data-bs-toggle="tooltip"]')) {
-    new Tooltip(element)
-  }
+export function initExamples({ Toast }) {
+  // snippets.js wires the demos by id. A reproduction's dark copy
+  // (src/js/reproduction.js) has the same ids with `-dark` added, which it
+  // doesn't know about.
+  wireDarkCopyDemos(id => document.getElementById(`${id}-dark`), Toast)
 
-  for (const element of document.querySelectorAll('[data-bs-toggle="popover"]')) {
-    new Popover(element)
-  }
-
-  // Show static toast examples. Toasts inside dialogs have their own trigger.
-  for (const element of document.querySelectorAll('.playground-example .toast')) {
-    if (!element.closest('dialog')) {
-      new Toast(element, { autohide: false }).show()
-    }
-  }
-
-  // Demos wired by id. A reproduction's dark copy (src/js/reproduction.js)
-  // has the same ids with `-dark` added.
-  for (const suffix of ['', '-dark']) {
-    wireByIdDemos(id => document.getElementById(id + suffix), suffix, Toast)
-  }
-
-  // Non-autoplaying carousels
-  for (const element of document.querySelectorAll('.carousel:not([data-bs-autoplay="true"])')) {
-    Carousel.getOrCreateInstance(element)
-  }
-
-  // Indeterminate checkboxes
+  // Indeterminate checkboxes on the playground's own pages. snippets.js only
+  // sets those in a docs example (`.bd-example-indeterminate`).
   for (const checkbox of document.querySelectorAll('[type="checkbox"][id*="Indeterminate"]')) {
     checkbox.indeterminate = true
   }
 
-  // Empty links don't jump to the top of the page.
+  // Empty links don't jump to the top of the page, on every page and for links
+  // added later too. snippets.js only covers the docs content (`.bd-content`).
   document.addEventListener('click', event => {
     if (event.target.closest('a[href="#"]')) {
       event.preventDefault()
@@ -55,7 +36,34 @@ export function initExamples({ Carousel, Popover, Toast, Tooltip }) {
   }
 }
 
-function wireByIdDemos(byId, suffix, Toast) {
+// Runs `callback` with the elements the kitchen sink brought into an example
+// frame from elsewhere in the docs page (`data-playground-attached`, see
+// scripts/lib/kitchen-sink.mjs) moved right after that frame, where they are
+// on the docs site, so snippets.js doesn't take them for part of the example:
+// it shows every toast in a `.bd-example` at load, but the live toast only
+// opens from its button. Then puts them back.
+export function outsideExampleFrames(callback) {
+  const moved = [...document.querySelectorAll('.bd-example [data-playground-attached]')].map(element => {
+    const place = [element.parentNode, element.nextSibling]
+    element.closest('.bd-example').after(element)
+    return [element, ...place]
+  })
+
+  try {
+    callback()
+  } finally {
+    for (const [element, parent, next] of moved) {
+      if (next) {
+        next.before(element)
+      } else {
+        parent.append(element)
+      }
+    }
+  }
+}
+
+// The demos of snippets.js that find their elements by id, for the dark copy.
+function wireDarkCopyDemos(byId, Toast) {
   for (const [triggerId, toastId] of Object.entries(liveToasts)) {
     const trigger = byId(triggerId)
     const toast = byId(toastId)
@@ -101,7 +109,7 @@ function wireByIdDemos(byId, suffix, Toast) {
           item.open = true
         } else {
           item.open = false
-          item.setAttribute('name', `accordionExpandCollapse${suffix}`)
+          item.setAttribute('name', 'accordionExpandCollapse-dark')
         }
       }
 

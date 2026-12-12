@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 // Regenerates kitchen-sink/*.html from the live examples in Bootstrap's docs
 // (site/src/content/docs/{components,forms}/*.mdx), so the kitchen sink always
-// uses the current v6 markup. The generator lives in scripts/lib/kitchen-sink.mjs.
+// uses the current v6 markup. A page whose MDX has `<script>` blocks gets them
+// in kitchen-sink/<page>.js, and the docs' demo wiring
+// (site/src/assets/partials/snippets.js) is copied to
+// src/js/generated/snippets.js, which every page runs. The sync then lists the
+// ids, classes and attributes those scripts look for that no page has. The
+// generator lives in scripts/lib/kitchen-sink.mjs.
 //
 // The npm package does not ship the docs, so this needs a Bootstrap checkout:
 //   npm run sync-kitchen-sink -- ../twbs/bootstrap
@@ -19,7 +24,7 @@ import path from 'node:path'
 import { loadEnv } from 'vite'
 import { root } from './lib/configs.mjs'
 import {
-  docsDir, outDir, pageFile, readPages, renderPage
+  docsDir, outDir, readPages, reportMissingHooks, SNIPPETS_SOURCE, writePages, writeSnippets
 } from './lib/kitchen-sink.mjs'
 import { MANIFEST_FILE, writeManifest, writeReport, REPORT_FILE } from './lib/kitchen-sink-report.mjs'
 
@@ -45,16 +50,25 @@ for (const line of skipped) {
   console.warn(line)
 }
 
-for (const file of fs.readdirSync(outDir).filter(name => name.endsWith('.html'))) {
-  fs.rmSync(path.join(outDir, file))
-}
-
-for (const page of pages) {
-  fs.writeFileSync(pageFile(page), renderPage(page, pages))
-}
+writePages(pages)
 
 const total = pages.reduce((sum, page) => sum + page.examples.length, 0)
-console.log(`Wrote ${pages.length} pages (${total} examples) to kitchen-sink/ from ${path.relative(root, bootstrapDir) || bootstrapDir}`)
+const scripts = pages.filter(page => page.scripts.length > 0).length
+console.log(`Wrote ${pages.length} pages (${total} examples, ${scripts} with scripts) to kitchen-sink/ from ${path.relative(root, bootstrapDir) || bootstrapDir}`)
+
+const snippets = writeSnippets(bootstrapDir)
+for (const line of snippets.warnings) {
+  console.warn(line)
+}
+
+if (snippets.written) {
+  console.log(`Copied ${SNIPPETS_SOURCE} to src/js/generated/snippets.js`)
+}
+
+const snippetsSource = path.join(bootstrapDir, SNIPPETS_SOURCE)
+for (const line of reportMissingHooks(pages, fs.existsSync(snippetsSource) ? fs.readFileSync(snippetsSource, 'utf8') : undefined)) {
+  console.warn(`Missing hooks: ${line}`)
+}
 
 writeManifest()
 if (report) {
