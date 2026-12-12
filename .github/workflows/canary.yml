@@ -94,7 +94,7 @@ jobs:
           git init -q ../bootstrap-docs
           git -C ../bootstrap-docs fetch -q --depth 1 https://github.com/twbs/bootstrap.git "${{ steps.update.outputs.to }}"
           git -C ../bootstrap-docs checkout -q FETCH_HEAD
-          npm run sync-kitchen-sink -- ../bootstrap-docs
+          npm run sync-kitchen-sink -- ../bootstrap-docs --report
 
       - name: Run the checks
         if: steps.check.outputs.moved == 'true'
@@ -175,6 +175,10 @@ jobs:
 
           {
             cat reports/canary/report.md
+            if [ -f reports/kitchen-sink/report.md ]; then
+              echo
+              cat reports/kitchen-sink/report.md
+            fi
             for summary in reports/diff/*/summary.md; do
               [ -f "$summary" ] || continue
               echo
