@@ -231,6 +231,7 @@ export default [
       '/pages/navbars-drawer.html',
       '/pages/navbars.html',
       '/pages/print.html',
+      '/pages/sidebars.html',
       '/pages/sign-in.html',
       '/pages/starter-template.html',
       '/pages/states.html',
