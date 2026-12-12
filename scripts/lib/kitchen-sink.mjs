@@ -1,5 +1,7 @@
 // Generates kitchen-sink/*.html from the live examples in Bootstrap's docs
-// (site/src/content/docs/{components,forms}/*.mdx). Used by
+// (site/src/content/docs/{components,forms}/*.mdx), kitchen-sink/<page>.js from
+// the `<script>` blocks of the same MDX files, and src/js/generated/snippets.js
+// from the docs' demo wiring (site/src/assets/partials/snippets.js). Used by
 // scripts/sync-kitchen-sink.mjs, and by vite.config.js to resync a page in dev
 // when its MDX file changes in a BOOTSTRAP_PATH checkout.
 //
@@ -20,6 +22,14 @@ export const SECTIONS = [
 
 export const docsDir = bootstrapDir => path.join(bootstrapDir, 'site/src/content/docs')
 export const pageFile = ({ section, slug }) => path.join(outDir, `${section}-${slug}.html`)
+export const pageScriptFile = ({ section, slug }) => path.join(outDir, `${section}-${slug}.js`)
+const pageScriptUrl = page => `/kitchen-sink/${path.basename(pageScriptFile(page))}`
+
+// The docs' demo wiring, copied as is. It imports Bootstrap from `@bootstrap`,
+// which src/js/snippets-shim.js stands in for.
+export const SNIPPETS_SOURCE = 'site/src/assets/partials/snippets.js'
+export const snippetsFile = path.join(root, 'src/js/generated/snippets.js')
+export const shimFile = path.join(root, 'src/js/snippets-shim.js')
 
 // Stand-ins for the helpers available inside the docs' MDX expressions.
 // site/data/*.yml files are flat lists of maps, so a tiny parser is enough.
@@ -195,7 +205,10 @@ function readElement(source, start, name) {
 // toasts.mdx. Appends the top-level element that holds each one (the live
 // toast's positioned container, for example) to the first example that targets
 // it, so its trigger opens something. `prose` is the MDX source with the
-// examples and code blocks blanked out.
+// examples and code blocks blanked out. The appended element carries
+// `data-playground-attached`: on the docs site it sits outside the example
+// frame, which src/js/main.js recreates for snippets.js (the live toast isn't
+// one of the static toasts it shows).
 function attachTargets(examples, prose, source) {
   const missing = []
   const ids = new Set(examples.flatMap(({ html }) => [...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id)))
@@ -206,7 +219,7 @@ function attachTargets(examples, prose, source) {
       const top = target === -1 ? undefined : [...prose.matchAll(/^<([a-z][\w-]*)\b/gm)].findLast(match => match.index <= target)
       const element = top && readElement(source, top.index, top[1])
       if (element && top.index + element.length > target) {
-        example.html += `\n\n${cleanHtml(element)}`
+        example.html += `\n\n${cleanHtml(element).replace(/^<[a-z][\w-]*/, '$& data-playground-attached')}`
       } else {
         missing.push(`#${id}`)
       }
@@ -257,10 +270,119 @@ export function extractExamples(source, getData) {
     skipped.push(`the targets of ${missing.join(', ')} (not found in the MDX)`)
   }
 
-  return { examples, skipped }
+  const scripts = []
+  for (const { code, error } of extractScripts(prose, source, getData)) {
+    if (error) {
+      skipped.push(`a <script> block (${error})`)
+    } else {
+      scripts.push(code)
+    }
+  }
+
+  return { examples, skipped, scripts }
 }
 
-export function renderPage({ section, slug, title, description, examples }, allPages) {
+// The page's own `<script>` blocks, which the docs run on the page, like the
+// RTL switch of customize/rtl.mdx: those written at the start of a line in
+// the MDX's prose, so neither code samples (in fences or examples, blanked
+// in `prose`) nor scripts that load a file (`src`) or aren't JavaScript
+// (`type="importmap"`). A body written as an MDX expression,
+// `<script>{`…`}</script>`, is evaluated like an example's code.
+function extractScripts(prose, source, getData) {
+  const scripts = []
+  for (const match of prose.matchAll(/^<script\b([^>]*)>/gm)) {
+    const attributes = match[1]
+    const type = attributes.match(/\stype=["']([^"']*)["']/)?.[1]
+    if (/\ssrc=/.test(attributes) || (type && !['module', 'text/javascript'].includes(type))) {
+      continue
+    }
+
+    const start = match.index + match[0].length
+    const end = source.indexOf('</script>', start)
+    if (end === -1) {
+      scripts.push({ error: 'never closed' })
+      continue
+    }
+
+    const body = source.slice(start, end).trim()
+    const expression = body.match(/^\{([\s\S]*)\}$/)?.[1]
+    try {
+      // eslint-disable-next-line no-new-func
+      const code = expression === undefined ? body : new Function('getData', 'getConfig', `return (${expression})`)(getData, getConfig)
+      scripts.push({ code: dedent(`\n${String(code).replace(/^\n+|\s+$/g, '')}`).trim() })
+    } catch (error) {
+      scripts.push({ error: error.message })
+    }
+  }
+
+  return scripts
+}
+
+// The page's scripts as one module, kitchen-sink/<section>-<slug>.js, which
+// the page loads after src/js/main.js.
+export function renderPageScript({ section, slug, scripts }) {
+  return `// Generated by scripts/sync-kitchen-sink.mjs from the <script> blocks of site/src/content/docs/${section}/${slug}.mdx. Do not edit by hand.
+
+${scripts.join('\n\n')}
+`
+}
+
+export const renderSnippets = source => `// Generated by scripts/sync-kitchen-sink.mjs from ${SNIPPETS_SOURCE}. Do not edit by hand.
+${source}`
+
+// The names a module imports from `@bootstrap`.
+export const bootstrapImports = source => [...source.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]@bootstrap['"]/g)]
+  .flatMap(([, names]) => names.split(',').map(name => name.trim().split(/\s+as\s+/)[0]).filter(Boolean))
+
+// The names src/js/snippets-shim.js exports, from its `export const { … }`.
+export const shimExports = source => [...source.matchAll(/export const \{([^}]*)\}/g)]
+  .flatMap(([, names]) => names.split(',').map(name => name.trim()).filter(Boolean))
+
+// The hooks a script finds its elements by: the ids of `getElementById('x')`,
+// and the ids, classes and attributes in the selectors it passes as plain
+// strings to `querySelector`, `querySelectorAll`, `closest` and `matches`,
+// as `#x`, `.x` and `[x]`. What `:not(…)` excludes doesn't count.
+export function scriptHooks(code) {
+  const hooks = new Set()
+  for (const [, , id] of code.matchAll(/getElementById\(\s*(['"])([^'"]+)\1\s*\)/g)) {
+    hooks.add(`#${id}`)
+  }
+
+  for (const [, , selector] of code.matchAll(/\.(?:querySelector(?:All)?|closest|matches)\(\s*(['"])((?:(?!\1).)*)\1\s*\)/g)) {
+    const kept = selector.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '').replace(/(["'])(?:(?!\1).)*\1/g, '""')
+    for (const [, kind, name] of kept.matchAll(/([#.[])(-?[_a-zA-Z][\w-]*)/g)) {
+      hooks.add(kind === '[' ? `[${name}]` : `${kind}${name}`)
+    }
+  }
+
+  return [...hooks]
+}
+
+const escapeRegExp = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+// Whether an HTML source has an element with that hook (`#x`, `.x` or `[x]`).
+export function hasHook(html, hook) {
+  const name = escapeRegExp(hook.replace(/^[#.[]|]$/g, ''))
+  switch (hook[0]) {
+    case '#': {
+      return new RegExp(`\\sid="${name}"`).test(html)
+    }
+
+    case '.': {
+      return new RegExp(`\\sclass="(?:[^"]*\\s)?${name}(?:\\s[^"]*)?"`).test(html)
+    }
+
+    default: {
+      return new RegExp(`<[^>]*\\s${name}(?=[\\s=>/])`).test(html)
+    }
+  }
+}
+
+// The hooks of `code` that no element of `html` has: what a docs script
+// looks for and won't find, so the demo it wires stays inert.
+export const missingHooks = (code, html) => scriptHooks(code).filter(hook => !hasHook(html, hook))
+
+export function renderPage({ section, slug, title, description, examples, scripts }, allPages) {
   const seen = new Map()
   const blocks = examples.map(({ heading, className, html }) => {
     const base = slugify(heading) || 'example'
@@ -293,7 +415,7 @@ ${allPages.filter(page => page.section === dir).map(page => `          <a href="
     <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens">
     <link rel="stylesheet" href="/kitchen-sink/kitchen-sink.css">
     <script type="module" src="/src/js/main.js"></script>
-  </head>
+${scripts?.length > 0 ? `    <script type="module" src="${pageScriptUrl({ section, slug })}"></script>\n` : ''}  </head>
   <body>
     <header class="container py-5" data-playground-chrome>
       <p class="mb-2"><a href="/">Playground</a> / Kitchen sink</p>
@@ -302,7 +424,7 @@ ${allPages.filter(page => page.section === dir).map(page => `          <a href="
       <p class="mb-0"><a href="https://github.com/twbs/bootstrap/blob/main/site/src/content/docs/${section}/${slug}.mdx">Docs source</a></p>
     </header>
 
-    <main class="container pb-5">
+    <main class="bd-content container pb-5">
       <details class="bd-kitchen-sink-nav mb-5" data-playground-chrome>
         <summary>All kitchen sink pages</summary>
 ${pageLinks}
@@ -357,7 +479,7 @@ export function readPages(bootstrapDir) {
   for (const { dir } of SECTIONS) {
     for (const file of fs.readdirSync(path.join(docsDir(bootstrapDir), dir)).filter(name => name.endsWith('.mdx')).sort()) {
       const source = fs.readFileSync(path.join(docsDir(bootstrapDir), dir, file), 'utf8')
-      const { examples, skipped: skippedExamples } = extractExamples(source, getData)
+      const { examples, skipped: skippedExamples, scripts } = extractExamples(source, getData)
       const slug = file.replace(/\.mdx$/, '')
 
       if (skippedExamples.length > 0) {
@@ -373,7 +495,8 @@ export function readPages(bootstrapDir) {
         slug,
         title: source.match(/^title:\s*(.+)$/m)?.[1].trim() ?? slug,
         description: plainText(source.match(/^description:\s*(.+)$/m)?.[1].trim() ?? ''),
-        examples
+        examples,
+        scripts
       })
     }
   }
@@ -406,21 +529,100 @@ export function syncPage(bootstrapDir, mdx) {
 
   if (html && previous && nav(html) === nav(previous)) {
     write(file, html)
+    const script = pageScriptFile(page)
+    if (page.scripts.length > 0) {
+      write(script, renderPageScript(page))
+    } else if (fs.existsSync(script)) {
+      fs.rmSync(script)
+      removed.push(script)
+    }
   } else {
-    const files = new Set(pages.map(entry => pageFile(entry)))
-    for (const existing of fs.readdirSync(outDir).filter(entry => entry.endsWith('.html')).map(entry => path.join(outDir, entry))) {
-      if (!files.has(existing)) {
-        fs.rmSync(existing)
-        removed.push(existing)
-      }
-    }
-
-    for (const entry of pages) {
-      write(pageFile(entry), renderPage(entry, pages))
-    }
+    const result = writePages(pages)
+    written.push(...result.written)
+    removed.push(...result.removed)
   }
 
   return { written, removed, skipped: skipped.filter(line => line.startsWith(`${section}/${name}:`)) }
+}
+
+// Writes every page and page script, and removes the ones no page has
+// anymore. Only files whose content changes are written. Returns the files
+// written and removed.
+export function writePages(pages) {
+  const written = []
+  const removed = []
+  const files = new Map()
+  for (const page of pages) {
+    files.set(pageFile(page), renderPage(page, pages))
+    if (page.scripts?.length > 0) {
+      files.set(pageScriptFile(page), renderPageScript(page))
+    }
+  }
+
+  // kitchen-sink.css is the only file of the folder that isn't generated.
+  for (const existing of fs.readdirSync(outDir).filter(entry => /\.(html|js)$/.test(entry)).map(entry => path.join(outDir, entry))) {
+    if (!files.has(existing)) {
+      fs.rmSync(existing)
+      removed.push(existing)
+    }
+  }
+
+  for (const [file, content] of files) {
+    if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== content) {
+      fs.writeFileSync(file, content)
+      written.push(file)
+    }
+  }
+
+  return { written, removed }
+}
+
+// Copies the docs' snippets.js to src/js/generated/snippets.js. Returns
+// `{ written, warnings }`: whether the file changed, and what doesn't fit, a
+// Bootstrap checkout without the file (the copy stays as it was) or a name
+// it imports that src/js/snippets-shim.js doesn't export.
+export function writeSnippets(bootstrapDir) {
+  const sourceFile = path.join(bootstrapDir, SNIPPETS_SOURCE)
+  if (!fs.existsSync(sourceFile)) {
+    return { written: false, warnings: [`${SNIPPETS_SOURCE} not found: kept ${path.relative(root, snippetsFile)} as it was`] }
+  }
+
+  const source = fs.readFileSync(sourceFile, 'utf8')
+  const exported = new Set(shimExports(fs.readFileSync(shimFile, 'utf8')))
+  const absent = bootstrapImports(source).filter(name => !exported.has(name))
+  const warnings = absent.length > 0 ? [`${SNIPPETS_SOURCE} imports ${absent.join(', ')} from @bootstrap, which ${path.relative(root, shimFile)} doesn't export: add them there`] : []
+
+  const content = renderSnippets(source)
+  const written = !fs.existsSync(snippetsFile) || fs.readFileSync(snippetsFile, 'utf8') !== content
+  if (written) {
+    fs.mkdirSync(path.dirname(snippetsFile), { recursive: true })
+    fs.writeFileSync(snippetsFile, content)
+  }
+
+  return { written, warnings }
+}
+
+// The hooks the docs scripts look for that the generated pages don't have,
+// one line per script: snippets.js against every page (it runs on all of
+// them), a page script against its own page.
+export function reportMissingHooks(pages, snippets) {
+  const lines = []
+  const rendered = new Map(pages.map(page => [page, renderPage(page, pages)]))
+  if (snippets !== undefined) {
+    const missing = missingHooks(snippets, [...rendered.values()].join('\n'))
+    if (missing.length > 0) {
+      lines.push(`${SNIPPETS_SOURCE}: no kitchen sink page has ${missing.join(', ')}`)
+    }
+  }
+
+  for (const [page, html] of rendered) {
+    const missing = missingHooks((page.scripts ?? []).join('\n'), html)
+    if (missing.length > 0) {
+      lines.push(`${page.section}/${page.slug}.mdx: its <script> looks for ${missing.join(', ')}, which its kitchen sink page doesn't have`)
+    }
+  }
+
+  return lines
 }
 
 // Each generated page's component and tags, as `{ slug, tags }`:

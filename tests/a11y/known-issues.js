@@ -727,6 +727,7 @@ export default [
     themes: ['dark'],
     configs: ['gray-cool'],
     pages: [
+      '/kitchen-sink/components-toasts.html',
       '/pages/cheatsheet.html',
       '/pages/compositions.html',
       '/pages/icons.html',
@@ -794,10 +795,19 @@ export default [
   },
   {
     rule: 'color-contrast',
+    colors: '#657383 on #0b0f12',
+    themes: ['light'],
+    configs: ['gray-cool'],
+    pages: ['/kitchen-sink/components-toasts.html'],
+    reason: 'gray-cool config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose, here on the dark toasts of the light page'
+  },
+  {
+    rule: 'color-contrast',
     colors: '#7f6e60 on #110d0a',
     themes: ['dark'],
     configs: ['gray-warm'],
     pages: [
+      '/kitchen-sink/components-toasts.html',
       '/pages/cheatsheet.html',
       '/pages/compositions.html',
       '/pages/icons.html',
@@ -874,6 +884,7 @@ export default [
       '/kitchen-sink/components-button-group.html',
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-card.html',
+      '/kitchen-sink/components-toasts.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/states.html'
@@ -891,6 +902,7 @@ export default [
       '/kitchen-sink/components-button-group.html',
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-card.html',
+      '/kitchen-sink/components-toasts.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/states.html'
@@ -1679,10 +1691,18 @@ export default [
   },
   {
     rule: 'color-contrast',
+    colors: '#7f6e60 on #110d0a',
+    themes: ['light'],
+    configs: ['gray-warm'],
+    pages: ['/kitchen-sink/components-toasts.html'],
+    reason: 'gray-warm config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose, here on the dark toasts of the light page'
+  },
+  {
+    rule: 'color-contrast',
     colors: '#737373 on #f5f5f5',
     themes: ['light'],
     configs: ['shadcn'],
-    pages: ['/pages/stress-text.html'],
+    pages: ['/kitchen-sink/components-toasts.html', '/pages/stress-text.html'],
     reason: 'shadcn config: shadcn/ui\'s own muted text color, under 4.5:1 on the toast header\'s background in light'
   },
   {

@@ -136,6 +136,9 @@ export async function load(page, url, theme, config, extra = {}) {
   await page.goto(`${url}?${params}`)
   await page.waitForFunction(() => !document.getElementById('playground-config-pending'))
   await page.evaluate(() => document.fonts.ready)
+  // src/js/main.js flags the page until Bootstrap's JavaScript has started
+  // its components, which can change the layout (the navbars' overflow menu).
+  await page.waitForFunction(() => !window.playgroundStarting)
   // Check pages and pages/color-modes.html mark <html> until they're done.
   await page.waitForFunction(() => !('playgroundBusy' in document.documentElement.dataset), null, { timeout: 30_000 })
   return params

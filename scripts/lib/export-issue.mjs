@@ -191,7 +191,8 @@ function readHead(document) {
 const issueUrl = reference => reference.replace(/^([\w.-]+\/[\w.-]+)#(\d+)$/, 'https://github.com/$1/issues/$2')
 
 // Tooltips and popovers are opt-in: the playground initializes them, like the
-// docs do (src/js/examples.js), so the exports do too when the page has some.
+// docs do (snippets.js, copied to src/js/generated/), so the exports do too
+// when the page has some.
 function optInComponents(body) {
   return [
     ['tooltip', 'Tooltip'],

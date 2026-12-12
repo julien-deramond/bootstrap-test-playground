@@ -1,15 +1,10 @@
-// Shared entry for every playground page: loads Bootstrap's JavaScript, wires
-// up the demo behaviors Bootstrap's docs examples expect, and mounts the
-// playground toolbar.
-//
-// Bootstrap's JavaScript is compiled from its TypeScript source, like the CSS is
-// compiled from Sass, so the playground always runs the branch's current code.
-// With `?js=dist` (or the toolbar's Source switch), it loads the js/dist/
-// modules instead, what `import 'bootstrap'` gives users, built from the same
-// source (vite.config.js aliases it). Only one of the two ever loads.
+// Shared entry for every playground page: loads Bootstrap's JavaScript
+// (src/js/bootstrap.js, source or dist), runs the docs' own demo wiring
+// (src/js/generated/snippets.js) and the playground's (src/js/examples.js), and
+// mounts the playground toolbar.
 import source, { onChange as onSourceChange } from 'virtual:bootstrap-source'
 import { configs, initConfigs } from './configs.js'
-import { initExamples } from './examples.js'
+import { initExamples, outsideExampleFrames } from './examples.js'
 import { markChangedSections } from './last-update.js'
 import { recordVisit } from './page-index.js'
 import { initReproduction } from './reproduction.js'
@@ -33,20 +28,30 @@ const { swappable } = window.playgroundPrefs ? initConfigs(window.playgroundPref
 // page's own module scripts run, and they can start while this one awaits.
 initReproduction()
 
-const jsSource = window.playgroundPrefs?.effective().js === 'dist' ? 'dist' : 'src'
-const bootstrap = jsSource === 'dist' ? await import('bootstrap') : await import('bootstrap/js/src/index.ts')
+// Until Bootstrap's JavaScript and the demo wiring have run, the page isn't
+// what users see: components like the navbars' overflow menu or the combobox
+// change the layout when they start. The a11y suites wait for this flag.
+window.playgroundStarting = true
+
+// The docs' snippets.js, copied by `npm run sync-kitchen-sink`, imports
+// Bootstrap too (through src/js/snippets-shim.js), so both arrive together and
+// nothing awaits between Bootstrap and the toolbar.
+const [{ default: bootstrap }, { default: initSnippets }] = await Promise.all([import('./bootstrap.js'), import('./generated/snippets.js')])
 
 // Handy for poking at components from the browser console.
 window.bootstrap = bootstrap
 
 // `?freeze`: Bootstrap starts autoplaying carousels on window load, which comes
-// after this module runs. initExamples then sets them up as static carousels.
+// after this module runs. snippets.js then sets them up as static carousels.
 if (window.playgroundPrefs?.frozen) {
   for (const carousel of document.querySelectorAll('[data-bs-autoplay="true"]')) {
     carousel.dataset.bsAutoplay = 'false'
   }
 }
 
+// snippets.js sets up tooltips, popovers, static toasts and carousels, and the
+// demos the examples wire by id.
+outsideExampleFrames(initSnippets)
 initExamples(bootstrap)
 
 if (fired.has('DOMContentLoaded')) {
@@ -56,6 +61,8 @@ if (fired.has('DOMContentLoaded')) {
 if (fired.has('load')) {
   window.dispatchEvent(new Event('load'))
 }
+
+delete window.playgroundStarting
 
 mountToolbar({
   source, onSourceChange, configs, swappable

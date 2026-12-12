@@ -13,6 +13,7 @@ issues/<name>/           Issue reproductions (index.html + the three config file
 src/styles/              Working copy of the styles (see Customizing)
 configs/<name>/          Saved configs; configs/default/ is Bootstrap's defaults
 src/js/main.js           Example pages' entry: Bootstrap JS, demo wiring, config switcher, toolbar
+src/js/generated/        The docs' demo wiring, snippets.js, copied by the kitchen sink sync (generated)
 src/js/home.js           Home page: page search and the Configs section, without the toolbar
 src/js/page-index.js     Page list and search, shared by the home page and the page switcher
 public/                  Favicon, the early preferences script and the StackBlitz launcher of exports
@@ -91,6 +92,13 @@ npm run sync-kitchen-sink -- ../twbs/bootstrap   # or rely on BOOTSTRAP_PATH in 
 ```
 
 Don't edit these files by hand. They're overwritten on every sync, and so is `kitchen-sink/manifest.json`, a hash of each example's markup.
+
+The sync also brings the docs' JavaScript along, so interactive examples work as they do on the docs site:
+
+- `src/js/generated/snippets.js` is a copy of the docs' demo wiring, `site/src/assets/partials/snippets.js`: tooltips, popovers, static toasts, carousels, and the demos wired by id like the live toast or the accordion's "Expand all". `src/js/main.js` runs it on every page. It imports Bootstrap from `@bootstrap`, which `vite.config.js` points to `src/js/snippets-shim.js`, so it gets the build the toolbar picked (source or dist). When `snippets.js` imports a name the shim doesn't export, the sync says so: add it to the shim. An element the generator brings into an example from elsewhere in the MDX, like the live toast, carries `data-playground-attached`, and `main.js` moves it out of the example's frame while `snippets.js` runs, as it is on the docs site, so the live toast doesn't show at load like the static ones.
+- A docs page with its own `<script>` blocks, written in the MDX's prose rather than in a code sample, gets them in `kitchen-sink/<section>-<slug>.js`, which the page loads after `main.js`. No components or forms page has one today.
+- The sync then lists the hooks those scripts look for that the pages don't have (`Missing hooks: …`): the ids, classes and attributes of `getElementById()` and `querySelector()` calls, checked against every page for `snippets.js` and against its own page for a page script. A demo whose hook is missing does nothing here; most of them belong to docs sections the kitchen sink doesn't sync yet (#60).
+- `src/js/examples.js` only keeps the playground's own wiring: the id demos of a reproduction's dark copy (ids ending in `-dark`), indeterminate checkboxes and empty links on the playground's own pages, and demo forms that never submit.
 
 To see what a sync changed without reading 45 rewritten files, add `--report`:
 
