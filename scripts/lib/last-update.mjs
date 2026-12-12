@@ -16,24 +16,59 @@ export const LAST_UPDATE_FILE = path.join(root, 'updates/last-update.json')
 const SECTION = /<div class="bd-kitchen-sink-section" role="group" aria-labelledby="([^"]+)">([\s\S]*?)\n {6}<\/div>/g
 
 // `id` → the section's example markup, without its playground heading.
-const sections = html => new Map([...html.matchAll(SECTION)].map(([, id, body]) => [id, body.replace(/<h2\b[\s\S]*?<\/h2>/, '').trim()]))
+export const sections = html => new Map([...html.matchAll(SECTION)].map(([, id, body]) => [id, body.replace(/<h2\b[\s\S]*?<\/h2>/, '').trim()]))
 
-// Kitchen sink sections whose markup differs from `base` (a git ref): the
-// docs examples the sync added or changed. `[{ url, id, markup: 'added' | 'changed' }]`.
-export function markupChanges(base = 'HEAD') {
+// The kitchen sink pages as they are in `base` (a git ref): `{ files, read }`,
+// the page names and a reader of one page, `null` when it has none.
+export function gitPages(base = 'HEAD') {
+  const listed = spawnSync('git', ['ls-tree', '--name-only', base, 'kitchen-sink/'], { cwd: root, encoding: 'utf8' })
+  return {
+    files: listed.status === 0 ? listed.stdout.split('\n').filter(name => name.endsWith('.html')).map(name => path.basename(name)) : [],
+    read(file) {
+      const shown = spawnSync('git', ['show', `${base}:kitchen-sink/${file}`], { cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+      return shown.status === 0 ? shown.stdout : null
+    }
+  }
+}
+
+// Every section that differs between `before` (`{ files, read }`, like
+// gitPages) and the kitchen sink on disk: `[{ url, id, markup: 'added' |
+// 'changed' | 'removed', before, after }]`, `before` and `after` being the
+// example's markup (`undefined` on the side where it doesn't exist).
+export function diffSections(before) {
   const changes = []
-  for (const file of fs.readdirSync(path.join(root, 'kitchen-sink')).filter(name => name.endsWith('.html')).sort()) {
-    const relative = `kitchen-sink/${file}`
-    const before = spawnSync('git', ['show', `${base}:${relative}`], { cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
-    const old = sections(before.status === 0 ? before.stdout : '')
-    for (const [id, body] of sections(fs.readFileSync(path.join(root, relative), 'utf8'))) {
+  const current = fs.readdirSync(path.join(root, 'kitchen-sink')).filter(name => name.endsWith('.html'))
+  for (const file of [...new Set([...current, ...before.files])].sort()) {
+    const url = `/kitchen-sink/${file}`
+    const old = sections(before.read(file) ?? '')
+    const now = current.includes(file) ? sections(fs.readFileSync(path.join(root, 'kitchen-sink', file), 'utf8')) : new Map()
+    for (const [id, body] of now) {
       if (old.get(id) !== body) {
-        changes.push({ url: `/${relative}`, id, markup: old.has(id) ? 'changed' : 'added' })
+        changes.push({
+          url, id, markup: old.has(id) ? 'changed' : 'added', before: old.get(id), after: body
+        })
+      }
+    }
+
+    for (const [id, body] of old) {
+      if (!now.has(id)) {
+        changes.push({
+          url, id, markup: 'removed', before: body
+        })
       }
     }
   }
 
   return changes
+}
+
+// Kitchen sink sections whose markup differs from `base` (a git ref): the
+// docs examples the sync added or changed. `[{ url, id, markup: 'added' | 'changed' }]`.
+// A removed example has no section to show, so it isn't listed here: see diffSections.
+export function markupChanges(base = 'HEAD') {
+  return diffSections(gitPages(base))
+    .filter(change => change.markup !== 'removed')
+    .map(({ url, id, markup }) => ({ url, id, markup }))
 }
 
 // Examples that render differently, from diff-bootstrap's report for the same

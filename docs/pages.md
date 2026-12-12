@@ -88,7 +88,15 @@ Each screen credits its source with a `<meta name="playground-source" content="â
 npm run sync-kitchen-sink -- ../twbs/bootstrap   # or rely on BOOTSTRAP_PATH in .env.local
 ```
 
-Don't edit these files by hand. They're overwritten on every sync.
+Don't edit these files by hand. They're overwritten on every sync, and so is `kitchen-sink/manifest.json`, a hash of each example's markup.
+
+To see what a sync changed without reading 45 rewritten files, add `--report`:
+
+```sh
+npm run sync-kitchen-sink -- ../twbs/bootstrap --report
+```
+
+It writes `reports/kitchen-sink/report.md`: the examples added, removed and changed since the previous sync (the pages and the manifest as they were on disk), each changed one with the first words that differ, like `btn-ghost` -> `btn-outline`. A changed example can leave a screen that copies its markup out of date. The first sync, with no manifest yet, only writes it. The detector is the one behind [`updates/last-update.json`](bootstrap.md#what-changed-in-the-last-update) (`diffSections` in [`scripts/lib/last-update.mjs`](../scripts/lib/last-update.mjs)), so the two agree, and the nightly canary puts the report in its pull request. The dev server's resync of one page doesn't update the manifest.
 
 An element that an example opens by id (`data-bs-target="#â€¦"`) but that the MDX writes as raw HTML outside `<Example>`, like the sized dialogs of the dialog docs, is copied after the first example that targets it. When the target can't be found, the sync lists it with the skipped examples.
 
