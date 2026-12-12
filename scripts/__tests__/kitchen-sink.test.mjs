@@ -4,7 +4,7 @@ import path from 'node:path'
 import { describe, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
-  bootstrapImports, cleanHtml, extractExamples, hasHook, missingHooks, parseAttributes, readExpression, renderPage,
+  bootstrapImports, cleanHtml, countMarkdownTables, extractExamples, hasHook, missingHooks, parseAttributes, readExpression, renderPage,
   renderPageScript, scriptHooks, shimExports, shimFile, snippetsFile, SNIPPETS_SOURCE
 } from '../lib/kitchen-sink.mjs'
 
@@ -84,7 +84,20 @@ describe('cleanHtml', () => {
   })
 })
 
+describe('countMarkdownTables', () => {
+  test('counts <Table> and <BsTable>, not those in code fences', () => {
+    const source = '<Table>\n| a |\n</Table>\n\n<BsTable class="x">\n| b |\n</BsTable>\n\n```mdx\n<Table>\n```\n'
+    assert.equal(countMarkdownTables(source), 2)
+    assert.equal(countMarkdownTables('No tables here'), 0)
+  })
+})
+
 describe('extractExamples', () => {
+  test('reads <ResizableExample> like <Example>, with its class', () => {
+    const { examples } = extractExamples('## Grid\n\n<ResizableExample class="p-3" showBreakpoint={false} code={`<div class="grid"></div>`} />\n', getData)
+    assert.deepEqual(examples.map(({ heading, className, html }) => [heading, className, html]), [['Grid', 'p-3', '<div class="grid"></div>']])
+  })
+
   test('reads a plain example with its heading', () => {
     const { examples, skipped } = extractExamples(fixture('plain.mdx'), getData)
     assert.deepEqual(skipped, [])

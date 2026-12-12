@@ -17,7 +17,12 @@ import { renderPlaceholder } from './placeholder.mjs'
 export const outDir = path.join(root, 'kitchen-sink')
 export const SECTIONS = [
   { dir: 'components', label: 'Components' },
-  { dir: 'forms', label: 'Forms' }
+  { dir: 'forms', label: 'Forms' },
+  { dir: 'content', label: 'Content' },
+  { dir: 'helpers', label: 'Helpers' },
+  { dir: 'layout', label: 'Layout' },
+  { dir: 'utilities', label: 'Utilities' },
+  { dir: 'customize', label: 'Customize' }
 ]
 
 export const docsDir = bootstrapDir => path.join(bootstrapDir, 'site/src/content/docs')
@@ -231,6 +236,13 @@ function attachTargets(examples, prose, source) {
   return missing
 }
 
+// `<Table>` and `<BsTable>` wrap a markdown table, so they hold no live HTML
+// example. Counted outside code fences, to be logged as skipped.
+export function countMarkdownTables(source) {
+  const prose = source.replace(/^[ \t]*```[\s\S]*?^[ \t]*```/gm, '')
+  return (prose.match(/<(?:Bs)?Table\b/g) ?? []).length
+}
+
 export function extractExamples(source, getData) {
   const examples = []
   const skipped = []
@@ -238,7 +250,17 @@ export function extractExamples(source, getData) {
   let prose = source.replace(/^[ \t]*```[\s\S]*?^[ \t]*```/gm, block => block.replace(/[^\n]/g, ' '))
   let index = 0
 
-  while ((index = source.indexOf('<Example', index)) !== -1) {
+  // `<ResizableExample>` takes the same `code={…}` as `<Example>`; only the
+  // markup is kept, not the docs' resize handle.
+  const exampleTag = /<(?:Resizable)?Example\b/g
+  while (true) {
+    exampleTag.lastIndex = index
+    const match = exampleTag.exec(source)
+    if (!match) {
+      break
+    }
+
+    index = match.index
     const codeIndex = source.indexOf('code={', index)
     if (codeIndex === -1) {
       break
@@ -484,6 +506,11 @@ export function readPages(bootstrapDir) {
 
       if (skippedExamples.length > 0) {
         skipped.push(`${dir}/${file}: skipped ${skippedExamples.join(', ')}`)
+      }
+
+      const tables = countMarkdownTables(source)
+      if (tables > 0) {
+        skipped.push(`${dir}/${file}: ${tables} markdown ${tables === 1 ? 'table' : 'tables'} in <Table> or <BsTable>, not rendered`)
       }
 
       if (examples.length === 0) {

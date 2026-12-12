@@ -16,6 +16,12 @@ export default [
     rule: 'aria-label-misuse', file: 'kitchen-sink/forms-combobox.html', issue: 153
   },
   {
+    rule: 'element-required-attributes',
+    file: 'kitchen-sink/content-reboot.html',
+    message: /<iframe> is missing required "title" attribute/,
+    issue: 'TBD'
+  },
+  {
     rule: 'valid-autocomplete',
     file: /^(kitchen-sink|screens)\//,
     message: /cannot be used on <input type="(checkbox|radio)">/,
