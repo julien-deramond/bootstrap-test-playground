@@ -28,6 +28,11 @@ const { swappable } = window.playgroundPrefs ? initConfigs(window.playgroundPref
 // page's own module scripts run, and they can start while this one awaits.
 initReproduction()
 
+// Until Bootstrap's JavaScript and the demo wiring have run, the page isn't
+// what users see: components like the navbars' overflow menu or the combobox
+// change the layout when they start. The a11y suites wait for this flag.
+window.playgroundStarting = true
+
 // The docs' snippets.js, copied by `npm run sync-kitchen-sink`, imports
 // Bootstrap too (through src/js/snippets-shim.js), so both arrive together and
 // nothing awaits between Bootstrap and the toolbar.
@@ -56,6 +61,8 @@ if (fired.has('DOMContentLoaded')) {
 if (fired.has('load')) {
   window.dispatchEvent(new Event('load'))
 }
+
+delete window.playgroundStarting
 
 mountToolbar({
   source, onSourceChange, configs, swappable
