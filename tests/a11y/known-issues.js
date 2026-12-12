@@ -188,6 +188,7 @@ export default [
       '/pages/footers.html',
       '/pages/headers.html',
       '/pages/heroes.html',
+      '/pages/list-groups.html',
       '/pages/states.html'
     ],
     issue: 183
@@ -238,6 +239,7 @@ export default [
       '/pages/heroes.html',
       '/pages/js-api.html',
       '/pages/jumbotron.html',
+      '/pages/list-groups.html',
       '/pages/marketing-pricing.html',
       '/pages/marketing-product.html',
       '/pages/masonry.html',
@@ -619,7 +621,7 @@ export default [
     rule: 'color-contrast',
     colors: '#ffffff on #0087fe',
     configs: ['no-gradients'],
-    pages: ['/kitchen-sink/components-nav.html', '/pages/compositions.html', '/screens/mail.html'],
+    pages: ['/kitchen-sink/components-nav.html', '/pages/compositions.html', '/pages/list-groups.html', '/screens/mail.html'],
     issue: 183
   },
   {
@@ -728,6 +730,7 @@ export default [
     configs: ['gray-cool'],
     pages: [
       '/kitchen-sink/components-toasts.html',
+      '/pages/breadcrumbs.html',
       '/pages/cheatsheet.html',
       '/pages/compositions.html',
       '/pages/icons.html',
@@ -808,6 +811,7 @@ export default [
     configs: ['gray-warm'],
     pages: [
       '/kitchen-sink/components-toasts.html',
+      '/pages/breadcrumbs.html',
       '/pages/cheatsheet.html',
       '/pages/compositions.html',
       '/pages/icons.html',
@@ -1069,6 +1073,7 @@ export default [
     configs: ['shadcn'],
     pages: [
       '/kitchen-sink/forms-field.html',
+      '/pages/breadcrumbs.html',
       '/pages/cheatsheet.html',
       '/pages/icons.html',
       '/screens/dashboard.html'
@@ -1424,6 +1429,12 @@ export default [
     state: 'best-practice',
     pages: ['/pages/menus.html'],
     reason: 'Bootstrap\'s menus example: the same two-column menu shown twice, in light and in dark, so its navigation landmarks repeat'
+  },
+  {
+    rule: 'color-contrast',
+    target: /\.form-checked-content/,
+    pages: ['/pages/list-groups.html'],
+    reason: 'Bootstrap\'s list groups example: a checked task is dimmed to half opacity on purpose, to look done'
   },
   {
     rule: 'landmark-unique',
