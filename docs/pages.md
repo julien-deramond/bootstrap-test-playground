@@ -4,7 +4,7 @@
 
 ```text
 index.html               Home: every page, with search and filters
-pages/                   Starter screens (dashboard, checkout and sign-in forms, product and pricing marketing), utility API checks, focus rings, state matrix, forced colors, print, the JavaScript API, Bootstrap in shadow roots, the layout pages (`layout-grid`, `layout-cssgrid`, `layout-containers`)
+pages/                   Starter screens (cheatsheet, dashboard, checkout and sign-in forms, product and pricing marketing), utility API checks, focus rings, state matrix, forced colors, print, the JavaScript API, Bootstrap in shadow roots, the layout pages (`layout-grid`, `layout-cssgrid`, `layout-containers`)
 screens/                 Real app screens ported from shadcn/ui (dashboard, tasks, authentication, playground, cards, mail, music, login and signup blocks), plus original kanban, products, forms and onboarding screens
 kitchen-sink/            One page per component or form doc, with all of its docs examples (generated)
 compare.html             Any page in two to four panes, side by side or stacked
@@ -277,7 +277,7 @@ The whole setup lives in the URL, so a comparison can be shared as a link:
 
 | Parameter | Value |
 | --- | --- |
-| `page` | The page to compare, a path on the same origin |
+| `page` | The page to compare, a path on the same origin. Absent: [`pages/cheatsheet.html`](../pages/cheatsheet.html), every component on one page |
 | `a`, `b`, `c`, `d` | Each pane's settings, as an encoded query string (`a=theme%3Ddark%26dir%3Drtl`). There are as many panes as the last one given, at least two |
 | `mode` | `overlay`, `slider` or `difference`. Absent or unknown: side by side |
 | `opacity` | The overlay's opacity, 0 to 100, 50 by default |

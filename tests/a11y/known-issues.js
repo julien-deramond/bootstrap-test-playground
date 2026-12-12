@@ -43,6 +43,7 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/icons.html',
       '/pages/states.html',
@@ -61,6 +62,7 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/print.html',
       '/pages/states.html'
@@ -90,6 +92,7 @@ export default [
       '/kitchen-sink/components-pagination.html',
       '/kitchen-sink/forms-field.html',
       '/kitchen-sink/forms-validation.html',
+      '/pages/cheatsheet.html',
       '/pages/dialogs.html',
       '/pages/focus.html',
       '/pages/forms-matrix.html',
@@ -109,6 +112,7 @@ export default [
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-drawer.html',
       '/kitchen-sink/components-list-group.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/states.html'
     ],
@@ -122,6 +126,7 @@ export default [
       '/kitchen-sink/components-badge.html',
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-pagination.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/print.html',
       '/pages/states.html'
@@ -133,6 +138,7 @@ export default [
     colors: '#77828c on #171a1d',
     themes: ['dark'],
     pages: [
+      '/pages/cheatsheet.html',
       '/screens/cards.html'
     ],
     issue: 183
@@ -148,6 +154,7 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/icons.html',
       '/pages/js-api.html',
@@ -164,6 +171,7 @@ export default [
       '/kitchen-sink/components-badge.html',
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-pagination.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/states.html'
     ],
@@ -214,6 +222,7 @@ export default [
       '/kitchen-sink/forms-validation.html',
       '/pages/album.html',
       '/pages/carousel.html',
+      '/pages/cheatsheet.html',
       '/pages/checkout.html',
       '/pages/coexistence.html',
       '/pages/dialogs.html',
@@ -282,6 +291,7 @@ export default [
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-menu.html',
       '/kitchen-sink/components-progress.html',
+      '/pages/cheatsheet.html',
       '/pages/color-modes.html',
       '/pages/custom-property-prefix.html',
       '/pages/focus.html',
@@ -315,6 +325,7 @@ export default [
       '/kitchen-sink/components-card.html',
       '/kitchen-sink/components-menu.html',
       '/kitchen-sink/components-progress.html',
+      '/pages/cheatsheet.html',
       '/pages/color-modes.html',
       '/pages/focus.html',
       '/pages/js-api.html',
@@ -375,6 +386,7 @@ export default [
       '/pages/album.html',
       '/pages/blog.html',
       '/pages/carousel.html',
+      '/pages/cheatsheet.html',
       '/pages/color-modes.html',
       '/pages/compositions.html',
       '/pages/custom-property-prefix.html',
@@ -500,6 +512,7 @@ export default [
     target: /\.carousel-inner/,
     pages: [
       '/kitchen-sink/components-carousel.html',
+      '/pages/cheatsheet.html',
       '/pages/js-api.html'
     ],
     issue: 255
@@ -510,6 +523,7 @@ export default [
     pages: [
       '/kitchen-sink/components-carousel.html',
       '/pages/carousel.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html'
     ],
     issue: 255
@@ -644,6 +658,7 @@ export default [
     pages: [
       '/kitchen-sink/components-pagination.html',
       '/pages/blog.html',
+      '/pages/cheatsheet.html',
       '/pages/compositions.html',
       '/pages/elements.html',
       '/pages/marketing-product.html'
@@ -675,6 +690,7 @@ export default [
       '/kitchen-sink/forms-datepicker.html',
       '/kitchen-sink/forms-field.html',
       '/kitchen-sink/forms-password-strength.html',
+      '/pages/cheatsheet.html',
       '/pages/js-api.html',
       '/screens/cards.html',
       '/screens/dashboard.html',
@@ -694,6 +710,7 @@ export default [
     themes: ['dark'],
     configs: ['gray-cool'],
     pages: [
+      '/pages/cheatsheet.html',
       '/pages/compositions.html',
       '/pages/icons.html',
       '/screens/cards.html',
@@ -715,6 +732,7 @@ export default [
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
       '/kitchen-sink/components-stepper.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/jumbotron.html',
       '/pages/states.html',
@@ -743,6 +761,7 @@ export default [
       '/kitchen-sink/forms-datepicker.html',
       '/kitchen-sink/forms-field.html',
       '/kitchen-sink/forms-password-strength.html',
+      '/pages/cheatsheet.html',
       '/pages/js-api.html',
       '/screens/cards.html',
       '/screens/dashboard.html',
@@ -762,6 +781,7 @@ export default [
     themes: ['dark'],
     configs: ['gray-warm'],
     pages: [
+      '/pages/cheatsheet.html',
       '/pages/compositions.html',
       '/pages/icons.html',
       '/screens/cards.html',
@@ -783,6 +803,7 @@ export default [
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
       '/kitchen-sink/components-stepper.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/jumbotron.html',
       '/pages/states.html',
@@ -807,6 +828,7 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/shadow-dom.html',
       '/pages/states.html'
@@ -835,6 +857,7 @@ export default [
       '/kitchen-sink/components-button-group.html',
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-card.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/states.html'
     ],
@@ -851,6 +874,7 @@ export default [
       '/kitchen-sink/components-button-group.html',
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-card.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/states.html'
     ],
@@ -909,6 +933,7 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-card.html',
       '/kitchen-sink/components-progress.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/states.html'
     ],
@@ -926,6 +951,7 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-card.html',
       '/kitchen-sink/components-progress.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/states.html'
     ],
@@ -1000,6 +1026,7 @@ export default [
     configs: ['shadcn'],
     pages: [
       '/kitchen-sink/components-pagination.html',
+      '/pages/cheatsheet.html',
       '/screens/cards.html'
     ],
     reason: 'shadcn config: shadcn/ui\'s own neutral and destructive colors, under 4.5:1 in these pairings'
@@ -1011,6 +1038,7 @@ export default [
     configs: ['shadcn'],
     pages: [
       '/kitchen-sink/forms-field.html',
+      '/pages/cheatsheet.html',
       '/pages/icons.html',
       '/screens/dashboard.html'
     ],
@@ -1038,6 +1066,7 @@ export default [
     pages: [
       '/kitchen-sink/components-avatar.html',
       '/kitchen-sink/components-list-group.html',
+      '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/states.html'
     ],
@@ -1683,5 +1712,23 @@ export default [
     target: /(button\.btn-icon\.btn-sm|carousel-indicators > button:nth-child\(\d\)|button\.active)/,
     pages: ['/pages/carousel.html'],
     reason: 'Bootstrap\'s carousel example: its fixed navbar has no scroll-padding, so walking back with Shift+Tab scrolls the carousel controls and indicators under it'
+  },
+  // pages/cheatsheet.html (#64)
+  {
+    rule: 'heading-order',
+    state: 'best-practice',
+    pages: ['/pages/cheatsheet.html'],
+    reason: 'Bootstrap\'s cheatsheet example: the card examples title their cards with h5 right under the section\'s h3'
+  },
+  {
+    rule: 'landmark-unique',
+    state: 'best-practice',
+    pages: ['/pages/cheatsheet.html'],
+    reason: 'Bootstrap\'s cheatsheet example: its table of contents is a `<nav>` with no name, like the unnamed `<nav>` elements of the navbar and pagination examples'
+  },
+  {
+    rule: 'hidden-stop',
+    pages: ['/pages/cheatsheet.html'],
+    reason: 'Bootstrap\'s cheatsheet example: from 1200px its header is fixed and its section headings sticky, with no scroll-padding, so walking back with Shift+Tab scrolls links and controls under them'
   }
 ]
