@@ -89,7 +89,7 @@
       "contrast": var(--black)
     ),
     "inverse": (
-      "base": var(--gray-975),
+      "base": light-dark(var(--gray-975), var(--gray-025)),
       "fg": light-dark(var(--black), var(--white)),
       "fg-emphasis": light-dark(var(--black), var(--white)),
       "bg": light-dark(var(--gray-975), var(--gray-025)),
