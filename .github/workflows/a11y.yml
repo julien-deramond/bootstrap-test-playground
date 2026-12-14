@@ -11,7 +11,7 @@ name: Accessibility scan
 # Pull requests scan what they change (`npm run test-scope`): the default
 # config on every page, the changed configs on every page and the changed
 # pages with every config, or everything after a shared change. Everything
-# runs every night and on demand, split across eight parallel jobs, and the
+# runs every night and on demand, split across sixteen parallel jobs, and the
 # canary's pull request runs it on every Bootstrap update. The page scan, the
 # open overlays and the focus rings run in LTR and RTL (A11Y_DIRS); a scoped
 # pull request checks RTL with the default config only.
@@ -32,10 +32,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # What to scan, and in how many shards: one for a scoped pull request, eight
+  # What to scan, and in how many shards: one for a scoped pull request, sixteen
   # for everything. Since the full scan runs in RTL too, it is about 12,500
-  # tests: eight shards of about 1,560 keep each one near 15 minutes, half of
-  # its timeout.
+  # tests. With eight shards of about 1,560, a shard took 18 to 28 minutes on
+  # 2026-12-12 and 13 (a runner's speed varies that much), and two hit the
+  # 30-minute timeout on #567 and #569. Sixteen shards of about 780 should take
+  # 9 to 14 minutes each, so even the slowest runner stays under half the
+  # timeout.
   scope:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -63,7 +66,7 @@ jobs:
         run: |
           echo "scope=$A11Y_SCOPE" >> "$GITHUB_OUTPUT"
           if [ -z "$A11Y_SCOPE" ] || [ "$(jq -r .full <<< "$A11Y_SCOPE")" = true ]; then
-            echo 'shards=[1, 2, 3, 4, 5, 6, 7, 8]' >> "$GITHUB_OUTPUT"
+            echo 'shards=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]' >> "$GITHUB_OUTPUT"
           else
             echo 'shards=[1]' >> "$GITHUB_OUTPUT"
           fi
