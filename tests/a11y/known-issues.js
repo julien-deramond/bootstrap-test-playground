@@ -1333,13 +1333,6 @@ export default [
   },
   {
     rule: 'pairing-contrast',
-    target: /^(inverse|secondary) contrast on base$/,
-    themes: ['dark'],
-    pages: ['/pages/contrast.html'],
-    issue: 278
-  },
-  {
-    rule: 'pairing-contrast',
     target: /^((brand|tertiary) contrast on (bg|base)|(btn-solid|badge) (brand|tertiary))$/,
     configs: ['brand'],
     pages: ['/pages/contrast.html'],
