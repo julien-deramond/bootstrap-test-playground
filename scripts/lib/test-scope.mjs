@@ -55,7 +55,7 @@ const ROOT_PAGES = {
   'sizes/history.json': '/sizes.html'
 }
 
-const urlOf = file => `/${path.relative(root, file).split(path.sep).join('/').replace(/index\.html$/, '')}`
+const urlOf = file => `/${path.relative(root, file).split(path.sep).join('/').replace(/(^|\/)index\.html$/, '$1')}`
 
 // Pages of a folder that use `file`, like `pages/dashboard.css`: those whose
 // HTML names it, or else every page next to it.

@@ -83,7 +83,7 @@ export function collectPages(base, { bootstrapClasses } = {}) {
     pages: findHtmlFiles(path.join(root, dir)).map(file => {
       const url = base + path.relative(root, file).split(path.sep).join('/')
       const page = readPage(file, bootstrapClasses)
-      return { url: url.replace(/index\.html$/, ''), ...page, tags: [...new Set([...page.tags, ...(tags?.(file) ?? [])])] }
+      return { url: url.replace(/(^|\/)index\.html$/, '$1'), ...page, tags: [...new Set([...page.tags, ...(tags?.(file) ?? [])])] }
     })
   }))
 }
