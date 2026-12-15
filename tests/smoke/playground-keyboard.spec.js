@@ -134,7 +134,8 @@ test.describe('playground keyboard', () => {
       Direction: ['LTR', 'RTL'],
       CSS: ['Source', 'Dist'],
       JavaScript: ['Source', 'Dist'],
-      Primary: ['Default primary', 'Indigo', 'Teal', 'Gray']
+      Primary: ['Default primary', 'Indigo', 'Teal', 'Gray'],
+      Font: ['Default', 'System UI', 'Noto Serif', 'Inter', 'Roboto Condensed', 'Noto Sans Arabic', 'Noto Sans JP']
     }
     for (const [group, radios] of Object.entries(groups)) {
       const fieldset = panel(page).getByRole('group', { name: new RegExp(`^${group}`) })
@@ -151,6 +152,41 @@ test.describe('playground keyboard', () => {
     await expect(colorMode.getByRole('radio', { name: 'Light', exact: true })).toBeFocused()
     expect((await prefs(page)).colorMode).toBe('light')
     await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'light')
+  })
+
+  test('the font switch sets the body font, from the URL and from the panel', async ({ page }) => {
+    const bodyFont = () => page.evaluate(() => document.documentElement.style.getPropertyValue('--bs-body-font-family'))
+    const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('bootstrap-playground') ?? '{}').font)
+
+    // `?font=` overrides for this view only: nothing is saved, and the web
+    // font's @font-face rules load with it.
+    await page.goto(`${DIALOG_PAGE}?freeze&font=inter`)
+    await page.waitForFunction(() => window.bootstrap && document.getElementById('playground-toolbar'))
+    expect(await bodyFont()).toContain('Inter')
+    expect(await saved()).toBeUndefined()
+    await page.evaluate(() => document.fonts.load('16px Inter'))
+    expect(await page.evaluate(() => document.fonts.check('16px Inter'))).toBe(true)
+    await expect(summary(page)).toHaveAccessibleName(/Inter/)
+
+    // A panel choice is saved, drops the URL override and shows in the pill.
+    await page.keyboard.press('Alt+Shift+KeyP')
+    await panel(page).getByRole('group', { name: /^Font/ }).locator('label', { hasText: 'Noto Serif' }).click()
+    expect(await bodyFont()).toContain('Noto Serif')
+    expect(await saved()).toBe('noto-serif')
+    expect(new URL(page.url()).searchParams.has('font')).toBe(false)
+    await expect(summary(page)).toHaveAccessibleName(/Noto Serif/)
+    await expect(page.locator('body')).toHaveCSS('font-family', /Noto Serif/)
+
+    // It wins over a config's own font (the web-font config sets Inter), and
+    // Reset gives the page's font back.
+    await page.goto(`${DIALOG_PAGE}?freeze&config=web-font`)
+    await page.waitForFunction(() => window.bootstrap && document.getElementById('playground-toolbar'))
+    await expect(page.locator('body')).toHaveCSS('font-family', /Noto Serif/)
+    // The panel stays open from page to page.
+    await expect(panel(page)).toHaveAttribute('open', '')
+    await panel(page).getByRole('button', { name: 'Reset' }).click()
+    expect(await bodyFont()).toBe('')
+    await expect(page.locator('body')).not.toHaveCSS('font-family', /Noto Serif/)
   })
 
   test('each shortcut does what it says', async ({ page }) => {

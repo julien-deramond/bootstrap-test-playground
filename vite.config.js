@@ -34,7 +34,7 @@ function prefixRootUrls(base) {
 // `<select>` a `getComputedStyle(document.body)` that inherits nothing from
 // `<html>` (no tokens, default font and color), although the page renders fine,
 // so checks that read the body's style fail. An inline script doesn't. See #240.
-function inlinePrefsScript() {
+function inlinePrefsScript(base) {
   const tag = '<script src="/playground-prefs.js"></script>'
   const file = path.join(root, 'public/playground-prefs.js')
 
@@ -52,7 +52,7 @@ function inlinePrefsScript() {
           throw new Error('public/playground-prefs.js can\'t contain "</script" or "<!--" once inlined')
         }
 
-        return html.replace(tag, () => `<script>\n${code}</script>`)
+        return html.replace(tag, () => `<script>\nwindow.playgroundBase = ${JSON.stringify(base)};\n${code}</script>`)
       }
     }
   }
@@ -431,6 +431,6 @@ export default defineConfig(async ({ mode }) => {
       cssTarget,
       rolldownOptions: { input }
     },
-    plugins: [rejectUnreviewedImports(), inlinePrefsScript(), issueExports(env, bootstrap), playgroundData(base, dist), bootstrapSourceData(env, bootstrap), keepStyleMarkers(), ...(base === '/' ? [] : [prefixRootUrls(base)])]
+    plugins: [rejectUnreviewedImports(), inlinePrefsScript(base), issueExports(env, bootstrap), playgroundData(base, dist), bootstrapSourceData(env, bootstrap), keepStyleMarkers(), ...(base === '/' ? [] : [prefixRootUrls(base)])]
   }
 })

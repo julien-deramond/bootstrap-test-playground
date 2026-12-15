@@ -29,6 +29,7 @@ import { siblings } from './page-index.js'
 import { leftToPage } from './shortcuts.js'
 import { mountTabOrder } from './tab-order.js'
 
+const FONT_OPTIONS = [['default', 'Default'], ['system-ui', 'System UI'], ['noto-serif', 'Noto Serif'], ['inter', 'Inter'], ['roboto-condensed', 'Roboto Condensed'], ['noto-sans-arabic', 'Noto Sans Arabic'], ['noto-sans-jp', 'Noto Sans JP']]
 const HUES = ['default', 'indigo', 'violet', 'purple', 'pink', 'red', 'orange', 'amber', 'lime', 'green', 'teal', 'cyan', 'brown', 'gray']
 const COLOR_MODES = ['auto', 'light', 'dark']
 const OPEN_KEY = 'bootstrap-playground-toolbar-open'
@@ -358,7 +359,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
     <style>${styles}</style>
     <div class="dock">${originHtml}
       <div class="hint" role="note" aria-labelledby="hint-title" hidden>
-        <p><strong id="hint-title">Playground settings</strong><span id="hint-text">Switch the config, color mode, direction, primary color and dist from here.</span> <kbd>Alt+Shift+P</kbd></p>
+        <p><strong id="hint-title">Playground settings</strong><span id="hint-text">Switch the config, color mode, direction, primary color, font and dist from here.</span> <kbd>Alt+Shift+P</kbd></p>
         <button type="button" class="icon dismiss" aria-label="Dismiss" title="Dismiss">${ICONS.close}</button>
       </div>
       <div class="pill" role="group" aria-label="Playground">
@@ -387,6 +388,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
           <legend>Primary</legend>
           <div class="swatches">${swatches}</div>
         </fieldset>
+        ${row('Font', 'font', FONT_OPTIONS)}
       </section>
       <section aria-labelledby="panel-inspect">
         <h3 id="panel-inspect">Inspect</h3>
@@ -450,6 +452,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
       current.colorMode !== 'auto' && current.colorMode,
       current.dir === 'rtl' && 'RTL',
       current.primary !== 'default' && current.primary,
+      current.font !== 'default' && FONT_OPTIONS.find(([value]) => value === current.font)?.[1],
       dist
     ].filter(Boolean).join(' · ')
   }

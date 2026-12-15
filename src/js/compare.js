@@ -19,6 +19,7 @@ const FIELDS = {
   theme: { label: 'Theme', options: [...new Set(['auto', 'light', 'dark', ...configs.flatMap(config => config.colorModes)])] },
   dir: { label: 'Dir', options: ['ltr', 'rtl'] },
   primary: { label: 'Primary', options: ['default', 'indigo', 'violet', 'purple', 'pink', 'red', 'orange', 'amber', 'lime', 'green', 'teal', 'cyan', 'brown', 'gray'] },
+  font: { label: 'Font', options: ['default', ...Object.keys(window.playgroundPrefs.FONTS)] },
   config: { label: 'Styles', options: ['working', ...configs.map(config => config.name)] },
   css: { label: 'CSS', options: ['src', 'dist'] },
   js: { label: 'JS', options: ['src', 'dist'] }
@@ -157,7 +158,7 @@ function createPane() {
       ${Object.entries(FIELDS).map(([name, { label, options, labels }]) => `
       <label class="d-flex gap-1 align-items-center">${label}
         <select class="form-control form-control-sm" data-field="${name}">
-          ${['config', 'primary', 'bootstrap'].includes(name) ? '' : '<option value="">saved</option>'}
+          ${['config', 'primary', 'font', 'bootstrap'].includes(name) ? '' : '<option value="">saved</option>'}
           ${options.map(option => `<option value="${option}">${escapeHtml(labels ? `${option.toUpperCase()}: ${labels[option]}` : option)}</option>`).join('')}
         </select>
       </label>`).join('')}
