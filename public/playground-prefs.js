@@ -6,6 +6,13 @@
 // Saved preferences live in localStorage. URL parameters override them for the
 // current view only, without saving: ?theme=dark&dir=rtl&primary=teal&font=inter&config=name
 //
+// `fs` sets the root font size as a percentage of the browser's (100, 125, 150,
+// 200 or 62.5), on <html>, so every `rem` follows it: ?fs=200 is what a user
+// who doubled their default text size sees. `zoom` (100, 125, 150 or 200) is
+// CSS `zoom` on <body>, a stand-in for browser zoom: it doesn't change the
+// viewport's width, so media and container queries don't react to it.
+// A value outside those lists is ignored. The toolbar stays at its size.
+//
 // `css` and `js` pick where Bootstrap comes from: `src`, compiled from its Sass
 // and TypeScript (the default), or `dist`, the files the package ships
 // (dist/css/bootstrap.css, js/dist/), built from the same source by
@@ -27,11 +34,13 @@
 (() => {
   const STORAGE_KEY = 'bootstrap-playground'
   const DEFAULTS = {
-    colorMode: 'auto', dir: 'ltr', primary: 'default', font: 'default', config: 'working', css: 'src', js: 'src'
+    colorMode: 'auto', dir: 'ltr', primary: 'default', font: 'default', fontSize: '100', zoom: '100', config: 'working', css: 'src', js: 'src'
   }
   const URL_PARAMS = {
-    theme: 'colorMode', dir: 'dir', primary: 'primary', font: 'font', config: 'config', css: 'css', js: 'js'
+    theme: 'colorMode', dir: 'dir', primary: 'primary', font: 'font', fs: 'fontSize', zoom: 'zoom', config: 'config', css: 'css', js: 'js'
   }
+  const FONT_SIZES = new Set(['100', '125', '150', '200', '62.5'])
+  const ZOOMS = new Set(['100', '125', '150', '200'])
 
   const params = new URLSearchParams(location.search)
   const overrides = {}
@@ -73,7 +82,15 @@
     }
   }
 
-  const effective = () => ({ ...read(), ...overrides })
+  // A font size or zoom that isn't a preset falls back to the default.
+  const effective = () => {
+    const prefs = { ...read(), ...overrides }
+    return {
+      ...prefs,
+      fontSize: FONT_SIZES.has(String(prefs.fontSize)) ? String(prefs.fontSize) : DEFAULTS.fontSize,
+      zoom: ZOOMS.has(String(prefs.zoom)) ? String(prefs.zoom) : DEFAULTS.zoom
+    }
+  }
 
   const fixed = document.documentElement.hasAttribute('data-playground-fixed')
 
@@ -81,6 +98,10 @@
   // URL, which only the module script (src/js/configs.js) has. It registers
   // itself here, and gets the whole preferences (`config` and `css`).
   let configHandler = null
+
+  const zoomStyle = document.createElement('style')
+  zoomStyle.id = 'playground-zoom'
+  document.head.append(zoomStyle)
 
   const apply = prefs => {
     if (fixed) {
@@ -119,6 +140,20 @@
         document.head.append(link)
       }
     }
+
+    if (prefs.fontSize === DEFAULTS.fontSize) {
+      html.style.removeProperty('font-size')
+    } else {
+      html.style.setProperty('font-size', `${prefs.fontSize}%`)
+    }
+
+    // The page's own overlays and the toolbar are not zoomed: `zoom` on
+    // <body> would scale them too, and a fixed pill would leave the screen.
+    // Their host takes the inverse zoom, which cancels it.
+    const zoom = Number(prefs.zoom) / 100
+    zoomStyle.textContent = zoom === 1 ?
+      '' :
+      `body { zoom: ${zoom}; }\n:is(#playground-toolbar, #playground-palette, #playground-breakpoints) { zoom: ${1 / zoom}; }`
 
     configHandler?.(prefs)
   }

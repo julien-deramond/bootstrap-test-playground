@@ -1,7 +1,7 @@
 // Floating playground configurator on example pages. A small pill sums up the
-// current state (config, color mode, direction, hue, dist) and opens a panel
+// current state (config, color mode, direction, hue, text size, zoom, dist) and opens a panel
 // with every customization axis: color mode, direction and where Bootstrap
-// comes from, the primary hue, and the saved configs by category. It renders
+// comes from, the primary hue, the text size and zoom, and the saved configs by category. It renders
 // in a shadow root with its own styles, so it neither inherits from nor leaks
 // into the Bootstrap page under test. Preferences are applied by
 // public/playground-prefs.js, which runs in <head> before first paint.
@@ -32,6 +32,9 @@ import { mountTabOrder } from './tab-order.js'
 
 const HUES = ['default', 'indigo', 'violet', 'purple', 'pink', 'red', 'orange', 'amber', 'lime', 'green', 'teal', 'cyan', 'brown', 'gray']
 const COLOR_MODES = ['auto', 'light', 'dark']
+// The presets public/playground-prefs.js accepts, in percent.
+const FONT_SIZES = ['100', '125', '150', '200', '62.5']
+const ZOOMS = ['100', '125', '150', '200']
 const OPEN_KEY = 'bootstrap-playground-toolbar-open'
 const HINT_KEY = 'bootstrap-playground-toolbar-hint'
 const REPOSITORY_URL = 'https://github.com/julien-deramond/bootstrap-test-playground'
@@ -359,7 +362,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
     <style>${styles}</style>
     <div class="dock">${originHtml}
       <div class="hint" role="note" aria-labelledby="hint-title" hidden>
-        <p><strong id="hint-title">Playground settings</strong><span id="hint-text">Switch the config, color mode, direction, primary color, font and dist from here.</span> <kbd>Alt+Shift+P</kbd></p>
+        <p><strong id="hint-title">Playground settings</strong><span id="hint-text">Switch the config, color mode, direction, primary color, font, text size and dist from here.</span> <kbd>Alt+Shift+P</kbd></p>
         <button type="button" class="icon dismiss" aria-label="Dismiss" title="Dismiss">${ICONS.close}</button>
       </div>
       <div class="pill" role="group" aria-label="Playground">
@@ -389,6 +392,12 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
           <div class="swatches">${swatches}</div>
         </fieldset>
         ${row('Font', 'font', FONT_OPTIONS)}
+      </section>
+      <section aria-labelledby="panel-display">
+        <h3 id="panel-display">Display</h3>
+        ${row('Text size', 'fontSize', FONT_SIZES.map(size => [size, `${size}%`]))}
+        ${row('Zoom', 'zoom', ZOOMS.map(zoom => [zoom, `${zoom}%`]))}
+        <p class="note">Text size sets the root font size, so every <code>rem</code> follows it; <code>62.5%</code> only shrinks the text, unlike the <code>root-62-5</code> config, which rescales the tokens. Zoom is CSS <code>zoom</code> on the page, not the browser's: the viewport keeps its width, so media and container queries don't react.</p>
       </section>
       <section aria-labelledby="panel-inspect">
         <h3 id="panel-inspect">Inspect</h3>
@@ -453,6 +462,8 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
       current.dir === 'rtl' && 'RTL',
       current.primary !== 'default' && current.primary,
       current.font !== 'default' && FONT_OPTIONS.find(([value]) => value === current.font)?.[1],
+      current.fontSize !== '100' && `${current.fontSize}% text`,
+      current.zoom !== '100' && `${current.zoom}% zoom`,
       dist
     ].filter(Boolean).join(' · ')
   }
