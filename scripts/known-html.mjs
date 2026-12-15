@@ -19,7 +19,7 @@ export default [
     rule: 'element-required-attributes',
     file: 'kitchen-sink/content-reboot.html',
     message: /<iframe> is missing required "title" attribute/,
-    issue: 'TBD'
+    issue: 573
   },
   {
     rule: 'valid-autocomplete',
