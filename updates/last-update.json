@@ -1,37 +1,13 @@
 {
-  "date": "2026-12-15T19:25:58.547Z",
-  "from": "8fa855b5e91124cf57e43dfe6545450b7d23fb61",
-  "to": "55bf75a400d63cb454ee37fcb03c44596347ba37",
+  "date": "2026-12-15T20:02:44.348Z",
+  "from": "55bf75a400d63cb454ee37fcb03c44596347ba37",
+  "to": "6258ed42f4e6cead9ab50631f35c8c5132552412",
   "commits": [
     {
-      "sha": "015838e75cef676e8d022add1489e29c2c66455f",
-      "subject": "Build(deps): Bump actions/setup-node from 7.1.0 to 7.2.0 (#43670)"
-    },
-    {
-      "sha": "c3bfda0c12831159bc4b6e7e11128331be0ef97a",
-      "subject": "Build(deps-dev): Bump the dependencies with 11 updates (#43671)"
-    },
-    {
-      "sha": "d96f3763147513ce971fcd6378d304e5624706f3",
-      "subject": "Docs: Remove the nonexistent $overflows variable from overflow utilities (#43589)"
-    },
-    {
-      "sha": "da40a826805a0dcbdf423b593ee49c28fbc0d262",
-      "subject": "Docs: use a color-mode aware token in the icon link CSS variables example (#43674)"
-    },
-    {
-      "sha": "55bf75a400d63cb454ee37fcb03c44596347ba37",
-      "subject": "Slow down `.spinner-rotate` when `prefers-reduced-motion: reduce` (#43675)"
+      "sha": "6258ed42f4e6cead9ab50631f35c8c5132552412",
+      "subject": "Fix avatar stack overlap and status position in RTL (#43676)"
     }
   ],
-  "rendering": false,
-  "examples": [
-    {
-      "url": "/kitchen-sink/helpers-icon-link.html",
-      "id": "variables-2",
-      "page": "Icon link",
-      "example": "Variables",
-      "markup": "changed"
-    }
-  ]
+  "rendering": true,
+  "examples": []
 }

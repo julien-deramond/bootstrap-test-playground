@@ -10,8 +10,6 @@ export default [
   // RTL bugs
 
   { selector: /^\.form-control/, properties: ['--control-select-bg-position'], issue: 134 },
-  { selector: '.avatar-stack .avatar', properties: ['margin-left'], issue: 136 },
-  { selector: '.avatar-status', properties: ['right'], issue: 136 },
   { selector: /^\.translate-middle(-x)?$/, properties: ['transform'], issue: 137 },
   { selector: '.form-floating', properties: ['--form-floating-label-transform', 'transform-origin'], issue: 138 },
   { selector: /^\.menu(\[|$)/, properties: ['transform-origin'], issue: 140 },
