@@ -43,6 +43,9 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
+      '/kitchen-sink/content-tables.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/icons.html',
@@ -62,6 +65,10 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
+      '/kitchen-sink/content-tables.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-theme.html',
+      '/kitchen-sink/utilities-z-index.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/print.html',
@@ -90,8 +97,15 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-menu.html',
       '/kitchen-sink/components-pagination.html',
+      '/kitchen-sink/content-reboot.html',
+      '/kitchen-sink/customize-components.html',
       '/kitchen-sink/forms-field.html',
       '/kitchen-sink/forms-validation.html',
+      '/kitchen-sink/helpers-focus-ring.html',
+      '/kitchen-sink/helpers-icon-link.html',
+      '/kitchen-sink/utilities-colors.html',
+      '/kitchen-sink/utilities-link.html',
+      '/kitchen-sink/utilities-text-decoration.html',
       '/pages/cheatsheet.html',
       '/pages/dialogs.html',
       '/pages/focus.html',
@@ -112,6 +126,9 @@ export default [
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-drawer.html',
       '/kitchen-sink/components-list-group.html',
+      '/kitchen-sink/content-tables.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/states.html'
@@ -126,6 +143,10 @@ export default [
       '/kitchen-sink/components-badge.html',
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-pagination.html',
+      '/kitchen-sink/content-reboot.html',
+      '/kitchen-sink/helpers-focus-ring.html',
+      '/kitchen-sink/utilities-colors.html',
+      '/kitchen-sink/utilities-link.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/print.html',
@@ -154,6 +175,9 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
+      '/kitchen-sink/content-tables.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/icons.html',
@@ -171,6 +195,10 @@ export default [
       '/kitchen-sink/components-badge.html',
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-pagination.html',
+      '/kitchen-sink/content-reboot.html',
+      '/kitchen-sink/helpers-focus-ring.html',
+      '/kitchen-sink/utilities-colors.html',
+      '/kitchen-sink/utilities-link.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/states.html'
@@ -210,6 +238,7 @@ export default [
       '/kitchen-sink/components-drawer.html',
       '/kitchen-sink/components-list-group.html',
       '/kitchen-sink/components-menu.html',
+      '/kitchen-sink/components-navbar.html',
       '/kitchen-sink/components-placeholder.html',
       '/kitchen-sink/components-popover.html',
       '/kitchen-sink/components-progress.html',
@@ -219,12 +248,24 @@ export default [
       '/kitchen-sink/components-toasts.html',
       '/kitchen-sink/components-toggler.html',
       '/kitchen-sink/components-tooltip.html',
+      '/kitchen-sink/customize-components.html',
+      '/kitchen-sink/customize-theme.html',
       '/kitchen-sink/forms-datepicker.html',
       '/kitchen-sink/forms-field.html',
       '/kitchen-sink/forms-form-control.html',
       '/kitchen-sink/forms-layout.html',
       '/kitchen-sink/forms-overview.html',
       '/kitchen-sink/forms-validation.html',
+      '/kitchen-sink/helpers-hover-lift.html',
+      '/kitchen-sink/helpers-stacks.html',
+      '/kitchen-sink/helpers-stretched-link.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-colors.html',
+      '/kitchen-sink/utilities-display.html',
+      '/kitchen-sink/utilities-motion.html',
+      '/kitchen-sink/utilities-padding.html',
+      '/kitchen-sink/utilities-position.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/album.html',
       '/pages/buttons.html',
       '/pages/carousel.html',
@@ -303,6 +344,11 @@ export default [
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-menu.html',
       '/kitchen-sink/components-progress.html',
+      '/kitchen-sink/customize-components.html',
+      '/kitchen-sink/customize-theme.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-colors.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/buttons.html',
       '/pages/cheatsheet.html',
       '/pages/color-modes.html',
@@ -338,6 +384,9 @@ export default [
       '/kitchen-sink/components-card.html',
       '/kitchen-sink/components-menu.html',
       '/kitchen-sink/components-progress.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-colors.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/buttons.html',
       '/pages/cheatsheet.html',
       '/pages/color-modes.html',
@@ -346,6 +395,27 @@ export default [
       '/pages/states.html',
       '/pages/utility-api.html'
     ],
+    issue: 183
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#006ac9 on #c9eaff',
+    // The page shows light and dark examples side by side (`data-bs-theme`),
+    // so the light failure happens in both page themes.
+    pages: ['/kitchen-sink/customize-theme.html'],
+    issue: 183
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#a87700 on #f6f7f8',
+    themes: ['light'],
+    pages: ['/kitchen-sink/helpers-stretched-link.html'],
+    issue: 183
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#8cc9ff on #0087fe',
+    pages: ['/kitchen-sink/components-navbar.html'],
     issue: 183
   },
   {
@@ -372,6 +442,7 @@ export default [
     colors: '#0087fe on #f6f7f8',
     themes: ['light'],
     pages: [
+      '/kitchen-sink/helpers-stretched-link.html',
       '/pages/blog.html',
       '/pages/checkout.html',
       '/pages/focus.html',
@@ -397,6 +468,14 @@ export default [
       '/kitchen-sink/components-stepper.html',
       '/kitchen-sink/components-tab.html',
       '/kitchen-sink/components-tooltip.html',
+      '/kitchen-sink/content-reboot.html',
+      '/kitchen-sink/helpers-focus-ring.html',
+      '/kitchen-sink/helpers-icon-link.html',
+      '/kitchen-sink/helpers-stretched-link.html',
+      '/kitchen-sink/utilities-colors.html',
+      '/kitchen-sink/utilities-link.html',
+      '/kitchen-sink/utilities-pointer-events.html',
+      '/kitchen-sink/utilities-text-decoration.html',
       '/pages/album.html',
       '/pages/blog.html',
       '/pages/buttons.html',
@@ -601,6 +680,79 @@ export default [
     ],
     reason: 'check page sample: it tests which background applies, the body text on a primary fill is incidental'
   },
+  {
+    rule: 'color-contrast',
+    target: /^\.bg-(success\.p-2|opacity-\d+)/,
+    themes: ['dark'],
+    pages: ['/kitchen-sink/utilities-background.html'],
+    issue: 576
+  },
+  {
+    rule: 'color-contrast',
+    target: /\.bg-muted-(primary|accent|success|danger|warning|info|secondary)\b/,
+    pages: ['/kitchen-sink/utilities-background.html'],
+    issue: 277
+  },
+  {
+    rule: 'color-contrast',
+    target: /\.bg-muted-inverse\b/,
+    themes: ['dark'],
+    pages: ['/kitchen-sink/utilities-background.html'],
+    issue: 276
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#ffffff on #abb2b8',
+    themes: ['dark'],
+    pages: ['/kitchen-sink/utilities-theme.html'],
+    issue: 276
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#198754 on #080a0c',
+    themes: ['dark'],
+    pages: ['/kitchen-sink/helpers-icon-link.html'],
+    issue: 577
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#808080 on #ffffff',
+    pages: ['/kitchen-sink/content-reboot.html'],
+    issue: 573
+  },
+  {
+    rule: 'frame-title',
+    pages: ['/kitchen-sink/content-reboot.html'],
+    issue: 573
+  },
+  {
+    rule: 'button-name',
+    target: /\[role="search"\] > \.btn-solid\.theme-secondary\[type="submit"\]$/,
+    pages: ['/kitchen-sink/components-navbar.html'],
+    issue: 575
+  },
+  {
+    rule: 'label',
+    target: /^#motionShakeDemo$/,
+    pages: ['/kitchen-sink/utilities-motion.html'],
+    issue: 575
+  },
+  {
+    rule: 'color-contrast',
+    target: /\.(fg-opacity|link)-[1-9]0\b/,
+    pages: [
+      '/kitchen-sink/content-reboot.html',
+      '/kitchen-sink/utilities-colors.html',
+      '/kitchen-sink/utilities-link.html'
+    ],
+    reason: 'opacity utilities docs: the examples step text and links from 10% to 90% opacity to show the scale, so most steps are under 4.5:1 on purpose'
+  },
+  {
+    rule: 'color-contrast',
+    target: /^\.fg-4$/,
+    pages: ['/kitchen-sink/utilities-colors.html'],
+    reason: 'colors docs: `fg-4` is the faintest text tone, the one Bootstrap uses for disabled nav links, breadcrumb dividers and disabled datepicker days, which WCAG 1.4.3 exempts, so it\'s under 4.5:1 by design'
+  },
   // Violations of one config only, beyond what it inherits from the default
   // config's entries (A11Y_CONFIGS=all).
   {
@@ -626,7 +778,13 @@ export default [
     rule: 'color-contrast',
     colors: '#ffffff on #0087fe',
     configs: ['no-gradients'],
-    pages: ['/kitchen-sink/components-nav.html', '/pages/compositions.html', '/pages/list-groups.html', '/screens/mail.html'],
+    pages: [
+      '/kitchen-sink/components-nav-overflow.html',
+      '/kitchen-sink/components-nav.html',
+      '/pages/compositions.html',
+      '/pages/list-groups.html',
+      '/screens/mail.html'
+    ],
     issue: 183
   },
   {
@@ -651,6 +809,7 @@ export default [
     configs: ['brand'],
     pages: [
       '/kitchen-sink/components-menu.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/marketing-pricing.html',
       '/pages/marketing-product.html',
       '/pages/states.html'
@@ -681,6 +840,7 @@ export default [
     configs: ['compact'],
     pages: [
       '/kitchen-sink/components-pagination.html',
+      '/kitchen-sink/content-reboot.html',
       '/pages/blog.html',
       '/pages/cheatsheet.html',
       '/pages/compositions.html',
@@ -710,10 +870,15 @@ export default [
       '/kitchen-sink/components-placeholder.html',
       '/kitchen-sink/components-stepper.html',
       '/kitchen-sink/components-tooltip.html',
+      '/kitchen-sink/content-images.html',
+      '/kitchen-sink/content-reboot.html',
+      '/kitchen-sink/content-tables.html',
+      '/kitchen-sink/content-typography.html',
       '/kitchen-sink/forms-combobox.html',
       '/kitchen-sink/forms-datepicker.html',
       '/kitchen-sink/forms-field.html',
       '/kitchen-sink/forms-password-strength.html',
+      '/kitchen-sink/utilities-colors.html',
       '/pages/cheatsheet.html',
       '/pages/js-api.html',
       '/screens/cards.html',
@@ -735,6 +900,7 @@ export default [
     configs: ['gray-cool'],
     pages: [
       '/kitchen-sink/components-toasts.html',
+      '/kitchen-sink/customize-theme.html',
       '/pages/breadcrumbs.html',
       '/pages/cheatsheet.html',
       '/pages/compositions.html',
@@ -758,6 +924,10 @@ export default [
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
       '/kitchen-sink/components-stepper.html',
+      '/kitchen-sink/content-tables.html',
+      '/kitchen-sink/customize-theme.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/jumbotron.html',
@@ -773,6 +943,15 @@ export default [
   },
   {
     rule: 'color-contrast',
+    colors: '#828e9b on #252b32',
+    themes: ['light'],
+    configs: ['gray-cool'],
+    // The page's dark example (`data-bs-theme="dark"`) shows it in a light page.
+    pages: ['/kitchen-sink/customize-theme.html'],
+    reason: 'gray-cool config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
+  },
+  {
+    rule: 'color-contrast',
     colors: '#7f6e60 on #0a0705',
     themes: ['dark'],
     configs: ['gray-warm'],
@@ -783,10 +962,15 @@ export default [
       '/kitchen-sink/components-placeholder.html',
       '/kitchen-sink/components-stepper.html',
       '/kitchen-sink/components-tooltip.html',
+      '/kitchen-sink/content-images.html',
+      '/kitchen-sink/content-reboot.html',
+      '/kitchen-sink/content-tables.html',
+      '/kitchen-sink/content-typography.html',
       '/kitchen-sink/forms-combobox.html',
       '/kitchen-sink/forms-datepicker.html',
       '/kitchen-sink/forms-field.html',
       '/kitchen-sink/forms-password-strength.html',
+      '/kitchen-sink/utilities-colors.html',
       '/pages/cheatsheet.html',
       '/pages/js-api.html',
       '/screens/cards.html',
@@ -816,6 +1000,7 @@ export default [
     configs: ['gray-warm'],
     pages: [
       '/kitchen-sink/components-toasts.html',
+      '/kitchen-sink/customize-theme.html',
       '/pages/breadcrumbs.html',
       '/pages/cheatsheet.html',
       '/pages/compositions.html',
@@ -839,6 +1024,10 @@ export default [
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
       '/kitchen-sink/components-stepper.html',
+      '/kitchen-sink/content-tables.html',
+      '/kitchen-sink/customize-theme.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/jumbotron.html',
@@ -854,6 +1043,15 @@ export default [
   },
   {
     rule: 'color-contrast',
+    colors: '#98897e on #302923',
+    themes: ['light'],
+    configs: ['gray-warm'],
+    // The page's dark example (`data-bs-theme="dark"`) shows it in a light page.
+    pages: ['/kitchen-sink/customize-theme.html'],
+    reason: 'gray-warm config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
+  },
+  {
+    rule: 'color-contrast',
     colors: '#007f8d on #c3eef0',
     themes: ['light'],
     configs: ['hue-shift'],
@@ -864,6 +1062,11 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-chips.html',
       '/kitchen-sink/components-list-group.html',
+      '/kitchen-sink/content-tables.html',
+      '/kitchen-sink/customize-components.html',
+      '/kitchen-sink/customize-theme.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/shadow-dom.html',
@@ -894,6 +1097,10 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-card.html',
       '/kitchen-sink/components-toasts.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-colors.html',
+      '/kitchen-sink/utilities-margin.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/buttons.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
@@ -913,6 +1120,10 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-card.html',
       '/kitchen-sink/components-toasts.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-colors.html',
+      '/kitchen-sink/utilities-margin.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/buttons.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
@@ -973,6 +1184,9 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-card.html',
       '/kitchen-sink/components-progress.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-colors.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/buttons.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
@@ -993,6 +1207,9 @@ export default [
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-card.html',
       '/kitchen-sink/components-progress.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-colors.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/buttons.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
@@ -1081,6 +1298,7 @@ export default [
     themes: ['light'],
     configs: ['shadcn'],
     pages: [
+      '/kitchen-sink/customize-theme.html',
       '/kitchen-sink/forms-field.html',
       '/pages/breadcrumbs.html',
       '/pages/cheatsheet.html',
@@ -1099,6 +1317,10 @@ export default [
       '/kitchen-sink/components-badge.html',
       '/kitchen-sink/components-button.html',
       '/kitchen-sink/components-chips.html',
+      '/kitchen-sink/customize-components.html',
+      '/kitchen-sink/customize-theme.html',
+      '/kitchen-sink/utilities-background.html',
+      '/kitchen-sink/utilities-theme.html',
       '/pages/shadow-dom.html'
     ],
     reason: 'shadcn config: shadcn/ui\'s own neutral and destructive colors, under 4.5:1 in these pairings'
@@ -1131,6 +1353,65 @@ export default [
     pages: ['/screens/cards.html'],
     reason: 'shadcn config: shadcn/ui\'s 16px checks and radios, closer together than WCAG 2.2\'s 24px target size allows'
   },
+  {
+    rule: 'color-contrast',
+    target: /^\.bg-(success\.p-2|opacity-\d+)/,
+    themes: ['light'],
+    configs: ['high-contrast', 'mono'],
+    pages: ['/kitchen-sink/utilities-background.html'],
+    issue: 576
+  },
+  {
+    rule: 'color-contrast',
+    target: /\.nav-pills > \.active\.nav-link/,
+    configs: ['shadcn'],
+    pages: ['/kitchen-sink/components-navbar.html'],
+    issue: 579
+  },
+  {
+    rule: 'color-contrast',
+    target: /\.nav-pills > \.active\.nav-link/,
+    themes: ['dark'],
+    configs: ['no-gradients'],
+    pages: ['/kitchen-sink/components-navbar.html'],
+    issue: 579
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#e7000b on #facfd1',
+    themes: ['light'],
+    configs: ['shadcn'],
+    pages: ['/kitchen-sink/content-tables.html'],
+    reason: 'shadcn config: shadcn/ui\'s own neutral and destructive colors, under 4.5:1 in these pairings'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#ff6467 on #622a2b',
+    themes: ['dark'],
+    configs: ['shadcn'],
+    pages: ['/kitchen-sink/content-tables.html'],
+    reason: 'shadcn config: shadcn/ui\'s own neutral and destructive colors, under 4.5:1 in these pairings'
+  },
+  {
+    rule: 'color-contrast',
+    configs: ['color-modes-custom'],
+    pages: ['/kitchen-sink/customize-color-modes.html'],
+    reason: 'color-modes-custom config: it defines the docs\' `blue` mode as is, so the page\'s `data-bs-theme="blue"` example gets its colors, white text and buttons on blues under 4.5:1'
+  },
+  {
+    rule: 'scrollable-region-focusable',
+    target: /\.table-responsive$/,
+    configs: ['breakpoints-custom'],
+    pages: ['/kitchen-sink/content-tables.html'],
+    issue: 578
+  },
+  {
+    rule: 'scrollable-region-focusable',
+    target: /^\.overflow-x-auto$/,
+    configs: ['spacious'],
+    pages: ['/kitchen-sink/layout-css-grid.html'],
+    issue: 578
+  },
 
   // Open overlays (overlays.spec.js)
   {
@@ -1140,6 +1421,7 @@ export default [
     pages: [
       '/kitchen-sink/components-dialog.html',
       '/kitchen-sink/components-menu.html',
+      '/kitchen-sink/customize-color-modes.html',
       '/pages/headers.html',
       '/screens/cards.html',
       '/screens/dashboard.html',
@@ -1281,6 +1563,18 @@ export default [
     target: /iframe\.pg-narrow-frame$/,
     pages: ['/pages/stress-narrow.html'],
     reason: 'not a bug: the Tab walk stops on each frame, which draws no ring of its own, then moves into the page it shows'
+  },
+  {
+    rule: 'focus-not-visible',
+    target: /^iframe\.w-100/,
+    pages: ['/kitchen-sink/content-reboot.html', '/kitchen-sink/utilities-aspect-ratio.html'],
+    reason: 'not a bug: the Tab walk stops on each frame, which draws no ring of its own, then moves into the page it shows'
+  },
+  {
+    rule: 'hidden-stop',
+    target: /^iframe\.w-100:nth-child\(3\)$/,
+    pages: ['/kitchen-sink/content-reboot.html'],
+    reason: 'not a bug: Chromium doesn\'t scroll the page when Tab moves focus into a frame, so the third frame of the iframe color-scheme example, below the fold, gets focus off screen'
   },
   // The walk allows 20 stops it didn't predict before it calls a trap, and the
   // datepicker popups that focus opens on the docs page add 55.
@@ -1488,6 +1782,66 @@ export default [
   },
   {
     rule: 'reflow',
+    target: /^#(example|identifying-the-containing-block) div\.card$/,
+    pages: ['/kitchen-sink/helpers-stretched-link.html'],
+    reason: 'docs examples built for a desktop width: `width: 18rem` cards, 5px wider than a 320px viewport with the example\'s padding'
+  },
+  {
+    rule: 'reflow',
+    target: /^#auto-columns(-2)? div$/,
+    pages: ['/kitchen-sink/layout-css-grid.html'],
+    reason: 'docs examples built for a desktop width: 12 auto `.grid` columns, whose 11 gaps and digits are wider than a 320px viewport'
+  },
+  {
+    rule: 'reflow',
+    target: /^#(column-counts-[23]|fill-columns) div/,
+    pages: ['/kitchen-sink/utilities-grid.html'],
+    reason: 'docs examples built for a desktop width: four `.grid` columns of the word "Column", which can\'t shrink under it, plus their gaps'
+  },
+  {
+    rule: 'reflow',
+    target: /^#(overview|vertical-margin) div\.bd-pattern-diagonal/,
+    pages: ['/kitchen-sink/utilities-margin.html'],
+    reason: 'docs examples built for a desktop width: `.w-12` boxes side by side in a `d-flex` row that can\'t wrap'
+  },
+  {
+    rule: 'reflow',
+    target: /^#(comparison div\.theme-secondary|with-components span\.badge)/,
+    pages: ['/kitchen-sink/utilities-theme.html'],
+    reason: 'docs examples built for a desktop width: three boxes, then three badges, side by side in `d-flex` rows that can\'t wrap'
+  },
+  {
+    rule: 'reflow',
+    target: /^#wrapping div\.w-12/,
+    pages: ['/kitchen-sink/utilities-text-wrapping.html'],
+    reason: 'the `.text-nowrap` example runs its text past its `.w-12` box on purpose, to show that it doesn\'t wrap'
+  },
+  {
+    rule: 'reflow',
+    target: /^#file input$/,
+    pages: ['/kitchen-sink/content-reboot.html'],
+    reason: 'Reboot docs example: Reboot leaves the native file input unstyled, and Chromium\'s button and file name, with the example\'s padding, are wider than a 320px viewport'
+  },
+  {
+    rule: 'text-spacing',
+    target: /dt\.sm:col-3\.text-truncate$/,
+    pages: ['/kitchen-sink/content-typography.html'],
+    reason: 'the description list example truncates its long term on purpose (`.text-truncate`), so text spacing and 200% text cut more of it'
+  },
+  {
+    rule: 'resize-text',
+    target: /dt\.sm:col-3\.text-truncate$/,
+    pages: ['/kitchen-sink/content-typography.html'],
+    reason: 'the description list example truncates its long term on purpose (`.text-truncate`), so text spacing and 200% text cut more of it'
+  },
+  {
+    rule: 'resize-text',
+    target: /li\.nav-item$/,
+    pages: ['/kitchen-sink/components-nav-overflow.html'],
+    reason: 'not a bug: nav overflow moves the items that don\'t fit into its menu from a ResizeObserver, a frame after the text grows, and the check measures in the same frame, before it runs; once it has, the items fit'
+  },
+  {
+    rule: 'reflow',
     target: /table\.pg-states$/,
     pages: ['/pages/states.html'],
     reason: 'two-dimensional content: the state matrices are tables, which WCAG 1.4.10 lets scroll both ways'
@@ -1515,6 +1869,13 @@ export default [
     target: /^#(mixin-checks|mode-checks) table\.table/,
     pages: ['/pages/color-modes.html'],
     reason: 'two-dimensional content: the check tables, which WCAG 1.4.10 lets scroll both ways'
+  },
+  {
+    rule: 'reflow',
+    target: /^#example-2 table$/,
+    platforms: ['darwin'],
+    pages: ['/kitchen-sink/utilities-vertical-align.html'],
+    reason: 'two-dimensional content: the vertical alignment example\'s table, which WCAG 1.4.10 lets scroll both ways, is 1px wider than a 320px viewport with macOS fonts'
   },
   {
     rule: 'resize-text',
@@ -1737,6 +2098,14 @@ export default [
     colors: '#008c45 on #ffffff',
     state: 'open',
     pages: ['/pages/navbars-drawer.html'],
+    issue: 183
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#008c45 on #ffffff',
+    themes: ['light'],
+    state: 'open',
+    pages: ['/kitchen-sink/components-navbar.html'],
     issue: 183
   },
   {
