@@ -9,6 +9,7 @@
 // commit is served under /b/, and a pane's `bootstrap` field picks A or B.
 import configs from 'virtual:playground-configs'
 import groups from 'virtual:playground-pages'
+import { FONT_OPTIONS } from './fonts.js'
 
 // Set by `diff-bootstrap --serve`: labels of the two commits being served.
 const COMMITS = import.meta.env.VITE_BOOTSTRAP_B ? { a: import.meta.env.VITE_BOOTSTRAP_A, b: import.meta.env.VITE_BOOTSTRAP_B } : null
@@ -19,7 +20,7 @@ const FIELDS = {
   theme: { label: 'Theme', options: [...new Set(['auto', 'light', 'dark', ...configs.flatMap(config => config.colorModes)])] },
   dir: { label: 'Dir', options: ['ltr', 'rtl'] },
   primary: { label: 'Primary', options: ['default', 'indigo', 'violet', 'purple', 'pink', 'red', 'orange', 'amber', 'lime', 'green', 'teal', 'cyan', 'brown', 'gray'] },
-  font: { label: 'Font', options: ['default', ...Object.keys(window.playgroundPrefs.FONTS)] },
+  font: { label: 'Font', options: FONT_OPTIONS.map(([value]) => value) },
   config: { label: 'Styles', options: ['working', ...configs.map(config => config.name)] },
   css: { label: 'CSS', options: ['src', 'dist'] },
   js: { label: 'JS', options: ['src', 'dist'] }

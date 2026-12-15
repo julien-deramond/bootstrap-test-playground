@@ -25,11 +25,11 @@
 import { mountBreakpointIndicator } from './breakpoint-indicator.js'
 import { groupConfigs } from './configs.js'
 import { mountPalette, paletteShortcut } from './palette.js'
+import { FONT_OPTIONS } from './fonts.js'
 import { siblings } from './page-index.js'
 import { leftToPage } from './shortcuts.js'
 import { mountTabOrder } from './tab-order.js'
 
-const FONT_OPTIONS = [['default', 'Default'], ['system-ui', 'System UI'], ['noto-serif', 'Noto Serif'], ['inter', 'Inter'], ['roboto-condensed', 'Roboto Condensed'], ['noto-sans-arabic', 'Noto Sans Arabic'], ['noto-sans-jp', 'Noto Sans JP']]
 const HUES = ['default', 'indigo', 'violet', 'purple', 'pink', 'red', 'orange', 'amber', 'lime', 'green', 'teal', 'cyan', 'brown', 'gray']
 const COLOR_MODES = ['auto', 'light', 'dark']
 const OPEN_KEY = 'bootstrap-playground-toolbar-open'
