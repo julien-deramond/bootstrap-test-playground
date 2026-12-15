@@ -1,15 +1,11 @@
 {
-  "date": "2026-12-13T20:19:00.998Z",
-  "from": "3afaea9d371c1604f59d94bcb18d900362adcdcb",
-  "to": "f58a7c1f093535118a1217dfe11d20b737e80b16",
+  "date": "2026-12-14T22:22:05.219Z",
+  "from": "f58a7c1f093535118a1217dfe11d20b737e80b16",
+  "to": "8fa855b5e91124cf57e43dfe6545450b7d23fb61",
   "commits": [
     {
-      "sha": "f1e39521101b21929b0f57b6aaec15ae57f2f12e",
-      "subject": "Make inverse and secondary base follow the color mode (#43644)"
-    },
-    {
-      "sha": "f58a7c1f093535118a1217dfe11d20b737e80b16",
-      "subject": "Keep Bootstrap loading when a data API fails to start (#43651)"
+      "sha": "8fa855b5e91124cf57e43dfe6545450b7d23fb61",
+      "subject": "Update the lockfile (#43665)"
     }
   ],
   "rendering": true,
