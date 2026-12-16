@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, loadEnv } from 'vite'
 import { bootstrapSource, gitDir } from './scripts/lib/bootstrap.mjs'
 import { readBootstrapIndex } from './scripts/lib/class-index.mjs'
-import { CATEGORIES, listConfigs, readKnownGaps } from './scripts/lib/configs.mjs'
+import { compileStyles, configChanges } from './scripts/lib/config-diff.mjs'
+import { CATEGORIES, configDir, listConfigs, readKnownGaps } from './scripts/lib/configs.mjs'
 import { buildDist } from './scripts/lib/dist.mjs'
 import { EXPORT_FILES, exportIssue, listReproductions } from './scripts/lib/export-issue.mjs'
 import {
@@ -160,6 +161,55 @@ function issueExports(env, bootstrap) {
         for (const [kind, file] of files) {
           this.emitFile({ type: 'asset', fileName: `issues/${name}/${file}`, source: render(kind, result) })
         }
+      }
+    }
+  }
+}
+
+// What each config changes against `default`, for the toolbar's "What it
+// changes" list (see scripts/lib/config-diff.mjs): `configs/<name>/changes.json`,
+// and `src/styles/changes.json` for the working copy. Like `issueExports`, the
+// dev server computes them on request from the current files, and builds write
+// one per config, so the list works on GitHub Pages too. They stay out of
+// `virtual:playground-configs`, which every page loads: compiling every config
+// takes seconds.
+function configChangesData(env, bootstrap) {
+  const nameOf = file => (file === 'src/styles/changes.json' ? 'working' : /^configs\/([a-z0-9][a-z0-9-]*)\/changes\.json$/.exec(file)?.[1])
+  const fileOf = name => (name === 'working' ? 'src/styles/changes.json' : `configs/${name}/changes.json`)
+  const bootstrapDir = source => source.dir ?? path.join(root, 'node_modules/bootstrap')
+
+  return {
+    name: 'config-changes',
+    configureServer(server) {
+      const { base } = server.config
+      server.middlewares.use(async (request, response, next) => {
+        const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
+        const name = pathname.startsWith(base) ? nameOf(pathname.slice(base.length)) : undefined
+        if (!name || (name !== 'working' && listConfigs().every(config => config.name !== name))) {
+          next()
+          return
+        }
+
+        try {
+          // Read again: a local checkout may have moved.
+          const changes = await configChanges(name, { bootstrapDir: bootstrapDir(bootstrapSource(env)) })
+          response.setHeader('Content-Type', 'application/json')
+          response.setHeader('Cache-Control', 'no-store')
+          response.end(JSON.stringify(changes))
+        } catch (error) {
+          response.statusCode = 500
+          response.setHeader('Content-Type', 'text/plain; charset=utf-8')
+          response.end(error.sassMessage ?? error.message)
+        }
+      })
+    },
+    async generateBundle() {
+      const names = ['working', ...listConfigs().map(config => config.name)]
+      const options = { bootstrapDir: bootstrapDir(bootstrap) }
+      options.defaults = await compileStyles(configDir('default'), options)
+      const results = await Promise.all(names.map(async name => [name, await configChanges(name, options)]))
+      for (const [name, changes] of results) {
+        this.emitFile({ type: 'asset', fileName: fileOf(name), source: JSON.stringify(changes) })
       }
     }
   }
@@ -431,6 +481,6 @@ export default defineConfig(async ({ mode }) => {
       cssTarget,
       rolldownOptions: { input }
     },
-    plugins: [rejectUnreviewedImports(), inlinePrefsScript(base), issueExports(env, bootstrap), playgroundData(base, dist), bootstrapSourceData(env, bootstrap), keepStyleMarkers(), ...(base === '/' ? [] : [prefixRootUrls(base)])]
+    plugins: [rejectUnreviewedImports(), inlinePrefsScript(base), issueExports(env, bootstrap), configChangesData(env, bootstrap), playgroundData(base, dist), bootstrapSourceData(env, bootstrap), keepStyleMarkers(), ...(base === '/' ? [] : [prefixRootUrls(base)])]
   }
 })

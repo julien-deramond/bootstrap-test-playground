@@ -24,9 +24,9 @@ import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { chromium } from '@playwright/test'
-import postcss from 'postcss'
 import { createServer } from 'vite'
 import { compileConfig } from './lib/compile.mjs'
+import { bootstrapTokens, compareMaps } from './lib/css-diff.mjs'
 import { root } from './lib/configs.mjs'
 import { compareImages } from './lib/image-diff.mjs'
 import { normalizeCss } from './lib/normalize-css.mjs'
@@ -108,22 +108,11 @@ fs.writeFileSync(path.join(reportDir, 'default-css.diff'), diff)
 const added = diff.split('\n').filter(line => line.startsWith('+') && !line.startsWith('+++')).length
 const removed = diff.split('\n').filter(line => line.startsWith('-') && !line.startsWith('---')).length
 
-// `selector › --bs-name` → value, for every custom property.
-function tokens(source) {
-  const map = new Map()
-  postcss.parse(source).walkDecls(/^--bs-/, decl => {
-    const selector = decl.parent.type === 'rule' ? decl.parent.selector.replace(/\s+/g, ' ') : `@${decl.parent.name}`
-    map.set(`${decl.prop} on ${selector}`, decl.value.replace(/\s+/g, ' '))
-  })
-  return map
-}
-
-const before = tokens(css.from)
-const after = tokens(css.to)
+const tokenDiff = compareMaps(bootstrapTokens(css.from), bootstrapTokens(css.to))
 const tokenChanges = {
-  added: [...after.keys()].filter(key => !before.has(key)).map(key => ({ key, value: after.get(key) })),
-  removed: [...before.keys()].filter(key => !after.has(key)).map(key => ({ key, value: before.get(key) })),
-  changed: [...after.keys()].filter(key => before.has(key) && before.get(key) !== after.get(key)).map(key => ({ key, from: before.get(key), to: after.get(key) }))
+  added: tokenDiff.added.map(({ key, entry }) => ({ key, value: entry })),
+  removed: tokenDiff.removed.map(({ key, entry }) => ({ key, value: entry })),
+  changed: tokenDiff.changed.map(({ key, before, entry }) => ({ key, from: before, to: entry }))
 }
 
 // --- Sizes ------------------------------------------------------------------

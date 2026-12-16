@@ -56,7 +56,8 @@
     "status-sweep": "node scripts/status-sweep.mjs",
     "import-issue": "node scripts/import-issue.mjs",
     "check-issues": "node scripts/check-issues.mjs",
-    "export-issue": "node scripts/export-issue.mjs"
+    "export-issue": "node scripts/export-issue.mjs",
+    "diff-config": "node scripts/diff-config.mjs"
   },
   "engines": {
     "node": ">=20.19"

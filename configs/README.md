@@ -29,9 +29,33 @@ npm run new-issue 42928 -- --config rounded-dark
 
 # Make a config the working copy, replacing src/styles/
 npm run use-config rounded-dark
+
+# See what a config changes compared with default, or compare two
+npm run diff-config -- rounded-dark
+npm run diff-config -- pill square
 ```
 
 `default` holds Bootstrap's defaults. Keep it pristine.
+
+## What a config changes
+
+A config's effect is spread across its `with (…)` block, `_custom.scss` and `tokens.css`. `npm run diff-config -- <a> [<b>]` compiles both the way the dev server does, with `tokens.css` on top, and lists what differs: the tokens first, global ones on `:root` then per selector, then the other declarations, rule by rule. Each side is a config name, `working` for `src/styles/`, or a folder with a `main.scss`, like `issues/pg-27`. With one argument, it compares `default` with it.
+
+```
+$ npm run diff-config -- pill
+default → pill, Bootstrap from twbs/bootstrap#main @ 6258ed42f
+
+Tokens: 0 added, 0 removed, 29 changed
+
+  Global (:root): 9
+    --radius-1: 0.125rem → 0.5rem
+    …
+Rules: 0 added, 0 removed, 36 changed
+```
+
+Names are compared without their prefix, so `prefix-x` and `prefix-none` only show what they change besides it. Declarations are keyed by their at-rules too (`@layer components > @media (width < 576px) > .menu`), and a `tokens.css` override on `:root` counts as a change of the token Bootstrap sets on `:root, :host`. `--tokens-only` leaves out the rules, and `--json` prints everything as `{ a, b, tokens: { added, removed, changed }, rules: { added, removed, changed } }`. It honors `BOOTSTRAP_PATH` and exits 0 whatever the difference.
+
+The toolbar shows the same token list for the current config: *What … changes* in the panel's *Config* section. The dev server computes it when the list opens, and builds write it next to each config as `changes.json`. With the CSS from dist, it lists only what the config's `tokens.css` changes, since its Sass can't apply.
 
 ## Sass or tokens.css
 

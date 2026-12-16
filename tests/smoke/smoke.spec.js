@@ -687,6 +687,36 @@ test.describe('playground', () => {
     await expect(summary).toHaveAccessibleName('Playground settings: src/styles')
   })
 
+  // The config's "What it changes" list: the tokens it changes against
+  // `default`, from the changes.json the build writes next to each config, and
+  // only its tokens.css with the CSS from dist.
+  test('what it changes', async ({ page }) => {
+    await page.goto('/kitchen-sink/components-button.html?freeze&config=pill')
+    await page.waitForFunction(() => window.bootstrap)
+
+    const toolbar = page.locator('#playground-toolbar')
+    await toolbar.getByRole('button', { name: /^Playground settings/ }).click()
+    const panel = toolbar.getByRole('dialog', { name: 'Playground settings' })
+    const toggle = panel.getByRole('button', { name: 'What pill changes' })
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+
+    const changes = panel.locator('#config-changes')
+    await expect(changes.getByRole('status')).toContainText('Compared with default, 29 tokens changed.')
+    await expect(changes.getByRole('listitem').filter({ hasText: /^--radius-1:/ })).toHaveText('--radius-1: 0.125rem → 0.5rem')
+
+    await panel.getByRole('group', { name: 'CSS' }).locator('label', { hasText: 'Dist' }).click()
+    await expect(changes.getByRole('status')).toContainText('only tokens.css applies')
+    await expect(changes.getByRole('listitem')).toHaveCount(0)
+
+    // Bootstrap's defaults have nothing to compare with.
+    await panel.getByRole('button', { name: 'Reset' }).click()
+    await panel.getByRole('group', { name: /^Baseline/ }).locator('label', { has: page.getByRole('radio', { name: /^default/ }) }).click()
+    await expect(toggle).toBeHidden()
+    await expect(changes).toBeHidden()
+  })
+
   // Class names and tokens find the pages whose markup uses them, on the home
   // page and in the page switcher.
   test('search by class and token', async ({ page }) => {
