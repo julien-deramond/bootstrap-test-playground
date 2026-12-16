@@ -739,8 +739,9 @@
       <section class="pg-case" aria-labelledby="input-group-in-menu">
         <h2 class="h4" id="input-group-in-menu">Input group in a menu</h2>
         <p class="fg-2" data-playground-chrome>
-          With <code>autoClose: 'outside'</code>, clicking or typing in the group keeps the menu open and a click
-          outside closes it. Without it (default), the first click inside closes the menu.
+          With <code>autoClose: 'outside'</code>, clicking or typing in the group, addon included, keeps the menu open
+          and a click outside closes it. Without it (default), the field itself keeps the menu open because Bootstrap
+          ignores clicks on form controls, but a click on the addon closes it.
         </p>
         <div class="pg-stage">
           <div class="d-flex flex-wrap gap-3 align-items-start">

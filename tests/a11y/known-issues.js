@@ -1415,6 +1415,7 @@ export default [
       '/kitchen-sink/components-dialog.html',
       '/kitchen-sink/components-menu.html',
       '/kitchen-sink/customize-color-modes.html',
+      '/pages/compositions.html',
       '/pages/headers.html',
       '/screens/cards.html',
       '/screens/dashboard.html',
