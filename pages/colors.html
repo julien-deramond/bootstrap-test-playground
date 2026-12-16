@@ -421,7 +421,7 @@
               ${mark(item.monotonic, item.monotonic ? 'Lightness decreasing' : `Not decreasing at ${item.reversals.join(', ')}`)}
               ${item.outside.length ? info(`${item.outside.length} outside sRGB`) : info('All in sRGB')}
               ${tint}
-              <small class="fg-3">max chroma ${fixed(item.maxChroma, 3)}</small>
+              <small>max chroma ${fixed(item.maxChroma, 3)}</small>
             </p>
             <ul class="pg-scale" aria-label="${item.hue} swatches"></ul>
             <details>
@@ -459,7 +459,7 @@
               <td><code>${entry.hex}</code></td>
               <td>${entry.inGamut === null ? 'Unknown' : entry.inGamut ? 'Yes' : 'No, clipped'}</td>
               ${modes.map((mode) => `<td class="pg-nowrap">${fixed(entry.ratios[mode], 2)}:1</td>`).join('')}
-              <td>${entry.usedBy.map((name) => `<code>${name}</code>`).join(' ') || '<span class="fg-3">Nothing</span>'}</td>`
+              <td>${entry.usedBy.map((name) => `<code>${name}</code>`).join(' ') || '<span>Nothing</span>'}</td>`
           }
 
           container.append(section)
