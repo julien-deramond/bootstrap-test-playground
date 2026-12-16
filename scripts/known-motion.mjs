@@ -7,18 +7,12 @@
 // When an upstream fix lands, remove its entries: the audit fails on an entry
 // that no longer matches anything (see "Upstream issue tracking" in CLAUDE.md).
 export default [
-  // Moves whatever the reader's setting
-
-  {
-    kind: 'uncovered', selector: '.spinner-rotate', runtime: /^animation spinner-border on \S*\.spinner-rotate/, issue: 145
-  },
-
   // Slowed, not stopped
 
   {
     kind: 'slowed',
-    selector: '.spinner-grow, .spinner-border',
-    runtime: /^animation spinner-(border|grow) on \S*\.spinner-(border|grow)/,
+    selector: /^\.spinner-(grow, \.spinner-border|rotate)$/,
+    runtime: /^animation spinner-(border|grow) on \S*\.spinner-(border|grow|rotate)/,
     reason: 'a spinner is the loading indicator: reduced motion slows it to 1.5s rather than hiding the state'
   },
 

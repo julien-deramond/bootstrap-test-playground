@@ -709,13 +709,6 @@ export default [
   },
   {
     rule: 'color-contrast',
-    colors: '#198754 on #080a0c',
-    themes: ['dark'],
-    pages: ['/kitchen-sink/helpers-icon-link.html'],
-    issue: 577
-  },
-  {
-    rule: 'color-contrast',
     colors: '#808080 on #ffffff',
     pages: ['/kitchen-sink/content-reboot.html'],
     issue: 573
