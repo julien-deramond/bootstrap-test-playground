@@ -190,6 +190,17 @@ const styles = `
   .badge { padding: 0 6px; border: 1px solid rgb(255 255 255 / .25); border-radius: 999px; opacity: .8; }
   .note { margin: 8px 0 0; padding: 6px 8px; font-size: 11px; background: rgb(255 200 80 / .1); border-radius: 6px; }
   .empty { padding: 12px; text-align: center; opacity: .6; }
+  .changes-toggle { margin-block-start: 8px; }
+  .changes { margin-block-start: 8px; padding: 8px; background: rgb(255 255 255 / .04); border: 1px solid rgb(255 255 255 / .1); border-radius: 6px; }
+  .changes p { margin: 0; }
+  .changes h4 { display: flex; gap: 6px; align-items: baseline; margin: 10px 0 4px; font-size: 11px; font-weight: 600; }
+  .changes h4 span { font-weight: 400; opacity: .55; }
+  .changes ul { padding: 0; margin: 0; list-style: none; }
+  .changes li { overflow-wrap: anywhere; }
+  .changes li + li { margin-block-start: 2px; }
+  .changes code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+  .changes .place { margin-block-start: 6px; opacity: .7; }
+  .changes .place + ul { padding-inline-start: 10px; }
   [hidden] { display: none !important; }
 
   footer { flex-wrap: wrap; }
@@ -409,6 +420,11 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
         <input type="search" class="filter" placeholder="Filter ${configs.length} configs…" aria-label="Filter configs" autocomplete="off" spellcheck="false">
         <p class="note" data-note="swappable"${swappable ? ' hidden' : ''}>This page compiles its own styles, like an issue reproduction: configs don't apply here.</p>
         <p class="note" data-note="dist" hidden>With the CSS from dist, only this config's <code>tokens.css</code> applies: its Sass options can't.</p>
+        <button type="button" class="action changes-toggle" aria-expanded="false" aria-controls="config-changes" title="The tokens this config changes compared with default" hidden>What <span class="changes-name"></span> changes</button>
+        <div class="changes" id="config-changes" hidden>
+          <p class="changes-status" role="status"></p>
+          <div class="changes-list"></div>
+        </div>
         ${categories}
         <p class="empty" hidden>No matching config</p>
       </section>
@@ -422,6 +438,10 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
     </dialog>`
 
   const panel = shadow.querySelector('dialog')
+  const changesToggle = shadow.querySelector('.changes-toggle')
+  const changesBox = shadow.querySelector('#config-changes')
+  const changesStatus = shadow.querySelector('.changes-status')
+  const changesList = shadow.querySelector('.changes-list')
   const summary = shadow.querySelector('.summary')
   const summaryText = shadow.querySelector('.summary-text')
   const modeGroup = shadow.querySelector('[data-radios="colorMode"]')
@@ -451,6 +471,84 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
 
   renderSource(source)
   onSourceChange?.(renderSource)
+
+  // What the current config changes compared with `default`: its tokens,
+  // global ones first, then per selector. The dev server computes the list on
+  // request and builds write it next to each config (`configChangesData` in
+  // vite.config.js); it loads when the list opens, and again when the config
+  // or the CSS source changes while it's open.
+  let shownChanges = ''
+  const changesUrl = name => `${base}${name === 'working' ? 'src/styles' : `configs/${encodeURIComponent(name)}`}/changes.json`
+  const code = text => `<code>${escapeHtml(text)}</code>`
+  const tokenLine = ({ kind, name, value, from, to }) => ({
+    changed: `${code(name)}: ${code(from)} → ${code(to)}`,
+    added: `${code(name)} added: ${code(value)}`,
+    removed: `${code(name)} removed (was ${code(value)})`
+  })[kind]
+  const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`
+
+  const renderChangesList = (name, dist, { tokens, rules }) => {
+    const entries = ['changed', 'added', 'removed'].flatMap(kind => tokens[kind].map(entry => ({ ...entry, kind })))
+    const line = entry => `<li>${tokenLine(entry)}</li>`
+    const isGlobal = entry => entry.selector === ':root' && !entry.context
+    const global = entries.filter(isGlobal)
+    const local = entries.filter(entry => !isGlobal(entry))
+    const places = new Map()
+    for (const entry of local) {
+      const place = [entry.context, entry.selector].filter(Boolean).join(' > ')
+      places.set(place, [...(places.get(place) ?? []), entry])
+    }
+
+    // `29 tokens changed`, or `191 tokens: 180 changed, 11 added`.
+    const kinds = ['changed', 'added', 'removed'].filter(kind => tokens[kind].length > 0)
+    const counts = kinds.length === 1 ? `${plural(entries.length, 'token')} ${kinds[0]}` : `${plural(entries.length, 'token')}: ${kinds.map(kind => `${tokens[kind].length} ${kind}`).join(', ')}`
+    const ruleCount = rules ? rules.added + rules.removed + rules.changed : 0
+    const command = code(`npm run diff-config -- ${name}`)
+    changesStatus.innerHTML = [
+      dist ? 'With the CSS from dist, only <code>tokens.css</code> applies. ' : '',
+      entries.length ? `Compared with <code>default</code>, ${counts}.` : 'Compared with <code>default</code>, no token changes.',
+      ruleCount ? ` ${plural(ruleCount, 'rule')} differ too: ${command} lists them.` : ''
+    ].join('')
+    changesList.innerHTML = [
+      global.length ? `<h4>Global <span>${global.length}</span></h4><ul>${global.map(line).join('')}</ul>` : '',
+      local.length ? `<h4>Per selector <span>${local.length}</span></h4>${[...places].map(([place, list]) => `<p class="place">${code(place)}</p><ul>${list.map(line).join('')}</ul>`).join('')}` : ''
+    ].join('')
+  }
+
+  const renderChanges = current => {
+    const name = configNamed(current.config) ? current.config : 'working'
+    const dist = current.css === 'dist'
+    changesToggle.hidden = !swappable || name === 'default'
+    changesToggle.querySelector('.changes-name').textContent = name === 'working' ? 'src/styles' : name
+    const open = !changesToggle.hidden && changesToggle.getAttribute('aria-expanded') === 'true'
+    changesBox.hidden = !open
+    const key = `${name}|${dist}`
+    if (!open) {
+      // Load it again next time: the working copy may change meanwhile.
+      shownChanges = ''
+      return
+    }
+
+    if (shownChanges === key) {
+      return
+    }
+
+    shownChanges = key
+    changesStatus.textContent = 'Loading…'
+    changesList.replaceChildren()
+    fetch(changesUrl(name))
+      .then(response => (response.ok ? response.json() : Promise.reject(new Error(`${response.status} ${response.statusText}`))))
+      .then(changes => {
+        if (shownChanges === key) {
+          renderChangesList(name, dist, dist ? changes.dist : changes)
+        }
+      }, error => {
+        if (shownChanges === key) {
+          changesStatus.textContent = `Couldn't load what this config changes: ${error.message}`
+          shownChanges = ''
+        }
+      })
+  }
 
   // What the pill shows, like `shadcn · dark · RTL · dist`.
   const describe = current => {
@@ -508,6 +606,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
     summaryText.textContent = text
     summary.setAttribute('aria-label', `Playground settings: ${text}`)
     shadow.querySelector('[data-note="dist"]').hidden = !(swappable && current.css === 'dist' && configNamed(current.config) && !configNamed(current.config).tokensOnly)
+    renderChanges(current)
   }
 
   const applyFilter = () => {
@@ -583,6 +682,9 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
 
     if (button === breakpointsButton) {
       breakpoints.toggle()
+    } else if (button === changesToggle) {
+      changesToggle.setAttribute('aria-expanded', String(changesToggle.getAttribute('aria-expanded') !== 'true'))
+      renderChanges(prefs.effective())
     } else if (button === summary) {
       openPanel()
     } else if (button.classList.contains('close')) {

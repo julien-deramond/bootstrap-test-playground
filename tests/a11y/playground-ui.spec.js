@@ -7,7 +7,8 @@
 //
 // - the home page and the compare view, whole;
 // - on a kitchen sink page, the toolbar alone: its pill, its first-visit hint,
-//   its settings panel open, the tab order overlay, and the page switcher open.
+//   its settings panel open, with a config's "What it changes" list open too,
+//   the tab order overlay, and the page switcher open.
 //
 // axe pierces open shadow roots, so `include('#playground-toolbar')` reaches
 // the toolbar's markup. A violation here is the playground's to fix: none of
@@ -43,6 +44,14 @@ const STATES = {
   async panel(page) {
     await toolbar(page).locator('.summary').click()
     await expect(toolbar(page).locator('dialog')).toHaveAttribute('open', '')
+  },
+  // The panel again, with a config picked and its "What it changes" list open.
+  async 'what it changes'(page) {
+    await STATES.panel(page)
+    const panel = toolbar(page).locator('dialog')
+    await panel.locator('label', { has: page.getByRole('radio', { name: /^pill/ }) }).click()
+    await panel.getByRole('button', { name: 'What pill changes' }).click()
+    await expect(panel.locator('#config-changes h4').first()).toBeVisible()
   },
   async 'tab order'(page) {
     await page.keyboard.press('Alt+Shift+KeyO')
