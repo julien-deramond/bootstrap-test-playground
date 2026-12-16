@@ -14,7 +14,7 @@ Category: color
 
 ## Pages to check
 
-- [Color modes](../../pages/color-modes.html?config=color-modes-custom), with a pass or fail marker per mode and overlay
+- [Color modes](../../pages/color-modes.html?config=color-modes-custom), with a pass or fail marker per mode and overlay, and `sepia` nested in a dark page
 - [Kitchen sink: Cards](../../kitchen-sink/components-card.html?config=color-modes-custom&theme=blue), with the system in dark mode
 - [Kitchen sink: Form control](../../kitchen-sink/forms-form-control.html?config=color-modes-custom&theme=dim) and [Datepicker](../../kitchen-sink/forms-datepicker.html?config=color-modes-custom&theme=dim)
 

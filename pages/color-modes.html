@@ -6,7 +6,7 @@
     <title>Color modes</title>
     <meta
       name="description"
-      content="Color modes: checks the color-mode() mixin with both $color-mode-type values against the page's actual color mode, and that each custom color mode (blue, sepia, dim from the color-modes-custom config) sets color-scheme and reaches menus, tooltips, popovers, dialogs, drawers, toasts and the datepicker, with a pass or fail marker."
+      content="Color modes: checks the color-mode() mixin with both $color-mode-type values against the page's actual color mode, and that each custom color mode (blue, sepia, dim from the color-modes-custom config) sets color-scheme and reaches menus, tooltips, popovers, dialogs, drawers, toasts and the datepicker, then the same overlays and a select caret inside nested data-bs-theme subtrees (light in dark, three levels, a custom mode, color-scheme only, a menu moved to the body), with a pass or fail marker."
     />
     <meta name="playground-tags" content="components" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -40,14 +40,18 @@
         <p class="mb-2"><a href="/">Playground</a> / Pages</p>
         <h1>Color modes</h1>
         <p class="fs-lg fg-2">
-          The <code>color-mode()</code> mixin with both <code>$color-mode-type</code> values, and custom color modes,
-          checked against the color mode each element is actually in.
+          The <code>color-mode()</code> mixin with both <code>$color-mode-type</code> values, custom color modes, and
+          color modes nested in subtrees, checked against the color mode each element is actually in.
         </p>
         <p class="fg-2">
           Upstream: <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/201">#201</a> (the
           mixin can't follow the color mode) and
           <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/202">#202</a> (the docs' blue
-          color mode), not reported yet
+          color mode), not reported yet. Nested:
+          <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/484">#484</a> (tooltips and
+          popovers are appended to <code>&lt;body&gt;</code>, outside the subtree) and
+          <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/180">#180</a> (the select caret
+          only follows <code>data-bs-theme="dark"</code>)
         </p>
       </header>
 
@@ -145,6 +149,130 @@
           These styles define no custom color mode. Try
           <a href="?config=color-modes-custom">configs/color-modes-custom</a>.
         </p>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="h5" data-playground-chrome>Nested color modes</h2>
+        <p data-playground-chrome>
+          <code>data-bs-theme</code> scopes a color mode to a subtree. An overlay takes the color mode of where its
+          element is in the DOM, not of its trigger, so each context below holds every overlay's markup, dialog, drawer
+          and toast included. While a row runs, <code>&lt;html&gt;</code> gets the opposite color mode, so an overlay
+          moved to <code>&lt;body&gt;</code> can't pass by chance. Each overlay passes when it opens with the
+          <code>color-scheme</code> and <code>--bs-bg-body</code> of the innermost context, and the select caret when
+          it's the one of a page in that color mode. A menu with <code>data-bs-container="body"</code> is moved to
+          <code>&lt;body&gt;</code> while it's open, so it should follow the page.
+        </p>
+        <table class="table" id="nested-checks">
+          <thead>
+            <tr>
+              <th scope="col">Context</th>
+              <th scope="col">Menu</th>
+              <th scope="col" data-issue="484">Tooltip</th>
+              <th scope="col" data-issue="484">Popover</th>
+              <th scope="col">Dialog</th>
+              <th scope="col">Drawer</th>
+              <th scope="col">Toast</th>
+              <th scope="col">Datepicker</th>
+              <th scope="col" data-issue="180">Select caret</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <select class="form-control" id="nested-reference-select" aria-label="Reference select" hidden>
+          <option>Reference</option>
+        </select>
+
+        <!-- Cloned into each context: every id gets the context's name as a prefix. -->
+        <template id="nested-overlays">
+          <div class="hstack flex-wrap gap-1 mt-2">
+            <div data-overlay="menu">
+              <button
+                type="button"
+                class="btn-outline theme-secondary btn-sm"
+                data-bs-toggle="menu"
+                aria-expanded="false"
+              >
+                Menu
+              </button>
+              <div class="menu">
+                <a class="menu-item" href="#nested-checks">Action</a>
+                <a class="menu-item" href="#nested-checks">Another action</a>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn-outline theme-secondary btn-sm"
+              data-overlay="tooltip"
+              data-bs-title="Tooltip"
+            >
+              Tooltip
+            </button>
+            <button
+              type="button"
+              class="btn-outline theme-secondary btn-sm"
+              data-overlay="popover"
+              data-bs-title="Popover"
+              data-bs-content="Popover body"
+            >
+              Popover
+            </button>
+            <button
+              type="button"
+              class="btn-outline theme-secondary btn-sm"
+              data-overlay="dialog-toggle"
+              data-bs-toggle="dialog"
+              data-bs-target="#dialog"
+            >
+              Dialog
+            </button>
+            <button
+              type="button"
+              class="btn-outline theme-secondary btn-sm"
+              data-overlay="drawer-toggle"
+              data-bs-toggle="drawer"
+              data-bs-target="#drawer"
+            >
+              Drawer
+            </button>
+            <button type="button" class="btn-outline theme-secondary btn-sm" data-overlay="toast-toggle">Toast</button>
+            <div data-overlay="datepicker">
+              <label for="datepicker" class="visually-hidden">Date</label>
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                id="datepicker"
+                autocomplete="off"
+                placeholder="Datepicker"
+              />
+            </div>
+            <div data-overlay="caret">
+              <label for="select" class="visually-hidden">Select</label>
+              <select class="form-control form-control-sm" id="select">
+                <option>Select</option>
+              </select>
+            </div>
+          </div>
+
+          <dialog class="dialog" id="dialog" data-overlay="dialog" aria-labelledby="dialog-title">
+            <div class="dialog-header">
+              <h3 class="dialog-title h5" id="dialog-title">Dialog</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+            </div>
+            <div class="dialog-body">In this context's color mode.</div>
+          </dialog>
+
+          <dialog class="drawer drawer-end" id="drawer" data-overlay="drawer" aria-labelledby="drawer-title">
+            <div class="drawer-header">
+              <h3 class="drawer-title h5" id="drawer-title">Drawer</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+            </div>
+            <div class="drawer-body">In this context's color mode.</div>
+          </dialog>
+
+          <div class="toast" data-overlay="toast" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-body">Toast, in this context's color mode.</div>
+          </div>
+        </template>
       </section>
 
       <section class="mb-5">
@@ -328,22 +456,46 @@
             rule.style.colorScheme !== ''
         )
 
-      const checkModes = async ({ Datepicker, Dialog, Drawer, Menu, Popover, Toast, Tooltip }) => {
-        const bgBody = `--${prefix()}bg-body`
-        const signature = (element) => {
-          const style = getComputedStyle(element)
-          return `${style.colorScheme} ${style.getPropertyValue(bgBody).trim()}`
-        }
+      // An element's used color scheme and body background, which every
+      // overlay check compares. The background token is a `light-dark()`
+      // value until something uses it, so a hidden probe inside the element
+      // resolves it there.
+      let bgBody
+      const signature = (element) => {
+        bgBody ??= `--${prefix()}bg-body`
+        const probe = document.createElement('span')
+        probe.hidden = true
+        probe.style.backgroundColor = `var(${bgBody})`
+        element.append(probe)
+        const background = getComputedStyle(probe).backgroundColor
+        probe.remove()
+        return `${getComputedStyle(element).colorScheme} ${background}`
+      }
 
-        const visible = (element) => Boolean(element) && element.getClientRects().length > 0
+      const visible = (element) => Boolean(element) && element.getClientRects().length > 0
+      const describedTip = (trigger) => () => document.getElementById(trigger.getAttribute('aria-describedby') ?? '')
+      const calendar = () => [...document.querySelectorAll('[data-vc="calendar"]')].find(visible)
+
+      // Shows an overlay, measures it, and hides it. A component ignores
+      // hide() until it's done showing.
+      const measure = async (name, instance, element) => {
+        const shown = once(instance._element, `shown.bs.${name}`)
+        instance.show()
+        await shown
+        const actual = visible(element()) ? signature(element()) : 'not shown'
+        const hidden = once(instance._element, `hidden.bs.${name}`)
+        instance.hide()
+        await hidden
+        return actual
+      }
+
+      const checkModes = async ({ Datepicker, Dialog, Drawer, Menu, Popover, Toast, Tooltip }) => {
         const byId = (id) => document.getElementById(id)
-        const describedTip = (id) => () => document.getElementById(byId(id).getAttribute('aria-describedby') ?? '')
-        const calendar = () => [...document.querySelectorAll('[data-vc="calendar"]')].find(visible)
 
         const OVERLAYS = [
           ['menu', Menu.getOrCreateInstance(byId('overlay-menu')), () => byId('overlay-menu').nextElementSibling],
-          ['tooltip', Tooltip.getOrCreateInstance(byId('overlay-tooltip')), describedTip('overlay-tooltip')],
-          ['popover', Popover.getOrCreateInstance(byId('overlay-popover')), describedTip('overlay-popover')],
+          ['tooltip', Tooltip.getOrCreateInstance(byId('overlay-tooltip')), describedTip(byId('overlay-tooltip'))],
+          ['popover', Popover.getOrCreateInstance(byId('overlay-popover')), describedTip(byId('overlay-popover'))],
           ['dialog', Dialog.getOrCreateInstance(byId('overlay-dialog')), () => byId('overlay-dialog')],
           ['drawer', Drawer.getOrCreateInstance(byId('overlay-drawer')), () => byId('overlay-drawer')],
           ['toast', Toast.getOrCreateInstance(byId('overlay-toast'), { autohide: false }), () => byId('overlay-toast')],
@@ -359,24 +511,19 @@
           const row = body.insertRow()
           row.dataset.mode = mode
           row.innerHTML = `<th scope="row"><code>${mode}</code></th>`
-          mark(row.insertCell(), setsColorScheme(mode))
+          const schemeCell = row.insertCell()
+          schemeCell.dataset.overlay = 'color-scheme'
+          mark(schemeCell, setsColorScheme(mode))
 
           html.setAttribute('data-bs-theme', mode)
           await wait(50)
           const expected = signature(html)
 
-          // A component ignores hide() until it's done showing.
           for (const [name, instance, element] of OVERLAYS) {
             const cell = row.insertCell()
             cell.dataset.overlay = name
-            const shown = once(instance._element, `shown.bs.${name}`)
-            instance.show()
-            await shown
-            const actual = visible(element()) ? signature(element()) : 'not shown'
+            const actual = await measure(name, instance, element)
             mark(cell, actual === expected, `Expected ${expected}, got ${actual}`)
-            const hidden = once(instance._element, `hidden.bs.${name}`)
-            instance.hide()
-            await hidden
           }
         }
 
@@ -386,6 +533,216 @@
           html.setAttribute('data-bs-theme', saved)
         }
       }
+
+      // Each context nests its modes from the outside in, and sets the
+      // opposite mode on <html> while it runs. `reference` is the mode a page
+      // must be in for its select caret to be the expected one.
+      const CONTEXTS = [
+        {
+          name: 'dark-in-light',
+          label: '<code>dark</code> on a <code>light</code> page',
+          page: 'light',
+          modes: ['dark']
+        },
+        {
+          name: 'light-in-dark',
+          label: '<code>light</code> on a <code>dark</code> page',
+          page: 'dark',
+          modes: ['light']
+        },
+        {
+          name: 'three-levels',
+          label: '<code>light</code> in <code>dark</code> in <code>light</code>, on a <code>dark</code> page',
+          page: 'dark',
+          modes: ['light', 'dark', 'light']
+        },
+        {
+          name: 'sepia-in-dark',
+          label: '<code>sepia</code> on a <code>dark</code> page',
+          page: 'dark',
+          modes: ['sepia']
+        },
+        {
+          name: 'color-scheme-only',
+          label: '<code>.color-scheme-dark</code>, no <code>data-bs-theme</code>, on a <code>light</code> page',
+          page: 'light',
+          utility: 'color-scheme-dark',
+          reference: 'dark'
+        },
+        {
+          name: 'menu-in-body',
+          label: 'Menu with <code>data-bs-container="body"</code>, <code>dark</code> on a <code>light</code> page',
+          page: 'light',
+          modes: ['dark'],
+          only: ['menu'],
+          follows: 'body'
+        }
+      ]
+
+      // The stroke color of a select caret, from its data URI, or the whole
+      // background image when it has none.
+      const caret = (select) => {
+        const image = getComputedStyle(select).backgroundImage
+        return /stroke='([^']+)'/.exec(decodeURIComponent(image))?.[1] ?? image
+      }
+
+      // Builds a context's nested wrappers in `cell`, and the overlays inside
+      // the innermost one, with every id prefixed by the context's name.
+      const buildContext = (cell, { name, modes = [], utility, only }) => {
+        let inner = cell
+        for (const mode of modes) {
+          const wrapper = document.createElement('div')
+          wrapper.className = 'pg-context mt-1'
+          wrapper.dataset.bsTheme = mode
+          inner.append(wrapper)
+          inner = wrapper
+        }
+
+        if (utility) {
+          const wrapper = document.createElement('div')
+          wrapper.className = `pg-context mt-1 ${utility}`
+          inner.append(wrapper)
+          inner = wrapper
+        }
+
+        inner.dataset.nestedContext = name
+        const content = document.getElementById('nested-overlays').content.cloneNode(true)
+        if (only) {
+          for (const part of content.querySelectorAll('[data-overlay]')) {
+            if (!only.includes(part.dataset.overlay)) {
+              part.remove()
+            }
+          }
+        }
+
+        for (const element of content.querySelectorAll('[id]')) {
+          element.id = `${name}-${element.id}`
+        }
+
+        for (const element of content.querySelectorAll('[for], [aria-labelledby]')) {
+          for (const attribute of ['for', 'aria-labelledby']) {
+            if (element.hasAttribute(attribute)) {
+              element.setAttribute(attribute, `${name}-${element.getAttribute(attribute)}`)
+            }
+          }
+        }
+
+        for (const toggle of content.querySelectorAll('[data-bs-target]')) {
+          toggle.dataset.bsTarget = `#${name}-${toggle.dataset.bsTarget.slice(1)}`
+        }
+
+        inner.append(content)
+        return inner
+      }
+
+      const checkNested = async ({ Datepicker, Dialog, Drawer, Menu, Popover, Toast, Tooltip }) => {
+        const found = modes()
+        const saved = html.getAttribute('data-bs-theme')
+        const table = document.getElementById('nested-checks')
+        const columns = [...table.tHead.rows[0].cells].length
+        const body = table.tBodies[0]
+        const reference = document.getElementById('nested-reference-select')
+
+        for (const context of CONTEXTS) {
+          const row = body.insertRow()
+          row.dataset.context = context.name
+          const header = document.createElement('th')
+          header.scope = 'row'
+          header.innerHTML = context.label
+          row.append(header)
+
+          const missing = context.modes?.find((mode) => mode !== 'light' && !found.includes(mode))
+          if (missing) {
+            const cell = row.insertCell()
+            cell.colSpan = columns - 1
+            cell.innerHTML = `Skipped: these styles don't define <code>${missing}</code>. Try <a href="?config=color-modes-custom">configs/color-modes-custom</a>.`
+            continue
+          }
+
+          const inner = buildContext(header, context)
+          const part = (overlay) => inner.querySelector(`[data-overlay="${overlay}"]`)
+          const toggle = part('menu')?.querySelector('[data-bs-toggle="menu"]')
+          if (toggle && context.follows === 'body') {
+            toggle.dataset.bsContainer = 'body'
+          }
+
+          // The menu is moved while it's open, so keep it from the start.
+          const menu = toggle?.nextElementSibling
+          const OVERLAYS = [
+            ['menu', () => Menu.getOrCreateInstance(toggle), () => menu],
+            ['tooltip', () => Tooltip.getOrCreateInstance(part('tooltip')), describedTip(part('tooltip') ?? html)],
+            ['popover', () => Popover.getOrCreateInstance(part('popover')), describedTip(part('popover') ?? html)],
+            ['dialog', () => Dialog.getOrCreateInstance(part('dialog')), () => part('dialog')],
+            ['drawer', () => Drawer.getOrCreateInstance(part('drawer')), () => part('drawer')],
+            ['toast', () => Toast.getOrCreateInstance(part('toast'), { autohide: false }), () => part('toast')],
+            ['datepicker', () => Datepicker.getOrCreateInstance(part('datepicker').querySelector('input')), calendar]
+          ]
+
+          // The reference caret is the one of a page in the context's mode.
+          html.setAttribute('data-bs-theme', context.reference ?? context.modes.at(-1))
+          await wait(50)
+          const referenceCaret = caret(reference)
+
+          html.setAttribute('data-bs-theme', context.page)
+          await wait(50)
+          if (context.utility && getComputedStyle(inner).colorScheme !== 'dark') {
+            const cell = row.insertCell()
+            cell.colSpan = columns - 1
+            cell.innerHTML = `Skipped: these styles have no <code>.${context.utility}</code> utility.`
+            inner.remove()
+            continue
+          }
+
+          const target = context.follows === 'body' ? document.body : inner
+          const expected = signature(target)
+          header.insertAdjacentHTML(
+            'beforeend',
+            `<small class="d-block fg-2 mt-1">Expected <span data-expected>${expected}</span></small>`
+          )
+
+          const note = (cell, text) =>
+            cell.insertAdjacentHTML('beforeend', `<small class="d-block fg-2" data-actual>${text}</small>`)
+
+          for (const [name, create, element] of OVERLAYS) {
+            const cell = row.insertCell()
+            if (!part(name)) {
+              cell.textContent = '–'
+              continue
+            }
+
+            cell.dataset.overlay = name
+            const actual = await measure(name, create(), element)
+            mark(cell, actual === expected, `Expected ${expected}, got ${actual}`)
+            note(cell, actual)
+          }
+
+          const cell = row.insertCell()
+          const select = part('caret')?.querySelector('select')
+          if (select) {
+            cell.dataset.overlay = 'caret'
+            const actual = caret(select)
+            mark(cell, actual === referenceCaret, `Expected ${referenceCaret}, got ${actual}`)
+            note(cell, actual)
+          } else {
+            cell.textContent = '–'
+          }
+        }
+
+        if (saved === null) {
+          html.removeAttribute('data-bs-theme')
+        } else {
+          html.setAttribute('data-bs-theme', saved)
+        }
+      }
+
+      // Plain toast buttons in the contexts: toasts have no data API.
+      document.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-overlay="toast-toggle"]')
+        if (button) {
+          const toast = button.closest('[data-nested-context]').querySelector('[data-overlay="toast"]')
+          window.bootstrap.Toast.getOrCreateInstance(toast).show()
+        }
+      })
 
       // Bootstrap is on `window.bootstrap` once src/js/main.js has imported
       // it, which may come after `load`, and a config picked with ?config= is
@@ -403,6 +760,7 @@
 
         checkMixin()
         await checkModes(window.bootstrap)
+        await checkNested(window.bootstrap)
         html.dataset.colorModeChecks = 'done'
         // The visual suite waits for this to go before its screenshot. It's in
         // the markup: this script can run after `load`, too late to set it.
