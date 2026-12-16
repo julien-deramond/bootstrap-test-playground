@@ -15,6 +15,7 @@ Category: color
 - [Button](../../kitchen-sink/components-button.html), [Alert](../../kitchen-sink/components-alert.html) and [Badge](../../kitchen-sink/components-badge.html), for every theme
 - [Password strength](../../kitchen-sink/forms-password-strength.html), [Range](../../kitchen-sink/forms-range.html) and [Checkbox](../../kitchen-sink/forms-checkbox.html), which read `primary` and the other themes directly
 - [Dashboard](../../pages/dashboard.html) and [Marketing: Pricing](../../pages/marketing-pricing.html), on a full page
+- [Color scale](../../pages/colors.html), for every step of every hue and the checks on lightness, gamut and neutral grays
 
 ## Known gaps
 

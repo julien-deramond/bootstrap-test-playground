@@ -16,6 +16,7 @@ Category: typography
 
 - [Button](../../kitchen-sink/components-button.html), [Alert](../../kitchen-sink/components-alert.html) and [Badge](../../kitchen-sink/components-badge.html), for every theme
 - [Dashboard](../../pages/dashboard.html) and [Checkout](../../pages/checkout.html), on a full page
+- [Color scale](../../pages/colors.html), for every step of every hue and the checks on lightness, gamut and neutral grays
 
 ## Known gaps
 
