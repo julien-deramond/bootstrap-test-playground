@@ -4,7 +4,7 @@
 // The toolbar in src/js/toolbar.js drives it.
 //
 // Saved preferences live in localStorage. URL parameters override them for the
-// current view only, without saving: ?theme=dark&dir=rtl&primary=teal&config=name
+// current view only, without saving: ?theme=dark&dir=rtl&primary=teal&font=inter&config=name
 //
 // `css` and `js` pick where Bootstrap comes from: `src`, compiled from its Sass
 // and TypeScript (the default), or `dist`, the files the package ships
@@ -27,10 +27,10 @@
 (() => {
   const STORAGE_KEY = 'bootstrap-playground'
   const DEFAULTS = {
-    colorMode: 'auto', dir: 'ltr', primary: 'default', config: 'working', css: 'src', js: 'src'
+    colorMode: 'auto', dir: 'ltr', primary: 'default', font: 'default', config: 'working', css: 'src', js: 'src'
   }
   const URL_PARAMS = {
-    theme: 'colorMode', dir: 'dir', primary: 'primary', config: 'config', css: 'css', js: 'js'
+    theme: 'colorMode', dir: 'dir', primary: 'primary', font: 'font', config: 'config', css: 'css', js: 'js'
   }
 
   const params = new URLSearchParams(location.search)
@@ -53,6 +53,17 @@
     'focus-ring': `light-dark(color-mix(in oklch, var(--bs-${hue}-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-${hue}-500) 75%, var(--bs-bg-body)))`,
     contrast: 'var(--bs-white)'
   })
+
+  // The toolbar's Font switch: the stack set on `--bs-body-font-family`, and
+  // `fonts.css` (public/fonts/) holding the @font-face rules the web fonts need.
+  const FONTS = {
+    'system-ui': 'system-ui, sans-serif',
+    'noto-serif': '"Noto Serif", Georgia, serif',
+    inter: 'Inter, system-ui, sans-serif',
+    'roboto-condensed': '"Roboto Condensed", system-ui, sans-serif',
+    'noto-sans-arabic': '"Noto Sans Arabic", system-ui, sans-serif',
+    'noto-sans-jp': '"Noto Sans JP", system-ui, sans-serif'
+  }
 
   const read = () => {
     try {
@@ -93,6 +104,19 @@
     if (prefs.primary !== 'default') {
       for (const [key, value] of Object.entries(themeTokens(prefs.primary))) {
         html.style.setProperty(`--bs-primary-${key}`, value)
+      }
+    }
+
+    html.style.removeProperty('--bs-body-font-family')
+
+    if (prefs.font in FONTS) {
+      html.style.setProperty('--bs-body-font-family', FONTS[prefs.font])
+      if (!document.getElementById('playground-fonts')) {
+        const link = document.createElement('link')
+        link.id = 'playground-fonts'
+        link.rel = 'stylesheet'
+        link.href = `${window.playgroundBase ?? '/'}fonts/fonts.css`
+        document.head.append(link)
       }
     }
 
@@ -197,6 +221,7 @@
   window.playgroundPrefs = {
     DEFAULTS,
     URL_PARAMS,
+    FONTS,
     embedded: params.has('embed') || chromeless,
     fixed,
     frozen,
