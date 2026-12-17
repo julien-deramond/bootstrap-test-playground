@@ -50,7 +50,8 @@ export default [
       '/pages/focus.html',
       '/pages/icons.html',
       '/pages/states.html',
-      '/pages/stress-text.html'
+      '/pages/stress-text.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -72,8 +73,16 @@ export default [
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/print.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
+    issue: 183
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#008ec4 on #f6f7f8',
+    themes: ['light'],
+    pages: ['/pages/theme-matrix.html'],
     issue: 183
   },
   {
@@ -84,7 +93,8 @@ export default [
       '/kitchen-sink/components-navbar.html',
       '/pages/checkout.html',
       '/pages/focus.html',
-      '/pages/stress-narrow.html'
+      '/pages/stress-narrow.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -110,7 +120,8 @@ export default [
       '/pages/dialogs.html',
       '/pages/focus.html',
       '/pages/forms-matrix.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -131,7 +142,8 @@ export default [
       '/kitchen-sink/utilities-theme.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -150,7 +162,8 @@ export default [
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/print.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -183,7 +196,8 @@ export default [
       '/pages/icons.html',
       '/pages/js-api.html',
       '/pages/print.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -201,7 +215,8 @@ export default [
       '/kitchen-sink/utilities-link.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -217,7 +232,8 @@ export default [
       '/pages/headers.html',
       '/pages/heroes.html',
       '/pages/list-groups.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -299,6 +315,7 @@ export default [
       '/pages/states.html',
       '/pages/stress-narrow.html',
       '/pages/stress-text.html',
+      '/pages/theme-matrix.html',
       '/pages/utilities-only.html',
       '/screens/authentication.html',
       '/screens/cards.html',
@@ -327,7 +344,8 @@ export default [
     pages: [
       '/kitchen-sink/components-card.html',
       '/pages/focus.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -358,6 +376,7 @@ export default [
       '/pages/print.html',
       '/pages/states.html',
       '/pages/sticky-footer-navbar.html',
+      '/pages/theme-matrix.html',
       '/pages/utility-api.html'
     ],
     issue: 183
@@ -369,7 +388,8 @@ export default [
     pages: [
       '/kitchen-sink/components-card.html',
       '/pages/focus.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -393,6 +413,7 @@ export default [
       '/pages/focus.html',
       '/pages/js-api.html',
       '/pages/states.html',
+      '/pages/theme-matrix.html',
       '/pages/utility-api.html'
     ],
     issue: 183
@@ -409,7 +430,10 @@ export default [
     rule: 'color-contrast',
     colors: '#a87700 on #f6f7f8',
     themes: ['light'],
-    pages: ['/kitchen-sink/helpers-stretched-link.html'],
+    pages: [
+      '/kitchen-sink/helpers-stretched-link.html',
+      '/pages/theme-matrix.html'
+    ],
     issue: 183
   },
   {
@@ -498,6 +522,7 @@ export default [
       '/pages/sticky-footer-navbar.html',
       '/pages/sticky-footer.html',
       '/pages/stress-text.html',
+      '/pages/theme-matrix.html',
       '/pages/utility-api.html',
       '/screens/authentication.html',
       '/screens/forms.html',
@@ -704,7 +729,10 @@ export default [
     rule: 'color-contrast',
     colors: '#ffffff on #abb2b8',
     themes: ['dark'],
-    pages: ['/kitchen-sink/utilities-theme.html'],
+    pages: [
+      '/kitchen-sink/utilities-theme.html',
+      '/pages/theme-matrix.html'
+    ],
     issue: 276
   },
   {

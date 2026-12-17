@@ -181,6 +181,8 @@ The Sass docs offer two ways in: all of Bootstrap, or "Option B", `root` first a
 
 Its output is the dependency map. Known findings are listed in [`scripts/known-partials.mjs`](../scripts/known-partials.mjs), with their tracking issue or the reason. The audit fails on a new finding and on an entry that no longer matches. `npm run update-bootstrap`, the *Configs* workflow and the canary run it.
 
+A grep can't say whether a component looks themed. [`pages/theme-matrix.html`](../pages/theme-matrix.html) shows the same list next to what each component does in the browser, measured under every theme color (see [Theme matrix](pages.md#theme-matrix)).
+
 ## Auditing themeable components
 
 The `.theme-*` classes set generic `--theme-*` tokens, and a themeable component reads them with a fallback to its own default (`var(--theme-bg, var(--primary-base))`). The theme docs say "not every component does" without listing which. `npm run audit-themes` reads the Sass partials of `bootstrap/scss/` (or `BOOTSTRAP_PATH`) and reports each one that contains no `var(--theme-`. It leaves out the files that define things rather than style a component: the entry points and folder indexes, `_config`, `_colors`, `_theme`, `_root`, `_functions`, `mixins/`, `layout/` and `utilities/_api`.
