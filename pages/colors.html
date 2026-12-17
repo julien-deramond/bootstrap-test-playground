@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en" data-playground-busy>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Color scale</title>
+    <meta
+      name="description"
+      content="Every hue of the compiled color scale, from 025 to 975, read at runtime so custom hues, steps and $gray appear: swatches, oklch values, sRGB hex, in-gamut flag, contrast against the body in each color mode, the theme tokens that read each step, and checks for monotonic lightness and neutral grays."
+    />
+    <meta name="playground-tags" content="a11y, utilities" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <style>
+      .pg-scale {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr));
+        gap: 0.5rem;
+        padding: 0;
+        margin: 0 0 1rem;
+        list-style: none;
+      }
+
+      .pg-chip {
+        display: block;
+        height: 3rem;
+        border: 1px solid rgb(128 128 128 / 0.4);
+      }
+
+      .pg-used .pg-chip {
+        outline: 2px solid currentcolor;
+        outline-offset: 2px;
+      }
+
+      .pg-swatch {
+        display: inline-block;
+        width: 2.5rem;
+        height: 1.25rem;
+        vertical-align: middle;
+        border: 1px solid rgb(128 128 128 / 0.4);
+      }
+
+      .pg-nowrap {
+        white-space: nowrap;
+      }
+    </style>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <main class="container py-5">
+      <header class="mb-5" data-playground-chrome>
+        <p class="mb-2"><a href="/">Playground</a> / Pages</p>
+        <h1>Color scale</h1>
+        <p class="fs-lg fg-2">
+          Every hue of the compiled scale, step by step, read from the config's own tokens: a custom hue, a changed
+          <code>$gray</code> or other <code>$color-tints</code> and <code>$color-shades</code> show up without editing
+          this page.
+        </p>
+        <p class="fg-2">
+          Bootstrap derives each hue from one base color: the tints mix it with white and the shades with black, in
+          <code>$color-mix-space</code> (<code>oklch</code> by default). The page enumerates the
+          <code>--&lt;hue&gt;-&lt;step&gt;</code> tokens of the styles, resolves each one in the browser, and checks
+          that lightness only goes down from the lightest step to the darkest, and that the grays stay neutral (chroma
+          under 0.04). Steps outside the sRGB gamut, and steps a theme token reads (outlined), are listed and not
+          failures. Swatches show what this browser paints, clipped to sRGB where its color space is smaller. See
+          <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/53">#53</a>. The pairings of the
+          theme colors are on <a href="/pages/contrast.html">Contrast</a>.
+        </p>
+      </header>
+
+      <!-- The script at the end of the page fills #scale-hues once the
+           config's styles are in. Each hue is a section with its swatches and,
+           in a details element, a table of the numbers. The tables scroll
+           with a config's custom color modes and at 320px, so they can take
+           focus. -->
+      <p id="scale-summary"></p>
+      <div id="scale-hues"></div>
+    </main>
+
+    <script>
+      const html = document.documentElement
+
+      // Lightness, chroma under this is neutral; lightness steps closer than
+      // EPSILON count as equal, so rounding doesn't read as a reversal.
+      const NEUTRAL_CHROMA = 0.04
+      const EPSILON = 0.0005
+      const NEUTRAL_HUES = ['gray', 'pewter']
+
+      // Every style rule of the page's same-origin stylesheets.
+      const styleRules = () => {
+        const found = []
+        const walk = (list) => {
+          for (const rule of list) {
+            if (rule instanceof CSSStyleRule) {
+              found.push(rule)
+            }
+
+            if (rule.cssRules) {
+              walk(rule.cssRules)
+            }
+          }
+        }
+
+        for (const sheet of document.styleSheets) {
+          try {
+            walk(sheet.cssRules)
+          } catch {
+            // Cross-origin stylesheets can't be read.
+          }
+        }
+
+        return found
+      }
+
+      // Light, dark, then the config's custom `[data-bs-theme="…"]` modes.
+      const colorModes = (rules) => {
+        const found = new Set(['light', 'dark'])
+        for (const rule of rules) {
+          for (const [, mode] of rule.selectorText.matchAll(/\[data-bs-theme="?([\w-]+)"?\]/g)) {
+            found.add(mode)
+          }
+        }
+
+        return [...found]
+      }
+
+      // The custom property prefix (`bs-` here), found from the gray base
+      // token, which every config has.
+      const findPrefix = (names) => {
+        const base = names.find((name) => /^--(?:[\w-]*?)gray-500$/.test(name))
+        return base ? base.slice(2, -'gray-500'.length) : ''
+      }
+
+      // { hue: [step, …] } in stylesheet order, steps sorted as numbers. A hue
+      // is every name that has a `-500` token, the base color of the scale;
+      // its steps are the digit-only suffixes it has.
+      const enumerateScale = (rules) => {
+        const names = new Set()
+        for (const rule of rules) {
+          if (/(^|,)\s*:root\b/.test(rule.selectorText)) {
+            for (const name of rule.style) {
+              if (name.startsWith('--')) {
+                names.add(name)
+              }
+            }
+          }
+        }
+
+        const prefix = findPrefix([...names])
+        const pattern = new RegExp(`^--${prefix}([a-z][\\w-]*?)-(\\d+)$`)
+        const scale = new Map()
+        for (const name of names) {
+          const [, hue, step] = name.match(pattern) ?? []
+          if (hue) {
+            scale.set(hue, [...(scale.get(hue) ?? []), step])
+          }
+        }
+
+        for (const [hue, steps] of scale) {
+          if (!steps.includes('500')) {
+            scale.delete(hue)
+          } else {
+            steps.sort((a, b) => Number(a) - Number(b))
+          }
+        }
+
+        return { prefix, scale }
+      }
+
+      // The custom properties of :root whose value reads each scale token,
+      // like `primary-fg` for `var(--blue-600)`. Keys are `hue-step`.
+      const readers = (rules, prefix) => {
+        const found = new Map()
+        for (const rule of rules) {
+          if (!/(^|,)\s*:root\b/.test(rule.selectorText)) {
+            continue
+          }
+
+          for (const name of rule.style) {
+            if (!name.startsWith('--')) {
+              continue
+            }
+
+            const value = rule.style.getPropertyValue(name)
+            for (const [, token] of value.matchAll(new RegExp(`var\\(--${prefix}([a-z][\\w-]*?-\\d+)[,)]`, 'g'))) {
+              const list = found.get(token) ?? []
+              const label = name.slice(2 + prefix.length)
+              if (label !== token && !list.includes(label)) {
+                list.push(label)
+              }
+
+              found.set(token, list)
+            }
+          }
+        }
+
+        return found
+      }
+
+      // A CSS color as sRGB channels (0-255) and alpha (0-1), through a
+      // canvas, which takes any syntax the page's styles resolve to and clips
+      // it to sRGB. Same approach as pages/contrast.html.
+      const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+      const parse = (color) => {
+        canvas.fillStyle = '#010203'
+        canvas.fillStyle = color
+        if (canvas.fillStyle === '#010203' && !/^#010203$/i.test(color)) {
+          return null
+        }
+
+        canvas.clearRect(0, 0, 1, 1)
+        canvas.fillRect(0, 0, 1, 1)
+        const [r, g, b, a] = canvas.getImageData(0, 0, 1, 1).data
+        return [r, g, b, a / 255]
+      }
+
+      const over = (top, bottom) => [0, 1, 2].map((i) => top[i] * top[3] + bottom[i] * (1 - top[3])).concat(1)
+
+      const channel = (value) => {
+        const c = value / 255
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+      }
+
+      const luminance = ([r, g, b]) => 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+      const ratio = (fg, bg) => {
+        const [high, low] = [luminance(fg), luminance(bg)].sort((a, b) => b - a)
+        return (high + 0.05) / (low + 0.05)
+      }
+
+      const hex = (color) =>
+        `#${color
+          .slice(0, 3)
+          .map((value) => Math.round(value).toString(16).padStart(2, '0'))
+          .join('')}`
+
+      // oklab <-> linear sRGB (Björn Ottosson's matrices).
+      const oklabToLinear = ([l, a, b]) => {
+        const l3 = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3
+        const m3 = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3
+        const s3 = (l - 0.0894841775 * a - 1.291485548 * b) ** 3
+        return [
+          4.0767416621 * l3 - 3.3077115913 * m3 + 0.2309699292 * s3,
+          -1.2684380046 * l3 + 2.6097574011 * m3 - 0.3413193965 * s3,
+          -0.0041960863 * l3 - 0.7034186147 * m3 + 1.707614701 * s3
+        ]
+      }
+
+      const linearToOklab = ([r, g, b]) => {
+        const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
+        const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
+        const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
+        return [
+          0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+          1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+          0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s
+        ]
+      }
+
+      // The numbers inside a computed color: `oklch(0.6 0.24 240 / 0.5)` gives
+      // [0.6, 0.24, 240], percentages as fractions (of 1, or of 0.4 for the
+      // a, b and chroma of oklab and oklch) and `none` as 0.
+      const components = (text, scale) =>
+        text
+          .replace(/\/.*$/, '')
+          .trim()
+          .split(/\s+/)
+          .map((part, index) => {
+            if (part === 'none') {
+              return 0
+            }
+
+            if (part.endsWith('%')) {
+              return (Number.parseFloat(part) / 100) * (scale[index] ?? 1)
+            }
+
+            return Number.parseFloat(part)
+          })
+
+      // A computed color as oklab and whether it fits in sRGB, or null when
+      // the engine hands over a form this page doesn't read. oklch and oklab
+      // are what Chromium returns for a mix in oklch; the sRGB forms cover
+      // what other engines may resolve to.
+      const toOklab = (computed) => {
+        const [, kind, body] = computed.match(/^(oklch|oklab|color\(srgb|rgba?)\((.*)\)$/) ?? []
+        if (kind === 'oklch') {
+          const [l, c, h] = components(body, [1, 0.4, 360])
+          const rad = (h * Math.PI) / 180
+          return [l, c * Math.cos(rad), c * Math.sin(rad)]
+        }
+
+        if (kind === 'oklab') {
+          return components(body, [1, 0.4, 0.4])
+        }
+
+        if (kind === 'color(srgb') {
+          return linearToOklab(components(body.replace(/^srgb\s*/, ''), [1, 1, 1]).map((v) => channel(v * 255)))
+        }
+
+        if (kind) {
+          return linearToOklab(
+            body
+              .replace(/\/.*$/, '')
+              .split(/[\s,]+/)
+              .filter(Boolean)
+              .slice(0, 3)
+              .map((v) => channel(Number.parseFloat(v)))
+          )
+        }
+
+        return null
+      }
+
+      const inGamut = ([l, a, b]) => oklabToLinear([l, a, b]).every((value) => value > -0.0005 && value < 1.0005)
+
+      const fixed = (value, digits) => value.toFixed(digits)
+
+      const mark = (passed, label) => `<span class="badge ${passed ? 'badge-subtle' : 'theme-danger'}">${label}</span>`
+      const info = (label, theme = '') => `<span class="badge badge-subtle ${theme}">${label}</span>`
+
+      const run = () => {
+        const rules = styleRules()
+        const { prefix, scale } = enumerateScale(rules)
+        const readBy = readers(rules, prefix)
+        const modes = colorModes(rules)
+
+        // A probe to resolve each token to a computed color.
+        const probe = document.body.appendChild(document.createElement('span'))
+        probe.hidden = true
+        probe.dataset.playgroundChrome = ''
+
+        const steps = new Map()
+        for (const [hue, names] of scale) {
+          steps.set(
+            hue,
+            names.map((step) => {
+              probe.style.color = ''
+              probe.style.color = `var(--${prefix}${hue}-${step})`
+              const computed = getComputedStyle(probe).color
+              const oklab = toOklab(computed)
+              const clipped = parse(computed) ?? [0, 0, 0, 1]
+              const [l, a, b] = oklab ?? linearToOklab(clipped.slice(0, 3).map(channel))
+              const chroma = Math.hypot(a, b)
+              const hueAngle = chroma < 0.0005 ? 0 : (Math.atan2(b, a) * 180) / Math.PI
+              return {
+                hue,
+                step,
+                token: `--${prefix}${hue}-${step}`,
+                computed,
+                l,
+                c: chroma,
+                h: (hueAngle + 360) % 360,
+                hex: hex(clipped),
+                rgb: clipped,
+                inGamut: oklab ? inGamut(oklab) : null,
+                usedBy: readBy.get(`${hue}-${step}`) ?? [],
+                ratios: {}
+              }
+            })
+          )
+        }
+
+        probe.remove()
+
+        // Contrast of each step against the body's background, in each mode.
+        const still = document.head.appendChild(document.createElement('style'))
+        still.textContent = '*, ::before, ::after { transition: none !important; animation: none !important; }'
+        const saved = html.getAttribute('data-bs-theme')
+        for (const mode of modes) {
+          html.setAttribute('data-bs-theme', mode)
+          const body = over(
+            parse(getComputedStyle(document.body).backgroundColor) ?? [255, 255, 255, 1],
+            [255, 255, 255, 1]
+          )
+          for (const list of steps.values()) {
+            for (const entry of list) {
+              entry.ratios[mode] = Math.round(ratio(over(entry.rgb, body), body) * 100) / 100
+            }
+          }
+        }
+
+        if (saved === null) {
+          html.removeAttribute('data-bs-theme')
+        } else {
+          html.setAttribute('data-bs-theme', saved)
+        }
+
+        void getComputedStyle(html).color
+        still.remove()
+
+        // Checks, per hue.
+        const hues = [...steps].map(([hue, list]) => {
+          const reversals = list
+            .slice(1)
+            .filter((entry, index) => entry.l > list[index].l - EPSILON)
+            .map((entry) => entry.step)
+          const outside = list.filter((entry) => entry.inGamut === false).map((entry) => entry.step)
+          const maxChroma = Math.max(...list.map((entry) => entry.c))
+          return {
+            hue,
+            steps: list,
+            monotonic: reversals.length === 0,
+            reversals,
+            outside,
+            maxChroma,
+            neutral: NEUTRAL_HUES.includes(hue) ? maxChroma < NEUTRAL_CHROMA : null
+          }
+        })
+
+        const container = document.getElementById('scale-hues')
+        for (const item of hues) {
+          const section = document.createElement('section')
+          section.className = 'mb-5'
+          section.dataset.hue = item.hue
+          const tint = item.neutral === null ? '' : item.neutral ? info('Neutral') : info('Tinted')
+          section.innerHTML = `
+            <h2 class="h4" id="hue-${item.hue}"><code>${item.hue}</code></h2>
+            <p class="fg-2">
+              ${item.steps.length} steps ·
+              ${mark(item.monotonic, item.monotonic ? 'Lightness decreasing' : `Not decreasing at ${item.reversals.join(', ')}`)}
+              ${item.outside.length ? info(`${item.outside.length} outside sRGB`) : info('All in sRGB')}
+              ${tint}
+              <small>max chroma ${fixed(item.maxChroma, 3)}</small>
+            </p>
+            <ul class="pg-scale" aria-label="${item.hue} swatches"></ul>
+            <details>
+              <summary>Values of ${item.hue}</summary>
+              <div class="table-responsive" tabindex="0" role="region" aria-label="Values of ${item.hue}">
+                <table class="table table-sm align-middle">
+                  <thead>
+                    <tr>
+                      <th scope="col">Step</th>
+                      <th scope="col">Swatch</th>
+                      <th scope="col">oklch</th>
+                      <th scope="col">sRGB</th>
+                      <th scope="col">In sRGB</th>
+                      ${modes.map((mode) => `<th scope="col">On body, ${mode}</th>`).join('')}
+                      <th scope="col">Read by</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </details>`
+          const list = section.querySelector('ul')
+          const body = section.querySelector('tbody')
+          for (const entry of item.steps) {
+            const li = list.appendChild(document.createElement('li'))
+            li.className = entry.usedBy.length ? 'pg-used' : ''
+            li.innerHTML = `<span class="pg-chip" style="background-color: var(${entry.token})"></span>
+              <small class="fg-2">${entry.step}</small>`
+            const row = body.insertRow()
+            row.dataset.token = entry.token
+            row.innerHTML = `
+              <th scope="row"><code>${entry.step}</code></th>
+              <td><span class="pg-swatch" style="background-color: var(${entry.token})"></span></td>
+              <td class="pg-nowrap"><code>${fixed(entry.l, 3)} ${fixed(entry.c, 3)} ${fixed(entry.h, 0)}</code></td>
+              <td><code>${entry.hex}</code></td>
+              <td>${entry.inGamut === null ? 'Unknown' : entry.inGamut ? 'Yes' : 'No, clipped'}</td>
+              ${modes.map((mode) => `<td class="pg-nowrap">${fixed(entry.ratios[mode], 2)}:1</td>`).join('')}
+              <td>${entry.usedBy.map((name) => `<code>${name}</code>`).join(' ') || '<span>Nothing</span>'}</td>`
+          }
+
+          container.append(section)
+        }
+
+        const reversed = hues.filter((item) => !item.monotonic)
+        const outside = hues.reduce((sum, item) => sum + item.outside.length, 0)
+        const total = hues.reduce((sum, item) => sum + item.steps.length, 0)
+        const tinted = hues.filter((item) => item.neutral === false).map((item) => item.hue)
+        document.getElementById('scale-summary').innerHTML =
+          `<strong>${hues.length}</strong> hues, ${total} steps. ` +
+          (reversed.length
+            ? `Lightness not decreasing in <strong>${reversed.length}</strong>: ${reversed.map((item) => `<code>${item.hue}</code>`).join(', ')}. `
+            : 'Lightness decreasing in every hue. ') +
+          `${outside} steps outside sRGB. ` +
+          (tinted.length
+            ? `Tinted, not neutral: ${tinted.map((hue) => `<code>${hue}</code>`).join(', ')}.`
+            : 'Grays neutral.')
+
+        window.playgroundColorScale = {
+          prefix,
+          modes,
+          hues: hues.map(({ hue, steps: list, monotonic, reversals, outside: out, maxChroma, neutral }) => ({
+            hue,
+            steps: list.map(({ step, l, c, h, hex: value, inGamut: fit, usedBy, ratios }) => ({
+              step,
+              l,
+              c,
+              h,
+              hex: value,
+              inGamut: fit,
+              usedBy,
+              ratios
+            })),
+            monotonic,
+            reversals,
+            outside: out,
+            maxChroma,
+            neutral
+          }))
+        }
+      }
+
+      // Bootstrap's styles are in once `load` fires, and a config picked with
+      // ?config= once `#playground-config-pending` is gone. Timers rather than
+      // requestAnimationFrame, which stops in hidden tabs.
+      const start = () => {
+        if (document.readyState !== 'complete' || document.getElementById('playground-config-pending')) {
+          setTimeout(start, 50)
+          return
+        }
+
+        run()
+        // Tests and screenshots wait for this to go.
+        delete html.dataset.playgroundBusy
+      }
+
+      start()
+    </script>
+  </body>
+</html>

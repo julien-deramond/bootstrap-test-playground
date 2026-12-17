@@ -17,6 +17,7 @@ Category: color
 - [Card](../../kitchen-sink/components-card.html), [List group](../../kitchen-sink/components-list-group.html) and [Placeholder](../../kitchen-sink/components-placeholder.html), for `bg-1…4`
 - [Button](../../kitchen-sink/components-button.html), for the `secondary` and `inverse` themes
 - Compare with [`gray-cool`](../gray-cool/) side by side
+- [Color scale](../../pages/colors.html), for every step of every hue and the checks on lightness, gamut and neutral grays
 
 ## Known gaps
 
