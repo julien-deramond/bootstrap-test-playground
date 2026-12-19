@@ -806,17 +806,6 @@ export default [
     reason: 'brand config: it removes the `secondary` and `info` themes, so the dark hero\'s `fg-secondary` text and its `theme-info` and `theme-secondary` buttons lose their color and fall back to the page\'s dark text on the black section (see its README)'
   },
   {
-    rule: 'scrollable-region-focusable',
-    target: /\.stepper-overflow/,
-    configs: [
-      'breakpoints-custom',
-      'large-type',
-      'spacious'
-    ],
-    pages: ['/kitchen-sink/components-stepper.html'],
-    issue: 262
-  },
-  {
     rule: 'target-size',
     configs: ['compact'],
     pages: [
