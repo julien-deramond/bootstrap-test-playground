@@ -763,70 +763,6 @@ export default [
     reason: 'colors docs: `fg-4` is the faintest text tone, the one Bootstrap uses for disabled nav links, breadcrumb dividers and disabled datepicker days, which WCAG 1.4.3 exempts, so it\'s under 4.5:1 by design'
   },
   // .card-footer keeps the card text color on the theme fill (#587).
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#171a1d on #7740ff',
-    themes: ['light'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#171a1d on #e62845',
-    themes: ['light'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#f1f2f3 on #0087fe',
-    themes: ['dark'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#f1f2f3 on #00b15a',
-    themes: ['dark'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#f1f2f3 on #e62845',
-    themes: ['dark'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#f1f2f3 on #ffc900',
-    themes: ['dark'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#f1f2f3 on #00b4f8',
-    themes: ['dark'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#f1f2f3 on #f6f7f8',
-    themes: ['dark'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
   // Violations of one config only, beyond what it inherits from the default
   // config's entries (A11Y_CONFIGS=all).
   {
@@ -1518,60 +1454,6 @@ export default [
   },
   {
     rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#171a1d on #e12871',
-    themes: ['light'],
-    configs: ['brand'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#f1f2f3 on #009690',
-    themes: ['dark'],
-    configs: ['brand'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#f1f2f3 on #e12871',
-    themes: ['dark'],
-    configs: ['brand'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#000000 on #004e97',
-    themes: ['light'],
-    configs: ['high-contrast'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#000000 on #004620',
-    themes: ['light'],
-    configs: ['high-contrast'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#000000 on #080a0c',
-    themes: ['light'],
-    configs: ['high-contrast'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
     colors: '#007f8d on #f6f7f8',
     themes: ['light'],
     configs: ['hue-shift'],
@@ -1580,47 +1462,11 @@ export default [
   },
   {
     rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#171a1d on #df4600',
-    themes: ['light'],
-    configs: ['hue-shift'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#f1f2f3 on #887700',
-    themes: ['dark'],
-    configs: ['hue-shift'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
     colors: '#e7000b on #f5f5f5',
     themes: ['light'],
     configs: ['shadcn'],
     pages: ['/pages/theme-matrix.html'],
     reason: 'shadcn config: shadcn/ui\'s own neutral and destructive colors, under 4.5:1 in these pairings'
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#0a0a0a on #171717',
-    themes: ['light'],
-    configs: ['shadcn'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
-  },
-  {
-    rule: 'color-contrast',
-    target: /\.card-footer/,
-    colors: '#0a0a0a on #161616',
-    themes: ['light'],
-    configs: ['shadcn'],
-    pages: ['/pages/theme-matrix.html'],
-    issue: 587
   },
 
   // Open overlays (overlays.spec.js)
