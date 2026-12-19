@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-19T05:32:39.188Z",
+  "date": "2026-12-19T05:39:24.447Z",
   "from": "6258ed42f4e6cead9ab50631f35c8c5132552412",
-  "to": "40a2d24115c7d7acd63794a91d0abf443d4db39d",
+  "to": "023c3c530b82f61f8da007352afa0806a9f118db",
   "commits": [
     {
       "sha": "6f43e616ead04865af09f315d02614e1664508a1",
@@ -30,6 +30,14 @@
     {
       "sha": "40a2d24115c7d7acd63794a91d0abf443d4db39d",
       "subject": "Card: use the theme contrast color for .card-footer text, keep translucent caps on the card color (#43707)"
+    },
+    {
+      "sha": "d5bd28e40728695599c463fdcf0f42390fb3d881",
+      "subject": "Fix invisible unchecked switch thumb under dark themes (#43694)"
+    },
+    {
+      "sha": "023c3c530b82f61f8da007352afa0806a9f118db",
+      "subject": "Docs: name the navbar's icon-only search buttons and the shake demo's input (#43708)"
     }
   ],
   "rendering": true,
@@ -39,6 +47,27 @@
       "id": "forms",
       "page": "Menu",
       "example": "Forms",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-navbar.html",
+      "id": "example",
+      "page": "Navbar",
+      "example": "Example",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/components-navbar.html",
+      "id": "dark-navbar",
+      "page": "Navbar",
+      "example": "Dark navbar",
+      "markup": "changed"
+    },
+    {
+      "url": "/kitchen-sink/utilities-motion.html",
+      "id": "shake",
+      "page": "Motion",
+      "example": "Shake",
       "markup": "changed"
     }
   ]
