@@ -63,7 +63,7 @@ jobs:
   crawl:
     needs: scope
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -87,15 +87,35 @@ jobs:
       # parallelism can't make it flaky. Playwright's default is half the cores.
       - run: npm run test:console -- --workers=4 --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
-      - run: npm run audit-motion -- --render
-        if: ${{ !cancelled() && matrix.shard == 1 }}
-
-      - run: npm run audit-layers -- --render
-        if: ${{ !cancelled() && matrix.shard == 1 }}
-
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ failure() }}
         with:
           name: console-report-${{ matrix.shard }}
           path: tests/report/
           retention-days: 14
+
+  # The motion and layer audits ran after shard 1's crawl and pushed it past
+  # its limit. Their own job keeps every shard to its crawl.
+  audit:
+    needs: scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CONSOLE_SCOPE: ${{ needs.scope.outputs.scope }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+        timeout-minutes: 10
+
+      - run: npm run audit-motion -- --render
+
+      - run: npm run audit-layers -- --render
+        if: ${{ !cancelled() }}
