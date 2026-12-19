@@ -12,6 +12,7 @@ import {
   docsDir, SECTIONS, SNIPPETS_SOURCE, syncPage, writeSnippets
 } from './scripts/lib/kitchen-sink.mjs'
 import { collectPages, findHtmlFiles, PAGE_GROUPS } from './scripts/lib/pages.mjs'
+import knownThemes from './scripts/known-themes.mjs'
 import { themePartials } from './scripts/lib/themes.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
@@ -253,7 +254,13 @@ function playgroundData(base, distDir, bootstrap) {
       return `${imports}\nexport const categories = ${JSON.stringify(CATEGORIES)}\nexport default [${entries.join(', ')}]`
     },
     'virtual:theme-partials'() {
-      return `export default ${JSON.stringify(themePartials(bootstrapDir))}`
+      // Each partial that reads no theme token carries its scripts/known-themes.mjs
+      // entry (`reason` or `issue`), which the page shows next to its rows.
+      const partials = themePartials(bootstrapDir).map(partial => {
+        const known = knownThemes.find(({ partial: name }) => name === partial.name)
+        return known ? { ...partial, reason: known.reason, issue: known.issue } : partial
+      })
+      return `export default ${JSON.stringify(partials)}`
     }
   }
 

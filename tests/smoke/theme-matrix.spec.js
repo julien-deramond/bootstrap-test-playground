@@ -51,6 +51,16 @@ test.describe('theme matrix', () => {
     expect(byName['form-control']).toMatchObject({ themed: false, reacts: false })
   })
 
+  test('shows the reason or tracking issue of every partial that reads no theme token', async ({ page }) => {
+    const { rows } = await open(page, 'default')
+    const plain = rows.filter(row => row.themed === false)
+    expect(plain.length).toBeGreaterThan(0)
+    for (const row of plain) {
+      expect.soft(row.known, `${row.name}: ${row.partial} is in scripts/known-themes.mjs`).toBe(true)
+      await expect.soft(page.locator(`#theme-matrix tr[data-row="${row.name}"] [data-pg-known]`)).not.toHaveText('not in known-themes')
+    }
+  })
+
   test('passes every nesting case', async ({ page }) => {
     const { nesting } = await open(page, 'default')
     expect(nesting.map(({ name }) => name)).toEqual(['ancestor', 'override', 'reset', 'contrast', 'body'])
