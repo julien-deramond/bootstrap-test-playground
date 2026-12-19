@@ -1,13 +1,45 @@
 {
-  "date": "2026-12-15T20:02:44.348Z",
-  "from": "55bf75a400d63cb454ee37fcb03c44596347ba37",
-  "to": "6258ed42f4e6cead9ab50631f35c8c5132552412",
+  "date": "2026-12-19T05:32:39.188Z",
+  "from": "6258ed42f4e6cead9ab50631f35c8c5132552412",
+  "to": "40a2d24115c7d7acd63794a91d0abf443d4db39d",
   "commits": [
     {
-      "sha": "6258ed42f4e6cead9ab50631f35c8c5132552412",
-      "subject": "Fix avatar stack overlap and status position in RTL (#43676)"
+      "sha": "6f43e616ead04865af09f315d02614e1664508a1",
+      "subject": "Docs: Menu: Align checkbox label in menu component (#43595)"
+    },
+    {
+      "sha": "2d8c393c42a0c6129c86b4050fabf408f3ff22f4",
+      "subject": "Disabled List Group color lighter (#43700)"
+    },
+    {
+      "sha": "b4412a204038faa491c0c00eb4b93b5b0ab13710",
+      "subject": "Hide the header divider when table rows stack (#43677)"
+    },
+    {
+      "sha": "8b420bfb196696c7b072a3684494ddb349a9407c",
+      "subject": "Fix clipped focus ring for adorned input groups (#43668)"
+    },
+    {
+      "sha": "6c231fd660de676da6c26f7f1152d7c719a3782a",
+      "subject": "Card: let .card-row > .card-body shrink so long words wrap instead of overflowing (#43582)"
+    },
+    {
+      "sha": "546fadc1f858a0330707aab8f9a81b6f3da0cb7e",
+      "subject": "Docs: Remove the removed $font-size-root variable from Reboot (#43590)"
+    },
+    {
+      "sha": "40a2d24115c7d7acd63794a91d0abf443d4db39d",
+      "subject": "Card: use the theme contrast color for .card-footer text, keep translucent caps on the card color (#43707)"
     }
   ],
   "rendering": true,
-  "examples": []
+  "examples": [
+    {
+      "url": "/kitchen-sink/components-menu.html",
+      "id": "forms",
+      "page": "Menu",
+      "example": "Forms",
+      "markup": "changed"
+    }
+  ]
 }
