@@ -14,11 +14,11 @@
 // --all. Exits non-zero on a new finding or on a known entry that no longer
 // matches anything (the partial reads a theme token now, or is gone).
 
-import fs from 'node:fs'
 import path from 'node:path'
 import { loadEnv } from 'vite'
-import { bootstrapScssFiles, bootstrapSource } from './lib/bootstrap.mjs'
+import { bootstrapSource } from './lib/bootstrap.mjs'
 import { root } from './lib/configs.mjs'
+import { themePartials } from './lib/themes.mjs'
 import known from './known-themes.mjs'
 
 // Bugs are tracked, intended findings explained: see "Upstream issue tracking" in CLAUDE.md.
@@ -31,23 +31,10 @@ for (const entry of known) {
 const showAll = process.argv.includes('--all')
 const bootstrap = bootstrapSource(loadEnv('production', root, ''))
 const bootstrapDir = bootstrap.dir ?? path.join(root, 'node_modules/bootstrap')
-const scssDir = path.join(bootstrapDir, 'scss')
 
-// Files that define things rather than style a component, or only forward
-// others: the entry points (bootstrap.scss…), folder indexes, the config,
-// color and theme definitions, `root`, the functions, the mixins, the layout
-// partials and the utilities API.
-const SKIP = /^(bootstrap(-[\w-]+)?\.scss|(.+\/)?index\.scss|_(config|colors|theme|root|functions)\.scss|mixins\/.*|layout\/.*|utilities\/_api\.scss)$/
-
-// `_alert.scss` → alert, `forms/_check.scss` → forms/check.
-const partials = bootstrapScssFiles(bootstrapDir)
-  .map(file => path.relative(scssDir, file).split(path.sep).join('/'))
-  .filter(file => !SKIP.test(file))
-  .sort()
-  .map(file => ({ file, name: file.replace(/(^|\/)_/, '$1').replace(/\.scss$/, '') }))
-
+const partials = themePartials(bootstrapDir)
 const findings = partials
-  .filter(({ file }) => !fs.readFileSync(path.join(scssDir, file), 'utf8').includes('var(--theme-'))
+  .filter(({ themed }) => !themed)
   .map(({ file, name }) => ({ kind: 'unthemed', partial: name, detail: `scss/${file} reads no \`var(--theme-\` token` }))
 
 const matches = (entry, finding) => entry.partial === finding.partial

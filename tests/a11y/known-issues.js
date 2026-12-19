@@ -50,7 +50,8 @@ export default [
       '/pages/focus.html',
       '/pages/icons.html',
       '/pages/states.html',
-      '/pages/stress-text.html'
+      '/pages/stress-text.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -72,8 +73,16 @@ export default [
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/print.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
+    issue: 183
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#008ec4 on #f6f7f8',
+    themes: ['light'],
+    pages: ['/pages/theme-matrix.html'],
     issue: 183
   },
   {
@@ -84,7 +93,8 @@ export default [
       '/kitchen-sink/components-navbar.html',
       '/pages/checkout.html',
       '/pages/focus.html',
-      '/pages/stress-narrow.html'
+      '/pages/stress-narrow.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -110,7 +120,8 @@ export default [
       '/pages/dialogs.html',
       '/pages/focus.html',
       '/pages/forms-matrix.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -131,7 +142,8 @@ export default [
       '/kitchen-sink/utilities-theme.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -150,7 +162,8 @@ export default [
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/print.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -183,7 +196,8 @@ export default [
       '/pages/icons.html',
       '/pages/js-api.html',
       '/pages/print.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -201,7 +215,8 @@ export default [
       '/kitchen-sink/utilities-link.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -217,7 +232,8 @@ export default [
       '/pages/headers.html',
       '/pages/heroes.html',
       '/pages/list-groups.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -299,6 +315,7 @@ export default [
       '/pages/states.html',
       '/pages/stress-narrow.html',
       '/pages/stress-text.html',
+      '/pages/theme-matrix.html',
       '/pages/utilities-only.html',
       '/screens/authentication.html',
       '/screens/cards.html',
@@ -327,7 +344,8 @@ export default [
     pages: [
       '/kitchen-sink/components-card.html',
       '/pages/focus.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -358,6 +376,7 @@ export default [
       '/pages/print.html',
       '/pages/states.html',
       '/pages/sticky-footer-navbar.html',
+      '/pages/theme-matrix.html',
       '/pages/utility-api.html'
     ],
     issue: 183
@@ -369,7 +388,8 @@ export default [
     pages: [
       '/kitchen-sink/components-card.html',
       '/pages/focus.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     issue: 183
   },
@@ -393,6 +413,7 @@ export default [
       '/pages/focus.html',
       '/pages/js-api.html',
       '/pages/states.html',
+      '/pages/theme-matrix.html',
       '/pages/utility-api.html'
     ],
     issue: 183
@@ -409,7 +430,10 @@ export default [
     rule: 'color-contrast',
     colors: '#a87700 on #f6f7f8',
     themes: ['light'],
-    pages: ['/kitchen-sink/helpers-stretched-link.html'],
+    pages: [
+      '/kitchen-sink/helpers-stretched-link.html',
+      '/pages/theme-matrix.html'
+    ],
     issue: 183
   },
   {
@@ -498,6 +522,7 @@ export default [
       '/pages/sticky-footer-navbar.html',
       '/pages/sticky-footer.html',
       '/pages/stress-text.html',
+      '/pages/theme-matrix.html',
       '/pages/utility-api.html',
       '/screens/authentication.html',
       '/screens/forms.html',
@@ -704,7 +729,10 @@ export default [
     rule: 'color-contrast',
     colors: '#ffffff on #abb2b8',
     themes: ['dark'],
-    pages: ['/kitchen-sink/utilities-theme.html'],
+    pages: [
+      '/kitchen-sink/utilities-theme.html',
+      '/pages/theme-matrix.html'
+    ],
     issue: 276
   },
   {
@@ -734,6 +762,7 @@ export default [
     pages: ['/kitchen-sink/utilities-colors.html'],
     reason: 'colors docs: `fg-4` is the faintest text tone, the one Bootstrap uses for disabled nav links, breadcrumb dividers and disabled datepicker days, which WCAG 1.4.3 exempts, so it\'s under 4.5:1 by design'
   },
+  // .card-footer keeps the card text color on the theme fill (#587).
   // Violations of one config only, beyond what it inherits from the default
   // config's entries (A11Y_CONFIGS=all).
   {
@@ -851,6 +880,7 @@ export default [
       '/kitchen-sink/utilities-colors.html',
       '/pages/cheatsheet.html',
       '/pages/js-api.html',
+      '/pages/theme-matrix.html',
       '/screens/cards.html',
       '/screens/dashboard.html',
       '/screens/forms.html',
@@ -875,6 +905,7 @@ export default [
       '/pages/cheatsheet.html',
       '/pages/compositions.html',
       '/pages/icons.html',
+      '/pages/theme-matrix.html',
       '/screens/cards.html',
       '/screens/dashboard.html'
     ],
@@ -902,6 +933,7 @@ export default [
       '/pages/focus.html',
       '/pages/jumbotron.html',
       '/pages/states.html',
+      '/pages/theme-matrix.html',
       '/screens/cards.html',
       '/screens/kanban.html',
       '/screens/mail.html',
@@ -943,6 +975,7 @@ export default [
       '/kitchen-sink/utilities-colors.html',
       '/pages/cheatsheet.html',
       '/pages/js-api.html',
+      '/pages/theme-matrix.html',
       '/screens/cards.html',
       '/screens/dashboard.html',
       '/screens/forms.html',
@@ -975,6 +1008,7 @@ export default [
       '/pages/cheatsheet.html',
       '/pages/compositions.html',
       '/pages/icons.html',
+      '/pages/theme-matrix.html',
       '/screens/cards.html',
       '/screens/dashboard.html'
     ],
@@ -1002,6 +1036,7 @@ export default [
       '/pages/focus.html',
       '/pages/jumbotron.html',
       '/pages/states.html',
+      '/pages/theme-matrix.html',
       '/screens/cards.html',
       '/screens/kanban.html',
       '/screens/mail.html',
@@ -1040,7 +1075,8 @@ export default [
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/shadow-dom.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     reason: 'hue-shift config: every hue rotated 180° with the theme maps\' fixed `contrast` keys, whose WCAG ratios move with the hue (see its README)'
   },
@@ -1074,7 +1110,8 @@ export default [
       '/pages/buttons.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     reason: 'hue-shift config: every hue rotated 180° with the theme maps\' fixed `contrast` keys, whose WCAG ratios move with the hue (see its README)'
   },
@@ -1097,7 +1134,8 @@ export default [
       '/pages/buttons.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     reason: 'hue-shift config: every hue rotated 180° with the theme maps\' fixed `contrast` keys, whose WCAG ratios move with the hue (see its README)'
   },
@@ -1161,7 +1199,8 @@ export default [
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/headers.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     reason: 'mono config: one base color for every hue, with the fixed `contrast` keys under 4.5:1 on it (see its README)'
   },
@@ -1184,7 +1223,8 @@ export default [
       '/pages/cheatsheet.html',
       '/pages/focus.html',
       '/pages/headers.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     reason: 'mono config: one base color for every hue, with the fixed `contrast` keys under 4.5:1 on it (see its README)'
   },
@@ -1291,7 +1331,8 @@ export default [
       '/kitchen-sink/customize-theme.html',
       '/kitchen-sink/utilities-background.html',
       '/kitchen-sink/utilities-theme.html',
-      '/pages/shadow-dom.html'
+      '/pages/shadow-dom.html',
+      '/pages/theme-matrix.html'
     ],
     reason: 'shadcn config: shadcn/ui\'s own neutral and destructive colors, under 4.5:1 in these pairings'
   },
@@ -1305,7 +1346,8 @@ export default [
       '/kitchen-sink/components-list-group.html',
       '/pages/cheatsheet.html',
       '/pages/focus.html',
-      '/pages/states.html'
+      '/pages/states.html',
+      '/pages/theme-matrix.html'
     ],
     reason: 'shadcn config: shadcn/ui\'s own neutral and destructive colors, under 4.5:1 in these pairings'
   },
@@ -1381,6 +1423,39 @@ export default [
     configs: ['spacious'],
     pages: ['/kitchen-sink/layout-css-grid.html'],
     issue: 578
+  },
+  // pages/theme-matrix.html under the configs that change the theme colors.
+  {
+    rule: 'color-contrast',
+    colors: '#ffffff on #009690',
+    themes: ['light', 'dark'],
+    configs: ['brand'],
+    pages: ['/pages/theme-matrix.html'],
+    reason: 'brand config: its `brand` and `tertiary` themes set white `contrast` text, under 4.5:1 on their teal and pink fills (see its main.scss)'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#ffffff on #e12871',
+    themes: ['light', 'dark'],
+    configs: ['brand'],
+    pages: ['/pages/theme-matrix.html'],
+    reason: 'brand config: its `brand` and `tertiary` themes set white `contrast` text, under 4.5:1 on their teal and pink fills (see its main.scss)'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#007f8d on #f6f7f8',
+    themes: ['light'],
+    configs: ['hue-shift'],
+    pages: ['/pages/theme-matrix.html'],
+    reason: 'hue-shift config: every hue rotated 180° with the theme maps\' fixed `contrast` keys, whose WCAG ratios move with the hue (see its README)'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#e7000b on #f5f5f5',
+    themes: ['light'],
+    configs: ['shadcn'],
+    pages: ['/pages/theme-matrix.html'],
+    reason: 'shadcn config: shadcn/ui\'s own neutral and destructive colors, under 4.5:1 in these pairings'
   },
 
   // Open overlays (overlays.spec.js)
@@ -2047,7 +2122,11 @@ export default [
     colors: '#737373 on #f5f5f5',
     themes: ['light'],
     configs: ['shadcn'],
-    pages: ['/kitchen-sink/components-toasts.html', '/pages/stress-text.html'],
+    pages: [
+      '/kitchen-sink/components-toasts.html',
+      '/pages/stress-text.html',
+      '/pages/theme-matrix.html'
+    ],
     reason: 'shadcn config: shadcn/ui\'s own muted text color, under 4.5:1 on the toast header\'s background in light'
   },
   {

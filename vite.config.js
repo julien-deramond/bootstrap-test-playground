@@ -12,6 +12,7 @@ import {
   docsDir, SECTIONS, SNIPPETS_SOURCE, syncPage, writeSnippets
 } from './scripts/lib/kitchen-sink.mjs'
 import { collectPages, findHtmlFiles, PAGE_GROUPS } from './scripts/lib/pages.mjs'
+import { themePartials } from './scripts/lib/themes.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 
@@ -225,7 +226,12 @@ function configChangesData(env, bootstrap) {
 //   README.md and files), and the URLs of its compiled `main.scss` and
 //   `tokens.css` (hashed assets in builds). `categories` lists the categories
 //   in order.
-function playgroundData(base, distDir) {
+// - `virtual:theme-partials`: every component partial of the Bootstrap under
+//   test, with whether it reads a `--theme-*` token (scripts/lib/themes.mjs),
+//   for pages/theme-matrix.html. Computed here rather than committed, so a
+//   BOOTSTRAP_PATH checkout or a `--pr` build gets its own list.
+function playgroundData(base, distDir, bootstrap) {
+  const bootstrapDir = bootstrap.dir ?? path.join(root, 'node_modules/bootstrap')
   const modules = {
     'virtual:playground-pages'() {
       const { classes, tokens } = readBootstrapIndex(distDir)
@@ -245,6 +251,9 @@ function playgroundData(base, distDir) {
       const entries = configs.map(({ name, ...data }, index) =>
         `{ ...${JSON.stringify({ name, ...data, gaps: readKnownGaps(path.join(root, 'configs', name)) })}, main: main${index}, tokens: tokens${index} }`)
       return `${imports}\nexport const categories = ${JSON.stringify(CATEGORIES)}\nexport default [${entries.join(', ')}]`
+    },
+    'virtual:theme-partials'() {
+      return `export default ${JSON.stringify(themePartials(bootstrapDir))}`
     }
   }
 
@@ -277,7 +286,10 @@ function playgroundData(base, distDir) {
       server.watcher.on('unlink', refresh)
       server.watcher.on('unlinkDir', refresh)
       server.watcher.on('change', file => {
-        if (file.endsWith('README.md') && path.relative(root, file).startsWith('configs')) {
+        if (file.endsWith('.scss') && file.startsWith(path.join(bootstrapDir, 'scss'))) {
+          // A partial of a local checkout may read a theme token now.
+          invalidate()
+        } else if (file.endsWith('README.md') && path.relative(root, file).startsWith('configs')) {
           refresh(file)
         } else if (file.endsWith('.html')) {
           // A page's title, description or tags may have changed. The next
@@ -481,6 +493,6 @@ export default defineConfig(async ({ mode }) => {
       cssTarget,
       rolldownOptions: { input }
     },
-    plugins: [rejectUnreviewedImports(), inlinePrefsScript(base), issueExports(env, bootstrap), configChangesData(env, bootstrap), playgroundData(base, dist), bootstrapSourceData(env, bootstrap), keepStyleMarkers(), ...(base === '/' ? [] : [prefixRootUrls(base)])]
+    plugins: [rejectUnreviewedImports(), inlinePrefsScript(base), issueExports(env, bootstrap), configChangesData(env, bootstrap), playgroundData(base, dist, bootstrap), bootstrapSourceData(env, bootstrap), keepStyleMarkers(), ...(base === '/' ? [] : [prefixRootUrls(base)])]
   }
 })
