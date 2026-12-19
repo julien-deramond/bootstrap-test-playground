@@ -233,6 +233,18 @@ const PROPERTIES = [
 const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]'
 
 const code = text => `<code>${text}</code>`
+const escapeHtml = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+// Why a partial reads no theme token, from scripts/known-themes.mjs: the
+// reason when intended (its backticks become <code>), or the tracking issue.
+function knownNote(partial) {
+  if (partial.issue) {
+    return `<a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/${partial.issue}">tracked in #${partial.issue}</a>`
+  }
+
+  return partial.reason ? `intended: ${escapeHtml(partial.reason).replace(/`([^`]+)`/g, '<code>$1</code>')}` : ''
+}
+
 const badge = (passed, label) => `<span class="badge ${passed ? 'badge-subtle theme-success' : 'theme-danger'}">${label}</span>`
 
 // The measured elements of a cell's markup.
@@ -341,7 +353,7 @@ const buildMatrix = themes => {
     rowHeader(tr, code(row.name))
     const partial = partials.find(({ name }) => name === row.partial)
     tr.insertCell().innerHTML = partial ?
-      `${code(`_${partial.file.split('/').pop().replace(/^_/, '')}`)}<br><small class="fg-2">${partial.themed ? 'reads theme tokens' : 'reads none'}</small>` :
+      `${code(`_${partial.file.split('/').pop().replace(/^_/, '')}`)}<br><small class="fg-2">${partial.themed ? 'reads theme tokens' : `reads none<br><span data-pg-known>${knownNote(partial) || 'not in known-themes'}</span>`}</small>` :
       `${code(row.partial)}<br><small class="fg-2">partial not found</small>`
     const verdict = tr.insertCell()
     const none = fill(tr.insertCell(), row.markup, [''])
@@ -468,6 +480,7 @@ const run = () => {
       name: row.name,
       partial: row.partial,
       themed: partial?.themed ?? null,
+      known: partial?.themed === false ? Boolean(partial.reason || partial.issue) : null,
       reacts,
       reacting,
       same,
