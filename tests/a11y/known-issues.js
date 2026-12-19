@@ -719,18 +719,6 @@ export default [
     issue: 573
   },
   {
-    rule: 'button-name',
-    target: /\[role="search"\] > \.btn-solid\.theme-secondary\[type="submit"\]$/,
-    pages: ['/kitchen-sink/components-navbar.html'],
-    issue: 575
-  },
-  {
-    rule: 'label',
-    target: /^#motionShakeDemo$/,
-    pages: ['/kitchen-sink/utilities-motion.html'],
-    issue: 575
-  },
-  {
     rule: 'color-contrast',
     target: /\.(fg-opacity|link)-[1-9]0\b/,
     pages: [
