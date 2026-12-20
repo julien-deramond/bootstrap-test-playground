@@ -11,15 +11,18 @@
 
 /*
  * `blue`: the docs' example, copied as is from `site/src/scss/_content.scss`
- * (`custom-color-mode`), with its nesting written out. It doesn't set
- * `color-scheme`, so every token it doesn't override still follows the
- * system, and it sets two button tokens that nothing reads.
+ * (`custom-color-mode`), with its nesting written out. It sets
+ * `color-scheme: dark`, so the `light-dark()` tokens it doesn't override
+ * resolve to their dark value whatever the system prefers, and deepens
+ * shadows with `--bs-shadow-strength`.
  */
 [data-bs-theme="blue"] {
   --bs-fg-body: var(--bs-white);
   --bs-bg-body: var(--bs-blue-500);
   --bs-bg-3: var(--bs-blue-600);
   --bs-hr-border-color: var(--bs-blue-400);
+  --bs-shadow-strength: 2.4;
+  color-scheme: dark;
 }
 
 [data-bs-theme="blue"] .menu {
@@ -35,8 +38,6 @@
   --bs-btn-hover-border-color: color-mix(in lab, var(--bs-fg-body) 25%, transparent);
   --bs-btn-active-bg: color-mix(in lab, color-mix(in lab, var(--bs-gray-600), var(--bs-blue-400)), var(--bs-black) 10%);
   --bs-btn-active-border-color: color-mix(in lab, var(--bs-fg-body), transparent);
-  --bs-btn-focus-border-color: color-mix(in lab, var(--bs-fg-body), transparent);
-  --bs-btn-focus-box-shadow: 0 0 0 .25rem rgb(255 255 255 / .2);
 }
 
 /*

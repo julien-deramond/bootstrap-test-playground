@@ -34,11 +34,6 @@ export default [
     rows: ['light-in-dark', 'three-levels', 'sepia-in-dark', 'color-scheme-only'],
     issue: 180
   },
-  // The config copies the docs' `blue` mode from before its fix, which added
-  // `color-scheme: dark`: the config needs a refresh, then this entry goes.
-  {
-    scenario: 'color-modes', table: 'mode-checks', overlay: 'color-scheme', rows: ['blue'], configs: ['color-modes-custom'], issue: 202
-  },
   {
     walkthrough: 'combobox', step: 'Space picks an option, closes the list and focuses the toggle', issue: 509
   },
