@@ -170,6 +170,8 @@ A step that fails because of an open upstream bug goes in [`tests/smoke/known-is
 npm run test:smoke -- -g "playground keyboard"
 ```
 
+[`token-inspector.spec.js`](../tests/smoke/token-inspector.spec.js) checks the toolbar's token inspector on the kitchen sink's buttons: the chain of `--bs-btn-padding-x` down to `:root` with each link's selector and layer, the link to the token reference, the `.btn-sm` rebinding winning on source order, the used color, the state groups, <kbd>Enter</kbd> and <kbd>Esc</kbd>, and a switch to `prefix-x` and to *Dist* without a reload. The pure parts of its rule walker (specificity, state stripping, `var()` parsing, cascade order) have unit tests in `scripts/__tests__/token-rules.test.mjs`.
+
 ## Accessibility scan
 
 [`tests/a11y/`](../tests/a11y/a11y.spec.js) runs [axe-core](https://github.com/dequelabs/axe-core) on every page with Bootstrap's default config ([`configs/default/`](../configs/default/)), or with every config, in light and dark, with the WCAG 2.0, 2.1 and 2.2 A and AA rules. It fails on any violation, like text under 4.5:1, a control without a name or a target under 24×24px. It then runs axe's `best-practice` rules (headings, landmarks, `tabindex`, empty table headers…) on every page, as a test of its own, `<page> best practices`, so a failure there is never mistaken for a WCAG one (see below).
@@ -238,7 +240,7 @@ npm run test:a11y -- -g reflow
 npm run test:a11y -- -g "reflow light-default /kitchen-sink/components-alert"
 ```
 
-The playground's own UI can mislead a tester too: a toolbar that fails contrast or a switcher without names looks like Bootstrap's doing. [`playground-ui.spec.js`](../tests/a11y/playground-ui.spec.js) runs axe on the home, compare, matrix and sizes pages, whole but for the pages they frame. Then it loads a kitchen sink page with the toolbar and scans the toolbar alone: its pill, its first-visit hint, its settings panel open, the tab order overlay, and the page switcher open. It runs with the default config, in light and dark, as `playground ui <theme> › …`. axe reads open shadow roots, where the toolbar, the switcher and the overlay render. Every violation there is the playground's to fix: none goes in `known-issues.js`. Where a Bootstrap bug shows in the playground's own pages, like the light mode link color, the fix is a workaround listed in [Known workarounds](known-workarounds.md):
+The playground's own UI can mislead a tester too: a toolbar that fails contrast or a switcher without names looks like Bootstrap's doing. [`playground-ui.spec.js`](../tests/a11y/playground-ui.spec.js) runs axe on the home, compare, matrix and sizes pages, whole but for the pages they frame. Then it loads a kitchen sink page with the toolbar and scans the toolbar alone: its pill, its first-visit hint, its settings panel open, the tab order overlay, the token inspector's panel, and the page switcher open. It runs with the default config, in light and dark, as `playground ui <theme> › …`. axe reads open shadow roots, where the toolbar, the switcher and the overlay render. Every violation there is the playground's to fix: none goes in `known-issues.js`. Where a Bootstrap bug shows in the playground's own pages, like the light mode link color, the fix is a workaround listed in [Known workarounds](known-workarounds.md):
 
 ```sh
 npm run test:a11y -- -g "playground ui"
