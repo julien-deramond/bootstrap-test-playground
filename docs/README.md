@@ -5,7 +5,7 @@ How the playground works, tool by tool. The [README](../README.md) has the overv
 | Page | What it covers |
 | --- | --- |
 | [Customizing](customizing.md) | The working copy (`src/styles/`), where overrides go, and saved configs |
-| [Pages and tools](pages.md) | The folder layout, page search, starter and real screens, the kitchen sink, issue reproductions, the toolbar and its URL flags, the compare and matrix views, deployment |
+| [Pages and tools](pages.md) | The folder layout, page search, the token reference, starter and real screens, the kitchen sink, issue reproductions, the toolbar and its URL flags, the compare and matrix views, deployment |
 | [Bootstrap versions and updates](bootstrap.md) | Updating Bootstrap, what the last update changed, comparing two commits, the nightly canary, testing a local checkout, source or dist |
 | [Test suites](testing.md) | Visual regression, console crawl, interaction smoke tests, accessibility scan, browser engines, and how CI runs them |
 | [Known workarounds](known-workarounds.md) | Where the playground's own code steps around an upstream bug, with the tracking issue of each and when it can go |

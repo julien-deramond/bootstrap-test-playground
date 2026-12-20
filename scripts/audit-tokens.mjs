@@ -25,14 +25,13 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { loadEnv } from 'vite'
-import { DEFAULT_PREFIX, readPrefix } from '../postcss.config.js'
-import { bootstrapScssFiles, bootstrapSource } from './lib/bootstrap.mjs'
-import { compileConfig, processCss } from './lib/compile.mjs'
+import { bootstrapSource } from './lib/bootstrap.mjs'
 import { root, styleFolders } from './lib/configs.mjs'
-import known from './known-tokens.mjs'
 import { renderTokens } from './lib/render-tokens.mjs'
+import { GLOBAL_SELECTOR, KINDS, matchesKnown } from './lib/token-audit.mjs'
+import { tokenSources } from './lib/token-sources.mjs'
+import known from './known-tokens.mjs'
 
 // Bugs are tracked, intended findings explained: see "Upstream issue tracking" in CLAUDE.md.
 for (const entry of known) {
@@ -52,120 +51,10 @@ for (const folder of targets) {
 
 const bootstrap = bootstrapSource(loadEnv('production', root, ''))
 const bootstrapDir = bootstrap.dir ?? path.join(root, 'node_modules/bootstrap')
-const quiet = { warn() {}, debug() {} }
 
-const KINDS = {
-  undefined: 'Read without a fallback, never defined',
-  hook: 'Read with a fallback, never defined',
-  unused: 'Defined, never read',
-  foreign: 'Defined on a component, read on an unrelated selector'
-}
-
-const unprefix = name => name.replace(/^--bs-/, '--')
-
-// A config can compile with another prefix (configs/prefix-x/): strip that one.
-const unprefixWith = prefix => name => (prefix && name.startsWith(`--${prefix}`) ? `--${name.slice(prefix.length + 2)}` : name)
-
-// `node_modules/bootstrap/scss/_chip.scss:42` → `bootstrap/scss/_chip.scss:42`
-function where(node) {
-  const { start, input } = node.source ?? {}
-  if (!start) {
-    return ''
-  }
-
-  const origin = input.map ? input.origin(start.line, start.column) : { file: input.file, line: start.line }
-  if (!origin?.file) {
-    return ''
-  }
-
-  const file = origin.file.startsWith('file:') ? fileURLToPath(origin.file) : origin.file
-  const shown = file.startsWith(bootstrapDir + path.sep) ? `bootstrap/${path.relative(bootstrapDir, file)}` : path.relative(root, file)
-  return `${shown}:${origin.line}`
-}
-
-// Token maps are written out by one mixin, so a definition's source map points
-// to `mixins/_tokens.scss`. Point to the map entry (`--chip-bg: …,`) instead.
-const declarations = new Map()
-const configFiles = folders.flatMap(dir => fs.readdirSync(dir, { withFileTypes: true, recursive: true })
-  .filter(entry => entry.isFile() && /\.(scss|css)$/.test(entry.name))
-  .map(entry => path.join(entry.parentPath, entry.name)))
-for (const file of [...bootstrapScssFiles(bootstrapDir), ...configFiles]) {
-  for (const [index, line] of fs.readFileSync(file, 'utf8').split('\n').entries()) {
-    const name = line.match(/^\s*(--[\w-]+)\s*:/)?.[1]
-    if (name && !declarations.has(unprefix(name))) {
-      declarations.set(unprefix(name), where({ source: { start: { line: index + 1 }, input: { file } } }))
-    }
-  }
-}
-
-const definedAt = (token, node) => {
-  const at = where(node)
-  return at.includes('/mixins/') ? declarations.get(token) ?? at : at
-}
-
-// The selector a declaration applies to, or the at-rule it sits in.
-const selectorOf = node => (node.parent?.type === 'rule' ? node.parent.selector.replace(/\s+/g, ' ') : (node.parent?.type === 'atrule' ? `@${node.parent.name} ${node.parent.params}` : ''))
-
-// Selectors that make a token global: `:root`, `:host`, color modes and theme
-// helpers, which exist to set tokens for whatever sits inside them.
-const GLOBAL_SELECTOR = /:root|:host|\[data-bs-theme|\.theme-|^html|^body|^\*|@property/
-
-// Class families: `.accordion-sm` and `.accordion-header` are both `accordion`,
-// `.md\:table-stacked` and `.\32 xl\:table-stacked` are `table`.
-const familiesOf = selector => [...selector.replace(/\\[\da-f]{1,6} ?/gi, '0').replace(/\\:/g, '|').matchAll(/\.([\w|-]+)/g)]
-  .map(match => match[1].replace(/^.*\|/, '').split('-')[0])
-
-function analyze(roots, unprefix) {
-  const defined = new Map()
-  const reads = new Map()
-  const add = (map, name, entry) => map.set(name, [...(map.get(name) ?? []), entry])
-
-  for (const root of roots) {
-    root.walkAtRules('property', rule => add(defined, unprefix(rule.params.trim()), { selector: '@property', where: where(rule) }))
-    root.walkDecls(decl => {
-      if (decl.prop.startsWith('--')) {
-        add(defined, unprefix(decl.prop), { selector: selectorOf(decl), where: definedAt(unprefix(decl.prop), decl) })
-      }
-
-      // `var(--a, var(--b))`: --a has a fallback, --b doesn't.
-      for (const [, name, comma] of decl.value.matchAll(/var\(\s*(--[\w-]+)\s*(,)?/g)) {
-        add(reads, unprefix(name), { fallback: Boolean(comma), selector: selectorOf(decl), where: where(decl) })
-      }
-    })
-  }
-
-  const findings = []
-  for (const [token, list] of reads) {
-    if (!defined.has(token)) {
-      const kind = list.some(read => !read.fallback) ? 'undefined' : 'hook'
-      findings.push({ kind, token, places: list.filter(read => kind === 'hook' || !read.fallback) })
-    }
-  }
-
-  for (const [token, list] of defined) {
-    if (!reads.has(token)) {
-      findings.push({ kind: 'unused', token, places: list })
-      continue
-    }
-
-    if (list.some(definition => GLOBAL_SELECTOR.test(definition.selector))) {
-      continue
-    }
-
-    const families = new Set(list.flatMap(definition => familiesOf(definition.selector)))
-    const foreign = reads.get(token).filter(read => {
-      const readFamilies = familiesOf(read.selector)
-      return readFamilies.length && readFamilies.every(family => !families.has(family))
-    })
-    if (foreign.length) {
-      findings.push({
-        kind: 'foreign', token, places: foreign, definedOn: [...new Set(list.map(definition => definition.selector))]
-      })
-    }
-  }
-
-  return { findings: findings.sort((a, b) => a.token.localeCompare(b.token)), defined, reads }
-}
+// The records and the analysis are shared with pages/tokens.html: see
+// scripts/lib/token-audit.mjs and scripts/lib/token-sources.mjs.
+const { audit } = tokenSources({ bootstrapDir, folders })
 
 // The config a reproduction's style files were copied from, which new-issue
 // and import-issue record in its page: `<meta name="playground-config"
@@ -182,20 +71,6 @@ function sourceConfig(folder) {
 // (`new-issue pg-173 -- --config no-shadows`), so the entries of that config
 // apply to it without naming it.
 const namesOf = folder => [path.basename(folder), sourceConfig(folder)].filter(Boolean)
-const matches = (entry, finding, names) => entry.kind === finding.kind &&
-  (!entry.configs || entry.configs.some(name => names.includes(name))) &&
-  (entry.tokens?.includes(finding.token) || entry.pattern?.test(finding.token))
-
-async function audit(folder) {
-  const { root: main } = await compileConfig(path.join(folder, 'main.scss'), { bootstrapDir, logger: quiet, sourceMap: true })
-  const tokensFile = path.join(folder, 'tokens.css')
-  const roots = [main]
-  if (fs.existsSync(tokensFile)) {
-    roots.push((await processCss(fs.readFileSync(tokensFile, 'utf8'), tokensFile)).root)
-  }
-
-  return analyze(roots, unprefixWith(readPrefix(fs.readFileSync(path.join(folder, 'main.scss'), 'utf8')) ?? DEFAULT_PREFIX))
-}
 
 function printFinding({ token, places, definedOn }, reason) {
   console.log(`    ${token}${reason ? `  (${reason})` : ''}`)
@@ -230,7 +105,7 @@ for (const folder of folders) {
   const name = path.relative(root, folder)
   const { findings } = await audit(folder)
   const names = namesOf(folder)
-  const entryOf = finding => known.find(entry => matches(entry, finding, names))
+  const entryOf = finding => known.find(entry => matchesKnown(entry, finding, names))
   for (const finding of findings) {
     const entry = entryOf(finding)
     if (entry) {

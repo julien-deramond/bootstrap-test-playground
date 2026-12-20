@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-playground-busy>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Token reference</title>
+    <meta
+      name="description"
+      content="Token reference: every custom property of the loaded config, global, component, helper and utility tokens, with the selectors and cascade layers that declare it, its default value, the selectors that read it, its live value in light, dark and the config's custom color modes, and the audit's flags (undefined, hook, unread, foreign) with their tracking issue or reason. Filters by scope, read status and component, kept in the URL."
+    />
+    <meta name="playground-tags" content="tokens, components, utilities" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <style>
+      .pg-tokens th,
+      .pg-tokens td {
+        vertical-align: top;
+      }
+
+      .pg-tokens code {
+        overflow-wrap: anywhere;
+      }
+
+      .pg-tokens {
+        table-layout: fixed;
+      }
+
+      .pg-tokens th[scope='row'] code {
+        overflow-wrap: normal;
+        word-break: break-all;
+      }
+
+      .pg-tokens summary {
+        cursor: pointer;
+      }
+
+      .pg-tokens ul {
+        padding-inline-start: 1rem;
+        margin-block: 0.25rem 0;
+      }
+
+      .pg-tokens .pg-active {
+        background-color: var(--bs-bg-2);
+      }
+
+      .pg-swatch {
+        display: inline-block;
+        inline-size: 1rem;
+        block-size: 1rem;
+        margin-inline-end: 0.25rem;
+        vertical-align: -0.125rem;
+        border: 1px solid rgb(128 128 128 / 0.6);
+        border-radius: 0.25rem;
+      }
+
+      .pg-tokens tr:target > *,
+      .pg-tokens tr.pg-target > * {
+        background-color: var(--bs-bg-3);
+      }
+    </style>
+    <script type="module" src="/src/js/main.js"></script>
+    <script type="module" src="/pages/tokens.js"></script>
+  </head>
+  <body>
+    <main class="container-fluid py-5 px-4">
+      <header class="mb-4" data-playground-chrome>
+        <p class="mb-2"><a href="/">Playground</a> / Pages</p>
+        <h1>Token reference</h1>
+        <p class="fs-lg fg-2">
+          Every custom property of the current config: where it's declared, what reads it, and what it resolves to in
+          each color mode.
+        </p>
+        <p class="fg-2">
+          The rows come from the stylesheets the page loaded, so they follow the toolbar's config, the working copy and
+          <code>?css=dist</code> without a reload. The default value and the Sass locations come from
+          <code>configs/default</code>, compiled like <code>npm run audit-tokens</code> does, and the flags are that
+          audit's, with their tracking issue or reason from <code>scripts/known-tokens.mjs</code>. Color tokens are
+          resolved in a probe element inside each color mode and shown with a swatch; other tokens show their computed
+          value. A component token is measured on an element its selector matches; one declared only on a contextual
+          selector (a state, a combinator) shows its declared value. Link to a row with its name:
+          <code>#btn-padding-x</code>. See
+          <a href="https://github.com/julien-deramond/bootstrap-test-playground/issues/48">#48</a>.
+        </p>
+      </header>
+
+      <!-- pages/tokens.js fills everything below once the config's styles are
+           in, then removes data-playground-busy from <html>. Its results are
+           on window.playgroundTokens for the smoke test
+           (tests/smoke/tokens.spec.js). Groups render their table when they
+           open, so the page stays light. -->
+      <form class="row g-3 align-items-end mb-4" id="tokens-filters" role="search" aria-label="Filter tokens">
+        <div class="md:col-4">
+          <label class="form-label" for="tokens-q">Name or value</label>
+          <input class="form-control" type="search" id="tokens-q" name="q" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="sm:col-4 md:col-2">
+          <label class="form-label" for="tokens-scope">Scope</label>
+          <select class="form-control" id="tokens-scope" name="scope">
+            <option value="">All</option>
+            <option value="global">Global</option>
+            <option value="component">Component</option>
+            <option value="helper">Helper or utility</option>
+          </select>
+        </div>
+        <div class="sm:col-4 md:col-2">
+          <label class="form-label" for="tokens-status">Read status</label>
+          <select class="form-control" id="tokens-status" name="status">
+            <option value="">All</option>
+            <option value="read">Read</option>
+            <option value="unread">Unread</option>
+            <option value="undefined">Undefined</option>
+            <option value="hook">Hook</option>
+            <option value="foreign">Foreign</option>
+            <option value="new">Flagged, not known</option>
+          </select>
+        </div>
+        <div class="sm:col-4 md:col-2">
+          <label class="form-label" for="tokens-component">Component</label>
+          <select class="form-control" id="tokens-component" name="component">
+            <option value="">All</option>
+          </select>
+        </div>
+        <div class="md:col-2">
+          <button class="btn-outline theme-secondary" type="reset" id="tokens-reset">Clear filters</button>
+        </div>
+      </form>
+
+      <p id="tokens-summary" aria-live="polite"></p>
+      <p id="tokens-modes" class="fg-2"></p>
+
+      <div id="tokens-groups"></div>
+
+      <section class="mt-5" id="tokens-absent-section" aria-labelledby="tokens-absent-title" hidden>
+        <h2 class="h4" id="tokens-absent-title">In default, not in this config</h2>
+        <p id="tokens-absent"></p>
+      </section>
+    </main>
+  </body>
+</html>
