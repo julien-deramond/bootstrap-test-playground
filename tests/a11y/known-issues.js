@@ -657,7 +657,7 @@ export default [
   },
   {
     rule: 'aria-allowed-attr',
-    target: /^#(overlay-datepicker|datepicker\w+|birthday)$/,
+    target: /^#(overlay-datepicker|[\w-]+-datepicker|datepicker\w+|birthday)$/,
     pages: [
       '/kitchen-sink/forms-datepicker.html',
       '/pages/color-modes.html',
@@ -1632,6 +1632,12 @@ export default [
   },
   {
     rule: 'keyboard-trap',
+    target: /\.vc-/,
+    pages: ['/pages/color-modes.html'],
+    reason: 'not a trap: the page has an input datepicker that opens on focus in the overlays row and in each nested color mode context, and each popup puts its five controls after its input in the Tab order, so Tab still leaves the page'
+  },
+  {
+    rule: 'keyboard-trap',
     target: /^#m-|\.vc-/,
     pages: ['/pages/forms-matrix.html'],
     reason: 'not a trap: every input datepicker that opens on focus puts its popup\'s controls after the input in the Tab order, so the matrix\'s datepicker cells add stops, and Tab still leaves the page'
@@ -1912,9 +1918,15 @@ export default [
   },
   {
     rule: 'reflow',
-    target: /^#(mixin-checks|mode-checks) table\.table/,
+    target: /^#(mixin-checks|mode-checks|nested-checks) table\.table/,
     pages: ['/pages/color-modes.html'],
     reason: 'two-dimensional content: the check tables, which WCAG 1.4.10 lets scroll both ways'
+  },
+  {
+    rule: 'resize-text',
+    target: /^#nested-checks table\.table/,
+    pages: ['/pages/color-modes.html'],
+    reason: 'two-dimensional content: the nested color modes table, one column per overlay, which WCAG 1.4.10 lets scroll both ways'
   },
   {
     rule: 'reflow',
