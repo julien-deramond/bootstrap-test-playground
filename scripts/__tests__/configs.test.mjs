@@ -116,3 +116,50 @@ describe('updateConfigsReadme', () => {
     assert.equal(fs.readFileSync(path.join(tree, 'configs/README.md'), 'utf8'), written)
   })
 })
+
+describe('saveConfig', () => {
+  test('copies another config and appends the token edits to its tokens.css', () => {
+    write('configs/base/main.scss', '@use "bootstrap/scss/bootstrap" with ($enable-shadows: false);\n')
+    write('configs/base/tokens.css', ':root { --radius-5: 1rem; }\n')
+    const result = configs.saveConfig({
+      name: 'edited', from: 'base', tokensCss: ':root {\n  --radius-5: 0;\n}\n', category: 'shape'
+    })
+    assert.equal(result.isNew, true)
+    assert.match(fs.readFileSync(path.join(tree, 'configs/edited/main.scss'), 'utf8'), /enable-shadows: false/)
+    assert.equal(fs.readFileSync(path.join(tree, 'configs/edited/tokens.css'), 'utf8'), ':root { --radius-5: 1rem; }\n\n:root {\n  --radius-5: 0;\n}\n')
+    assert.equal(configs.readCategory(path.join(tree, 'configs/edited')), 'shape')
+    assert.match(fs.readFileSync(path.join(tree, 'configs/README.md'), 'utf8'), /\[`edited`\]/)
+  })
+
+  test('refuses a bad name, default, an unknown category or base, and an existing config without force', () => {
+    assert.throws(() => configs.saveConfig({ name: 'Bad_Name' }), /Invalid name/)
+    assert.throws(() => configs.saveConfig({ name: '../x' }), /Invalid name/)
+    assert.throws(() => configs.saveConfig({ name: 'default' }), /stays pristine/)
+    assert.throws(() => configs.saveConfig({ name: 'x', category: 'nope' }), /Unknown category/)
+    assert.throws(() => configs.saveConfig({ name: 'x', from: '../src' }), /Unknown config/)
+    assert.throws(() => configs.saveConfig({ name: 'x', from: 'missing' }), /Unknown config/)
+    configs.saveConfig({ name: 'twice' })
+    assert.throws(() => configs.saveConfig({ name: 'twice' }), /already exists/)
+    assert.equal(configs.saveConfig({ name: 'twice', force: true, description: 'Second' }).isNew, false)
+    assert.equal(configs.readDescription(path.join(tree, 'configs/twice')), 'Second')
+  })
+})
+
+describe('refuseSaveRequest', () => {
+  const ok = {
+    method: 'POST', contentType: 'application/json', origin: 'http://localhost:5173', host: 'localhost:5173'
+  }
+
+  test('accepts a JSON POST from the server\'s own origin', () => {
+    assert.equal(configs.refuseSaveRequest(ok), '')
+    assert.equal(configs.refuseSaveRequest({ ...ok, contentType: 'application/json; charset=utf-8' }), '')
+  })
+
+  test('refuses another method, a form body and another or no origin', () => {
+    assert.match(configs.refuseSaveRequest({ ...ok, method: 'GET' }), /POST/)
+    assert.match(configs.refuseSaveRequest({ ...ok, contentType: 'text/plain' }), /application\/json/)
+    assert.match(configs.refuseSaveRequest({ ...ok, origin: 'http://localhost:3000' }), /own pages/)
+    assert.match(configs.refuseSaveRequest({ ...ok, origin: 'null' }), /own pages/)
+    assert.match(configs.refuseSaveRequest({ ...ok, origin: '' }), /own pages/)
+  })
+})

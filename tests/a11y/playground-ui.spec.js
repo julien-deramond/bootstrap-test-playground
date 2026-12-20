@@ -8,8 +8,8 @@
 // - the home page and the compare view, whole;
 // - on a kitchen sink page, the toolbar alone: its pill, its first-visit hint,
 //   its settings panel open, with a config's "What it changes" list open too,
-//   the tab order overlay, the token inspector's panel, and the page switcher
-//   open.
+//   the tab order overlay, the token inspector's panel, the page switcher
+//   open, and the token editor open with its first group and one edited token.
 //
 // axe pierces open shadow roots, so `include('#playground-toolbar')` reaches
 // the toolbar's markup. A violation here is the playground's to fix: none of
@@ -66,6 +66,13 @@ const STATES = {
   async palette(page) {
     await toolbar(page).locator('.search').click()
     await expect(page.locator('#playground-palette dialog')).toHaveAttribute('open', '')
+  },
+  async 'token editor'(page) {
+    await page.keyboard.press('Alt+Shift+KeyE')
+    const editor = page.locator('#playground-token-editor dialog')
+    await expect(editor).toHaveAttribute('open', '')
+    await editor.locator('details[data-group="body"] > summary').click()
+    await editor.locator('[data-token="body-font-size"] [data-part="raw"]').fill('1.125rem')
   }
 }
 
@@ -74,7 +81,8 @@ const STATES = {
 const SCOPES = {
   'tab order': ['#playground-toolbar', '#playground-tab-order'],
   'token inspector': ['#playground-toolbar', '#playground-token-inspector'],
-  palette: ['#playground-toolbar', '#playground-palette']
+  palette: ['#playground-toolbar', '#playground-palette'],
+  'token editor': ['#playground-toolbar', '#playground-token-editor']
 }
 
 // The compare and matrix views frame the pages under test, which the page

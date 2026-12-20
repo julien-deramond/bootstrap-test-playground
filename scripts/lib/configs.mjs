@@ -223,6 +223,97 @@ export function updateConfigsReadme({ check = false } = {}) {
   return next !== current
 }
 
+// Saves a config: copies the style files of `from` (`working` for src/styles/,
+// or a config's name) into configs/<name>/, appends `tokensCss` to its
+// tokens.css, starts its README.md from scripts/templates/config/ or swaps the
+// description and category of the existing one, and updates the configs table.
+// Shared by `npm run save-config` and the token editor's dev-only endpoint
+// (vite.config.js). Throws on a bad name, `default`, an unknown category or
+// base, and an existing config without `force`.
+export function saveConfig({
+  name, from = 'working', tokensCss = '', description = '', category = '', force = false
+}) {
+  if (!name || !NAME_PATTERN.test(name)) {
+    throw new Error(`Invalid name \`${name ?? ''}\`: use lowercase letters, digits and dashes`)
+  }
+
+  if (name === 'default') {
+    throw new Error('`default` holds Bootstrap\'s defaults and stays pristine. Pick another name.')
+  }
+
+  if (category && CATEGORIES.every(({ id }) => id !== category)) {
+    throw new Error(`Unknown category \`${category}\`. Pick one of: ${CATEGORIES.map(({ id }) => id).join(', ')}`)
+  }
+
+  const source = from === 'working' ? workingDir : configDir(from)
+  if (!NAME_PATTERN.test(from) || !fs.existsSync(path.join(source, 'main.scss'))) {
+    throw new Error(`Unknown config \`${from}\` to save from`)
+  }
+
+  const target = configDir(name)
+  const exists = fs.existsSync(target)
+  if (exists && !force) {
+    throw new Error(`configs/${name}/ already exists. Add --force to overwrite it.`)
+  }
+
+  copyStyles(source, target, (content, file) => (file === 'tokens.css' && tokensCss ? `${content.trimEnd()}\n\n${tokensCss.trimEnd()}\n` : content))
+
+  // A new config gets the template. An existing one keeps its README, and a
+  // description replaces only its first paragraph.
+  const readme = path.join(target, 'README.md')
+  const isNew = !fs.existsSync(readme)
+  if (isNew) {
+    const template = fs.readFileSync(path.join(root, 'scripts/templates/config/README.md'), 'utf8')
+    fs.writeFileSync(readme, template
+      .replaceAll('__NAME__', name)
+      .replaceAll('__CATEGORY__', category || 'other')
+      .replaceAll('__DESCRIPTION__', description || 'Describe what this config tests, in one paragraph. The toolbar, the home page and the configs table show it.'))
+  } else {
+    if (description) {
+      // Blocks and the blank lines between them, so the rest stays byte for byte.
+      const parts = fs.readFileSync(readme, 'utf8').split(/(\n\s*\n)/)
+      const index = parts.findIndex((part, i) => i % 2 === 0 && part.trim() && !isMetaBlock(part))
+      if (index === -1) {
+        parts.splice(1, 0, '\n\n', description)
+      } else {
+        parts[index] = description
+      }
+
+      fs.writeFileSync(readme, parts.join(''))
+    }
+
+    // An existing config keeps its category unless one is given.
+    if (category) {
+      writeCategory(readme, category)
+    }
+  }
+
+  updateConfigsReadme()
+  return { name, dir: target, isNew }
+}
+
+// Why the token editor's save endpoint refuses a request, or '' to accept it.
+// Any page open in the same browser can post to the dev server: a JSON body
+// makes a cross-origin request need a CORS preflight, and Vite answers
+// preflights from any localhost origin, so the Origin must also be the
+// server's own.
+export function refuseSaveRequest({ method, contentType = '', origin = '', host = '' }) {
+  if (method !== 'POST') {
+    return 'Only POST'
+  }
+
+  if (!/^application\/json\s*(;|$)/i.test(contentType)) {
+    return 'Only Content-Type: application/json'
+  }
+
+  let originHost = ''
+  try {
+    originHost = new URL(origin).host
+  } catch {}
+
+  return originHost && originHost === host ? '' : 'Only from the dev server\'s own pages'
+}
+
 export function copyStyles(fromDir, toDir, transform = content => content) {
   fs.mkdirSync(toDir, { recursive: true })
   for (const file of STYLE_FILES) {

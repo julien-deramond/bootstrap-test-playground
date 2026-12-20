@@ -86,7 +86,7 @@ const INDICATOR_PROPERTIES = ['box-shadow', 'background-color', 'background-imag
 
 // The playground's own UI, when a page mounts it anyway: focus entering it
 // ends the walk like leaving the document does.
-const PLAYGROUND_HOSTS = ['playground-toolbar', 'playground-palette', 'playground-tab-order']
+const PLAYGROUND_HOSTS = ['playground-toolbar', 'playground-palette', 'playground-tab-order', 'playground-token-editor']
 
 const HELP = {
   'keyboard-trap': 'Focus must be able to leave every component with the keyboard (WCAG 2.1.2)',
