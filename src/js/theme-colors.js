@@ -1,7 +1,7 @@
 // Reads the theme colors from the page's compiled CSS, so a config that adds,
 // removes or renames them, or changes the custom property prefix, shows up
-// without a hardcoded list. Used by pages/contrast.html and
-// pages/theme-matrix.html.
+// without a hardcoded list. Used by pages/contrast.html,
+// pages/theme-matrix.html and pages/tokens.html.
 
 // Every style rule of the page's same-origin stylesheets, inside layers and
 // media rules too.
@@ -48,4 +48,32 @@ export function themeColors() {
   }
 
   return { themes, prefix }
+}
+
+// Light, dark, then the config's custom `[data-bs-theme="…"]` modes.
+export function colorModes() {
+  const found = new Set(['light', 'dark'])
+  for (const rule of styleRules()) {
+    for (const [, mode] of rule.selectorText.matchAll(/\[data-bs-theme="?([\w-]+)"?\]/g)) {
+      found.add(mode)
+    }
+  }
+
+  return [...found]
+}
+
+// The custom property prefix of the config (`bs-`, `x-` for configs/prefix-x/,
+// empty for configs/prefix-none/), from the `…body-bg` token root defines,
+// which every entry point has, even without theme colors (reboot-only).
+export function tokenPrefix() {
+  for (const rule of styleRules()) {
+    if (/:root/.test(rule.selectorText)) {
+      const name = [...rule.style].find(property => /^--[\w-]*body-bg$/.test(property))
+      if (name) {
+        return name.slice(2, -'body-bg'.length)
+      }
+    }
+  }
+
+  return themeColors().prefix
 }

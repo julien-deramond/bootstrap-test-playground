@@ -14,6 +14,8 @@ import {
 import { collectPages, findHtmlFiles, PAGE_GROUPS } from './scripts/lib/pages.mjs'
 import knownThemes from './scripts/known-themes.mjs'
 import { themePartials } from './scripts/lib/themes.mjs'
+import { readsIn } from './scripts/lib/token-audit.mjs'
+import { tokenSources } from './scripts/lib/token-sources.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 
@@ -217,7 +219,7 @@ function configChangesData(env, bootstrap) {
   }
 }
 
-// Exposes two virtual modules:
+// Exposes these virtual modules:
 // - `virtual:playground-pages`: every page, for the home and compare pages and
 //   the page switcher, with the Bootstrap classes its markup uses. `tokens`
 //   maps each component token (`alert-padding-x`) to the classes declaring it,
@@ -231,6 +233,12 @@ function configChangesData(env, bootstrap) {
 //   test, with whether it reads a `--theme-*` token (scripts/lib/themes.mjs),
 //   for pages/theme-matrix.html. Computed here rather than committed, so a
 //   BOOTSTRAP_PATH checkout or a `--pr` build gets its own list.
+// - `virtual:playground-tokens`: every declaration of configs/default that
+//   defines or reads a custom property, with its Sass `file:line`, cascade
+//   layer and at-rules (scripts/lib/token-sources.mjs), for pages/tokens.html,
+//   the only page that imports it: with PostCSS, that page's script is about
+//   700 KB, 75 KB gzipped. Compiled from the Sass like `npm run audit-tokens`,
+//   not read from dist, which can lag behind with BOOTSTRAP_PATH.
 function playgroundData(base, distDir, bootstrap) {
   const bootstrapDir = bootstrap.dir ?? path.join(root, 'node_modules/bootstrap')
   const modules = {
@@ -261,6 +269,24 @@ function playgroundData(base, distDir, bootstrap) {
         return known ? { ...partial, reason: known.reason, issue: known.issue } : partial
       })
       return `export default ${JSON.stringify(partials)}`
+    },
+    async 'virtual:playground-tokens'() {
+      const folder = path.join(root, 'configs/default')
+      const { records, prefix } = await tokenSources({ bootstrapDir, folders: [folder] }).collect(folder)
+      // `[prop, value, selector, where, definedWhere, layer, context]`. A
+      // declaration that only reads tokens keeps only its `var()` calls.
+      const rows = records.map(({
+        prop, value, selector, where, definedWhere, layer, context
+      }) => [
+        prop,
+        prop.startsWith('--') ? value : readsIn(value).map(({ name, fallback }) => `var(${name}${fallback ? ',' : ''})`).join(' '),
+        selector,
+        where,
+        definedWhere ?? '',
+        layer,
+        context
+      ])
+      return `export const prefix = ${JSON.stringify(prefix)}\nexport const bootstrap = ${JSON.stringify(bootstrap.label)}\nexport default ${JSON.stringify(rows)}`
     }
   }
 
@@ -295,6 +321,9 @@ function playgroundData(base, distDir, bootstrap) {
       server.watcher.on('change', file => {
         if (file.endsWith('.scss') && file.startsWith(path.join(bootstrapDir, 'scss'))) {
           // A partial of a local checkout may read a theme token now.
+          invalidate()
+        } else if (/\.(scss|css)$/.test(file) && path.relative(root, file).startsWith(path.join('configs', 'default') + path.sep)) {
+          // The default config's tokens, for pages/tokens.html.
           invalidate()
         } else if (file.endsWith('README.md') && path.relative(root, file).startsWith('configs')) {
           refresh(file)

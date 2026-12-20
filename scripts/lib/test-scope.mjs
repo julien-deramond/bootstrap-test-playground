@@ -55,6 +55,11 @@ const ROOT_PAGES = {
   'sizes/history.json': '/sizes.html'
 }
 
+// Allowlists a page imports, which the patterns above would leave out.
+const PAGE_DATA = {
+  'scripts/known-tokens.mjs': '/pages/tokens.html'
+}
+
 const urlOf = file => `/${path.relative(root, file).split(path.sep).join('/').replace(/(^|\/)index\.html$/, '$1')}`
 
 // Pages of a folder that use `file`, like `pages/dashboard.css`: those whose
@@ -78,6 +83,11 @@ export function testScope(files, suite) {
   for (const file of files) {
     if (SHARED[suite]?.includes(file)) {
       return { full: true, reason: file }
+    }
+
+    if (file in PAGE_DATA && suite !== 'visual') {
+      urls.add(PAGE_DATA[file])
+      continue
     }
 
     if (ignored.some(pattern => pattern.test(file))) {

@@ -12,7 +12,12 @@ import {
   VARIANTS, baseline, inScope, openPage, snapshotPath
 } from './shared.js'
 
-const pages = collectPages('/').flatMap(({ dir, pages }) => pages.map(page => ({ ...page, group: dir }))).filter(({ url }) => inScope(url))
+// Pages left out: tests/smoke/tokens.spec.js covers the token reference,
+// whose full-page screenshot would be thousands of pixels tall and change
+// with every token Bootstrap touches.
+const SKIPPED = new Set(['/pages/tokens.html'])
+
+const pages = collectPages('/').flatMap(({ dir, pages }) => pages.map(page => ({ ...page, group: dir }))).filter(({ url }) => inScope(url) && !SKIPPED.has(url))
 
 for (const variant of VARIANTS) {
   test.describe(variant.name, () => {

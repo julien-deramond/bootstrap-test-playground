@@ -98,7 +98,7 @@
     </main>
 
     <script type="module">
-      import { styleRules, themeColors } from '/src/js/theme-colors.js'
+      import { colorModes, themeColors } from '/src/js/theme-colors.js'
 
       const html = document.documentElement
 
@@ -189,18 +189,6 @@
 
       const AA = 4.5
       const AAA = 7
-
-      // Light, dark, then the config's custom `[data-bs-theme="…"]` modes.
-      const colorModes = () => {
-        const found = new Set(['light', 'dark'])
-        for (const rule of styleRules()) {
-          for (const [, mode] of rule.selectorText.matchAll(/\[data-bs-theme="?([\w-]+)"?\]/g)) {
-            found.add(mode)
-          }
-        }
-
-        return [...found]
-      }
 
       // A CSS color as sRGB channels (0-255) and alpha (0-1), through a
       // canvas, which takes any syntax the page's styles resolve to (oklch(),
