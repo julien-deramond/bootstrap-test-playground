@@ -46,7 +46,8 @@ const snapshot = async page => ({
   ...(await prefs(page)),
   panel: await panel(page).evaluate(dialog => dialog.open),
   palette: await palette(page).evaluate(dialog => dialog.open),
-  tabOrder: await page.locator('#playground-tab-order').count()
+  tabOrder: await page.locator('#playground-tab-order').count(),
+  inspector: await page.locator('#playground-token-inspector').count()
 })
 
 // Whether focus is in `locator`'s element, looking through shadow roots.
@@ -59,7 +60,7 @@ const holdsFocus = locator => locator.evaluate(element => {
   return element.contains(active) || element.getRootNode().activeElement === element
 })
 
-const SHORTCUTS = ['Alt+Shift+KeyT', 'Alt+Shift+KeyD', 'Alt+Shift+KeyP', 'Alt+Shift+KeyO', 'ControlOrMeta+KeyK']
+const SHORTCUTS = ['Alt+Shift+KeyT', 'Alt+Shift+KeyD', 'Alt+Shift+KeyP', 'Alt+Shift+KeyO', 'Alt+Shift+KeyI', 'ControlOrMeta+KeyK']
 
 test.describe('playground keyboard', () => {
   test.use({ reducedMotion: 'reduce' })

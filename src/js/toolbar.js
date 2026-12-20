@@ -12,6 +12,7 @@
 //   D  toggle direction (LTR, RTL)
 //   O  show or hide the tab order (see tab-order.js)
 //   B  show or hide the breakpoint indicator (see breakpoint-indicator.js)
+//   I  inspect the tokens of an element (see token-inspector.js)
 // Ctrl+K (⌘K on macOS) opens the page switcher, see palette.js.
 // None of them fires while typing in a text field of the page, see shortcuts.js.
 //
@@ -29,6 +30,7 @@ import { FONT_OPTIONS } from './fonts.js'
 import { siblings } from './page-index.js'
 import { leftToPage } from './shortcuts.js'
 import { mountTabOrder } from './tab-order.js'
+import { mountTokenInspector } from './token-inspector.js'
 
 const HUES = ['default', 'indigo', 'violet', 'purple', 'pink', 'red', 'orange', 'amber', 'lime', 'green', 'teal', 'cyan', 'brown', 'gray']
 const COLOR_MODES = ['auto', 'light', 'dark']
@@ -240,11 +242,13 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
   let dismissHint = () => {}
   let renderTabOrder = () => {}
   let renderBreakpoints = () => {}
+  let renderInspector = () => {}
 
   // The tab order overlay, on the page under test only: not in the embedded
   // copies of the compare and matrix pages, nor in screenshots.
   const tabOrder = prefs.embedded ? undefined : mountTabOrder({ onChange: on => renderTabOrder(on) })
   const breakpoints = prefs.embedded ? undefined : mountBreakpointIndicator({ onChange: on => renderBreakpoints(on) })
+  const inspector = prefs.embedded ? undefined : mountTokenInspector({ onChange: on => renderInspector(on) })
 
   // Keyboard shortcuts work even when the toolbar is hidden or embedded, but
   // not while typing in the page (see shortcuts.js).
@@ -265,6 +269,8 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
       tabOrder.toggle()
     } else if (event.code === 'KeyB' && breakpoints) {
       breakpoints.toggle()
+    } else if (event.code === 'KeyI' && inspector) {
+      inspector.toggle()
     } else {
       return
     }
@@ -414,6 +420,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
         <h3 id="panel-inspect">Inspect</h3>
         <button type="button" class="action tab-order" aria-pressed="false" aria-keyshortcuts="Alt+Shift+O" title="Number every tab stop in the order Tab visits them (Alt+Shift+O)">Show tab order <kbd>Alt+Shift+O</kbd></button>
         <button type="button" class="action breakpoints" aria-pressed="false" aria-keyshortcuts="Alt+Shift+B" title="Show the active breakpoint and the viewport width (Alt+Shift+B)">Show breakpoint <kbd>Alt+Shift+B</kbd></button>
+        <button type="button" class="action token-inspector" aria-pressed="false" aria-keyshortcuts="Alt+Shift+I" title="Click an element to see the tokens that style it and their values (Alt+Shift+I)">Inspect tokens <kbd>Alt+Shift+I</kbd></button>
       </section>
       <section aria-labelledby="panel-config">
         <h3 id="panel-config">Config</h3>
@@ -453,6 +460,9 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
   const breakpointsButton = shadow.querySelector('.breakpoints')
   renderBreakpoints = on => breakpointsButton.setAttribute('aria-pressed', String(on))
   renderBreakpoints(breakpoints.on)
+  const inspectorButton = shadow.querySelector('.token-inspector')
+  renderInspector = on => inspectorButton.setAttribute('aria-pressed', String(on))
+  renderInspector(inspector.on)
 
   // Where Bootstrap comes from, linked to its commit or branch on GitHub.
   // A local checkout's label follows its branch and dirty state in dev.
@@ -695,6 +705,12 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
       palette.open()
     } else if (button === tabOrderButton) {
       tabOrder.toggle()
+    } else if (button === inspectorButton) {
+      // Close the panel, so the next click lands on the page.
+      inspector.toggle()
+      if (inspector.on) {
+        panel.close()
+      }
     } else if (button === copy) {
       navigator.clipboard.writeText(shareUrl(prefs.effective())).then(() => 'Copied', () => 'Copy failed').then(text => {
         copy.textContent = text

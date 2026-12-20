@@ -8,7 +8,8 @@
 // - the home page and the compare view, whole;
 // - on a kitchen sink page, the toolbar alone: its pill, its first-visit hint,
 //   its settings panel open, with a config's "What it changes" list open too,
-//   the tab order overlay, and the page switcher open.
+//   the tab order overlay, the token inspector's panel, and the page switcher
+//   open.
 //
 // axe pierces open shadow roots, so `include('#playground-toolbar')` reaches
 // the toolbar's markup. A violation here is the playground's to fix: none of
@@ -57,6 +58,11 @@ const STATES = {
     await page.keyboard.press('Alt+Shift+KeyO')
     await expect(page.locator('#playground-tab-order')).toBeAttached()
   },
+  async 'token inspector'(page) {
+    await page.keyboard.press('Alt+Shift+KeyI')
+    await page.locator('main button').first().click()
+    await expect(page.locator('#playground-token-inspector .panel')).toBeVisible()
+  },
   async palette(page) {
     await toolbar(page).locator('.search').click()
     await expect(page.locator('#playground-palette dialog')).toHaveAttribute('open', '')
@@ -67,6 +73,7 @@ const STATES = {
 // opened.
 const SCOPES = {
   'tab order': ['#playground-toolbar', '#playground-tab-order'],
+  'token inspector': ['#playground-toolbar', '#playground-token-inspector'],
   palette: ['#playground-toolbar', '#playground-palette']
 }
 

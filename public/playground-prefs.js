@@ -153,7 +153,7 @@
     const zoom = Number(prefs.zoom) / 100
     zoomStyle.textContent = zoom === 1 ?
       '' :
-      `body { zoom: ${zoom}; }\n:is(#playground-toolbar, #playground-palette, #playground-breakpoints) { zoom: ${1 / zoom}; }`
+      `body { zoom: ${zoom}; }\n:is(#playground-toolbar, #playground-palette, #playground-breakpoints, #playground-token-inspector) { zoom: ${1 / zoom}; }`
 
     configHandler?.(prefs)
   }
