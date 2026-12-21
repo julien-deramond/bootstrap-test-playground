@@ -79,6 +79,19 @@ A token can change in `main.scss`, through `with (…)`, or in `tokens.css`, at 
 
 So a *tokens only* config, which also applies on top of the prebuilt dist (`?css=dist`), has to set every step a Sass variable would derive, and its utilities keep their default values. The other way round, `configs/square/` sets `--radius-pill` in `tokens.css` because `$root-tokens` can't.
 
+## Gaps across design systems
+
+A port's *Known gaps* are the tokens Bootstrap would need and doesn't have. This table gathers them, one row per missing token, so the ones needed most often show first. Add a row or a system when a port finds a gap ([how](PORTING.md#4-record-the-gaps)). It sits outside the generated table below, so `npm run configs-table` leaves it alone.
+
+| Token Bootstrap would need | Systems | Workaround | Tracking |
+| --- | --- | --- | --- |
+| Focus ring placed outside the border | shadcn | `--focus-ring-offset: 0` in `_custom.scss` on buttons, checks, radios and form controls | None yet |
+| Button shadow on solid and outline buttons | shadcn | `box-shadow: var(--box-shadow-xs)` in `_custom.scss` | None yet |
+| Hover that lightens instead of darkening | shadcn | `--btn-hover-bg` set again with `color-mix()` in `_custom.scss` | None yet |
+| Checkbox radius | shadcn | No longer a gap: shadcn sets `--check-border-radius` in `main.scss` | [#4](https://github.com/julien-deramond/bootstrap-test-playground/issues/4) |
+
+The candidates to port next are in [`PORTING.md`](PORTING.md#candidates).
+
 ## Saved configs
 
 Configs are grouped by the `Category:` line of their README, one of the ids in `CATEGORIES` in [`scripts/lib/configs.mjs`](../scripts/lib/configs.mjs): `baseline`, `shape`, `color`, `typography`, `layout`, `options`, `sass` or `themes`. A config without one lands in *Other*, and an unknown id fails `npm run configs-table`. `save-config` asks for the category of a new config, or takes `--category <id>`, which also changes an existing config's. The toolbar and the home page group the configs the same way.

@@ -21,7 +21,7 @@ Both routes don't always give the same result. [Sass or tokens.css](../configs/R
 
 ## Port a design system
 
-Start with its tokens, not its look. List the design system's radius, spacing, type scale, palette and control heights, then map each to the Bootstrap option or token that carries it. Put the ones Sass derives from (`$radius`, `$spacer`, `$theme-colors`, `$font-family-base`) in `main.scss` so utilities follow, and the rest in `$root-tokens` or the component token maps. Keep `_custom.scss` for what is left, and comment each rule with the token you wished existed. Those comments are the gaps to report.
+Start with its tokens, not its look. List the design system's radius, spacing, type scale, palette and control heights, then map each to the Bootstrap option or token that carries it. Put the ones Sass derives from (`$radius`, `$spacer`, `$theme-colors`, `$font-family-base`) in `main.scss` so utilities follow, and the rest in `$root-tokens` or the component token maps. Keep `_custom.scss` for what is left, and comment each rule with the token you wished existed. Those comments are the gaps to report. [`configs/PORTING.md`](../configs/PORTING.md) has the full method, and the [cross-system gaps table](../configs/README.md#gaps-across-design-systems) collects what each port found.
 
 [`configs/pill/`](../configs/pill/) is the smallest example: one `$radius` value in `main.scss`, and a README that says what to look at. [`configs/shadcn/`](../configs/shadcn/) is the large one: a full re-theme in `main.scss`, a short `_custom.scss`, and a README whose *Known gaps* link a tracking issue for each missing token.
 
