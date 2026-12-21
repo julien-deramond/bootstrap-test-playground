@@ -5,10 +5,17 @@
 // panes instead (`overlay`, with `opacity`; `slider`, with `split`;
 // `difference`), each 0 to 100.
 //
+// A pane's Styles can be a composition, a base config and tokens-only layers
+// on top (`config=square+dark-first`, see config-composition.js): the Styles
+// select picks the base and the Layers field lists the layers.
+//
 // Under `npm run diff-bootstrap -- <from> <to> --serve`, a second Bootstrap
 // commit is served under /b/, and a pane's `bootstrap` field picks A or B.
 import configs from 'virtual:playground-configs'
 import groups from 'virtual:playground-pages'
+import {
+  joinConfig, parseConfig, splitConfig, WORKING
+} from './config-composition.js'
 import { FONT_OPTIONS } from './fonts.js'
 
 // Set by `diff-bootstrap --serve`: labels of the two commits being served.
@@ -152,6 +159,16 @@ function syncScroll(from) {
   })
 }
 
+// The configs a Layers field suggests: the tokens-only ones.
+const layerList = document.createElement('datalist')
+layerList.id = 'compare-layers'
+layerList.innerHTML = configs.filter(({ name, tokensOnly }) => tokensOnly && name !== 'default')
+  .map(({ name }) => `<option value="${escapeHtml(name)}"></option>`).join('')
+document.body.append(layerList)
+
+// The base and the layers of a pane's `config`.
+const compositionOf = pane => parseConfig(pane.get('config') ?? WORKING, configs)
+
 function createPane() {
   const section = document.createElement('section')
   section.className = 'compare-pane'
@@ -162,7 +179,12 @@ function createPane() {
           ${['config', 'primary', 'font', 'bootstrap'].includes(name) ? '' : '<option value="">saved</option>'}
           ${options.map(option => `<option value="${option}">${escapeHtml(labels ? `${option.toUpperCase()}: ${labels[option]}` : option)}</option>`).join('')}
         </select>
-      </label>`).join('')}
+      </label>${name === 'config' ?
+        `
+      <label class="d-flex gap-1 align-items-center">Layers
+        <input type="text" class="form-control form-control-sm" data-layers list="compare-layers" size="12" placeholder="none" autocomplete="off" spellcheck="false" title="Tokens-only configs applied on top, in order, separated with + or spaces">
+      </label>` :
+        ''}`).join('')}
     </div>
     <iframe></iframe>`
 
@@ -243,9 +265,18 @@ function render() {
     frame.title = name
     // The blended frame is only a picture of the differences, as in the matrix.
     frame.inert = view.mode === 'difference' && index === 1
-    for (const select of section.querySelectorAll('select[data-field]')) {
-      select.value = panes[index].get(select.dataset.field) ?? (select.options[0]?.value ?? '')
+    // `config=square+dark-first` in a pane's parameters reads as a space:
+    // write it back with its +, which the frame's URL keeps as %2B.
+    const { base, layers, value } = compositionOf(panes[index])
+    if (panes[index].has('config')) {
+      panes[index].set('config', value)
     }
+
+    for (const select of section.querySelectorAll('select[data-field]')) {
+      select.value = select.dataset.field === 'config' ? base : panes[index].get(select.dataset.field) ?? (select.options[0]?.value ?? '')
+    }
+
+    section.querySelector('[data-layers]').value = layers.join('+')
 
     let remove = section.querySelector('[data-remove]')
     if (index > 1 && !remove) {
@@ -309,7 +340,14 @@ for (const [name, input] of Object.entries(ranges)) {
 document.addEventListener('change', event => {
   const { field } = event.target.dataset
   const section = event.target.closest('.compare-pane')
-  if (field && section) {
+  // A new base keeps the layers it can take; a layer it can't take is left out.
+  if (section && (field === 'config' || 'layers' in event.target.dataset)) {
+    const pane = panes[Number(section.dataset.pane)]
+    const base = field === 'config' ? event.target.value : compositionOf(pane).base
+    const layers = field === 'config' ? compositionOf(pane).layers : splitConfig(event.target.value)
+    pane.set('config', parseConfig(joinConfig(base, layers), configs).value)
+    render()
+  } else if (field && section) {
     const pane = panes[Number(section.dataset.pane)]
     if (event.target.value) {
       pane.set(field, event.target.value)

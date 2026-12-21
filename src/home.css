@@ -956,6 +956,11 @@
       border-color: var(--bs-success-border);
     }
 
+    &.layered {
+      border-color: var(--bs-primary-border);
+      border-style: dashed;
+    }
+
     mark {
       padding: 0;
       color: inherit;
@@ -1016,11 +1021,16 @@
     }
   }
 
-  .config-card-apply {
+  .config-card-apply,
+  .config-card-layer {
     display: inline-flex;
     flex-shrink: 0;
     gap: .25rem;
     align-items: center;
+  }
+
+  .config-card-layer,
+  .config-card-title + .config-card-apply {
     margin-inline-start: auto;
   }
 

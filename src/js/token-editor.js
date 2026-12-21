@@ -13,7 +13,7 @@
 // by public/playground-prefs.js, per config, so they're there before first
 // paint and follow config switches. "Copy link" doesn't carry them.
 
-import { categories } from './configs.js'
+import { categories, parseConfig } from './configs.js'
 import { styleRules, themeColors, tokenPrefix } from './theme-colors.js'
 import {
   addPrefix, GROUPS, groupOf, isPalette, KEYWORDS, lightDark, parseLength, stripPrefix, tokenKind, tokenNotes, tokensCss, withBlock
@@ -258,9 +258,11 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
     const prefix = tokenPrefix()
     const { themes } = themeColors()
     const issue = key.startsWith('issue:')
-    const base = issue ? key.slice('issue:'.length) : (configNamed(current.config) ? current.config : 'working')
+    // A composition (`square+dark-first`) saves from its base, with its
+    // layers' tokens.css (src/js/config-composition.js).
+    const { base, layers } = issue ? { base: key.slice('issue:'.length), layers: [] } : parseConfig(current.config, configs)
     state = {
-      current, key, prefix, themes, issue, base, ...readTokens(prefix), edits: prefs.readEdits(key).tokens
+      current, key, prefix, themes, issue, base, layers, ...readTokens(prefix), edits: prefs.readEdits(key).tokens
     }
   }
 
@@ -369,7 +371,9 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
   const renderSummary = () => {
     const count = Object.keys(state.edits).length
     editCount.textContent = count ? `· ${plural(count, 'edit')}` : ''
-    const where = state.issue ? `the <code>${escapeHtml(state.base)}</code> reproduction` : state.base === 'working' ? '<code>src/styles/</code>' : `the <code>${escapeHtml(state.base)}</code> config`
+    const where = state.issue ? `the <code>${escapeHtml(state.base)}</code> reproduction` :
+      state.layers.length > 0 ? `the <code>${escapeHtml([state.base === 'working' ? 'src/styles/' : state.base, ...state.layers].join(' + '))}</code> composition` :
+        state.base === 'working' ? '<code>src/styles/</code>' : `the <code>${escapeHtml(state.base)}</code> config`
     context.innerHTML = `Edits apply to ${where} only, in this browser, until reset. <em>Copy link</em> doesn't carry them.${state.current.css === 'dist' ? ' With the CSS from dist, the Sass export needs a Sass build.' : ''}`
     filter.placeholder = `Filter ${Object.keys(state.tokens).length} tokens…`
     resetAll.disabled = count === 0
@@ -377,9 +381,9 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
     const config = configNamed(state.base)
     exportCode.textContent = count === 0 ? '/* No edits yet: change a token above, and its export shows here. */' : sass ?
       withBlock(state.edits, {
-        tokens: state.tokens, themes: state.themes, base: state.base, tokensOnly: state.base === 'working' || state.issue || (config?.tokensOnly ?? true), dist: state.current.css === 'dist'
+        tokens: state.tokens, themes: state.themes, base: state.base, layers: state.layers, tokensOnly: state.base === 'working' || state.issue || (config?.tokensOnly ?? true), dist: state.current.css === 'dist'
       }) :
-      tokensCss(state.edits, { base: state.base })
+      tokensCss(state.edits, { base: state.base, layers: state.layers })
     saveBox.hidden = !dev || state.issue || !swappable
   }
 
@@ -584,7 +588,7 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
     event.preventDefault()
     const data = Object.fromEntries(new FormData(saveForm))
     const body = {
-      name: data.name.trim(), from: state.base, tokensCss: Object.keys(state.edits).length > 0 ? tokensCss(state.edits, { base: state.base }) : '', description: data.description.trim(), category: data.category
+      name: data.name.trim(), from: state.base, layers: state.layers, tokensCss: Object.keys(state.edits).length > 0 ? tokensCss(state.edits, { base: state.base, layers: state.layers }) : '', description: data.description.trim(), category: data.category
     }
     saveStatus.textContent = 'Saving…'
     let result = await post(body).catch(error => ({ status: 0, error: error.message }))

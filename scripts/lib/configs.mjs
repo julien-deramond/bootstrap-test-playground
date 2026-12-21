@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { readPrefix } from '../../postcss.config.js'
+import { DEFAULT_PREFIX, readPrefix } from '../../postcss.config.js'
 
 // PLAYGROUND_ROOT points the scripts at another tree: the unit tests run them in a temp folder.
 export const root = process.env.PLAYGROUND_ROOT ? path.resolve(process.env.PLAYGROUND_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -42,7 +42,14 @@ export function listConfigs() {
     .map(entry => {
       const dir = path.join(configsDir, entry.name)
       return {
-        name: entry.name, description: readDescription(dir), category: readCategory(dir), tokensOnly: isTokensOnly(dir), colorModes: readColorModes(dir)
+        name: entry.name,
+        description: readDescription(dir),
+        category: readCategory(dir),
+        tokensOnly: isTokensOnly(dir),
+        colorModes: readColorModes(dir),
+        // The custom property prefix, `bs-` unless main.scss picks another:
+        // a base with another prefix takes no layer (src/js/config-composition.js).
+        prefix: readPrefix(fs.readFileSync(path.join(dir, 'main.scss'), 'utf8')) ?? DEFAULT_PREFIX
       }
     })
     .sort((a, b) => (a.name === 'default' ? -1 : (b.name === 'default' ? 1 : a.name.localeCompare(b.name))))
@@ -224,14 +231,15 @@ export function updateConfigsReadme({ check = false } = {}) {
 }
 
 // Saves a config: copies the style files of `from` (`working` for src/styles/,
-// or a config's name) into configs/<name>/, appends `tokensCss` to its
-// tokens.css, starts its README.md from scripts/templates/config/ or swaps the
+// or a config's name) into configs/<name>/, appends the tokens.css of each of
+// `layers` (a composition, see src/js/config-composition.js), then `tokensCss`,
+// to its tokens.css, starts its README.md from scripts/templates/config/ or swaps the
 // description and category of the existing one, and updates the configs table.
 // Shared by `npm run save-config` and the token editor's dev-only endpoint
 // (vite.config.js). Throws on a bad name, `default`, an unknown category or
 // base, and an existing config without `force`.
 export function saveConfig({
-  name, from = 'working', tokensCss = '', description = '', category = '', force = false
+  name, from = 'working', layers = [], tokensCss = '', description = '', category = '', force = false
 }) {
   if (!name || !NAME_PATTERN.test(name)) {
     throw new Error(`Invalid name \`${name ?? ''}\`: use lowercase letters, digits and dashes`)
@@ -250,13 +258,23 @@ export function saveConfig({
     throw new Error(`Unknown config \`${from}\` to save from`)
   }
 
+  const layerCss = layers.map(layer => {
+    const file = path.join(configDir(layer), 'tokens.css')
+    if (!NAME_PATTERN.test(layer) || !fs.existsSync(file)) {
+      throw new Error(`Unknown config \`${layer}\` to layer`)
+    }
+
+    return fs.readFileSync(file, 'utf8')
+  })
+  const appended = [...layerCss, tokensCss].map(css => css.trim()).filter(Boolean)
+
   const target = configDir(name)
   const exists = fs.existsSync(target)
   if (exists && !force) {
     throw new Error(`configs/${name}/ already exists. Add --force to overwrite it.`)
   }
 
-  copyStyles(source, target, (content, file) => (file === 'tokens.css' && tokensCss ? `${content.trimEnd()}\n\n${tokensCss.trimEnd()}\n` : content))
+  copyStyles(source, target, (content, file) => (file === 'tokens.css' && appended.length > 0 ? `${[content.trimEnd(), ...appended].join('\n\n')}\n` : content))
 
   // A new config gets the template. An existing one keeps its README, and a
   // description replaces only its first paragraph.

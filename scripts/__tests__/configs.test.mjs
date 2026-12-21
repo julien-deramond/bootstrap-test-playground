@@ -131,6 +131,18 @@ describe('saveConfig', () => {
     assert.match(fs.readFileSync(path.join(tree, 'configs/README.md'), 'utf8'), /\[`edited`\]/)
   })
 
+  test('appends the tokens.css of each layer of a composition before the edits', () => {
+    write('configs/base/main.scss', '@use "bootstrap/scss/bootstrap";\n')
+    write('configs/base/tokens.css', ':root { --radius-5: 1rem; }\n')
+    write('configs/layer/tokens.css', ':root { --bg-body: black; }\n')
+    configs.saveConfig({
+      name: 'composed', from: 'base', layers: ['layer'], tokensCss: ':root {\n  --radius-5: 0;\n}\n', force: true
+    })
+    assert.equal(fs.readFileSync(path.join(tree, 'configs/composed/tokens.css'), 'utf8'), ':root { --radius-5: 1rem; }\n\n:root { --bg-body: black; }\n\n:root {\n  --radius-5: 0;\n}\n')
+    assert.throws(() => configs.saveConfig({ name: 'y', from: 'base', layers: ['../src'] }), /Unknown config `..\/src` to layer/)
+    assert.throws(() => configs.saveConfig({ name: 'y', from: 'base', layers: ['missing'] }), /Unknown config `missing` to layer/)
+  })
+
   test('refuses a bad name, default, an unknown category or base, and an existing config without force', () => {
     assert.throws(() => configs.saveConfig({ name: 'Bad_Name' }), /Invalid name/)
     assert.throws(() => configs.saveConfig({ name: '../x' }), /Invalid name/)

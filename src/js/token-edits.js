@@ -187,15 +187,22 @@ export function tokenNotes(name, themes = []) {
 export const stripPrefix = (value, prefix) => (prefix ? value.replaceAll(`var(--${prefix}`, 'var(--') : value)
 export const addPrefix = (value, prefix) => (prefix ? value.replace(/var\(\s*--/g, `var(--${prefix}`) : value)
 
-const header = base => `Token edits on top of ${base === 'working' ? 'src/styles/' : `the ${base} config`}, from the playground's token editor.`
+// `layers` are the configs whose tokens.css goes on top of the base, as with
+// `?config=square+dark-first` (src/js/config-composition.js).
+const header = (base, layers = []) => {
+  const where = layers.length > 0 ?
+    `the ${[base === 'working' ? 'src/styles/' : base, ...layers].join(' + ')} composition` :
+    (base === 'working' ? 'src/styles/' : `the ${base} config`)
+  return `Token edits on top of ${where}, from the playground's token editor.`
+}
 
 // A `:root` block of the edited tokens, for a config's tokens.css. Breakpoints
 // are left out: they move nothing at runtime.
-export function tokensCss(edits, { base = 'working' } = {}) {
+export function tokensCss(edits, { base = 'working', layers = [] } = {}) {
   const lines = Object.entries(edits)
     .filter(([name]) => !name.startsWith('breakpoint-'))
     .map(([name, value]) => `  --${name}: ${value};`)
-  return `/* ${header(base)} */\n:root {\n${lines.join('\n')}\n}\n`
+  return `/* ${header(base, layers)} */\n:root {\n${lines.join('\n')}\n}\n`
 }
 
 // Where each token lives in Bootstrap's Sass: the map that owns it, its key,
@@ -258,7 +265,9 @@ const sassValue = value => (splitTopLevel(value).length > 1 ? `#{"${value.replac
 // a partial entry would empty: a `$theme-colors` or `$font-sizes` entry
 // replaces the default one whole, and `$shadows` and `$zindex-levels` aren't
 // merged with their defaults at all.
-export function withBlock(edits, { tokens = {}, themes = [], base = 'working', tokensOnly = true, dist = false } = {}) {
+export function withBlock(edits, {
+  tokens = {}, themes = [], base = 'working', layers = [], tokensOnly = true, dist = false
+} = {}) {
   const maps = new Map()
   const notes = []
   const entry = (map, key, numeric) => {
@@ -323,7 +332,11 @@ export function withBlock(edits, { tokens = {}, themes = [], base = 'working', t
   }
 
   if (!tokensOnly) {
-    notes.push(`The ${base} config has its own \`with (…)\`: merge these maps into it (composing configs is #44).`)
+    notes.push(`The ${base} config has its own \`with (…)\`: merge these maps into it.`)
+  }
+
+  if (layers.length > 0) {
+    notes.push(`This block doesn't hold the tokens.css of ${layers.join(', ')}: keep loading ${layers.length === 1 ? 'it' : 'them'} after the compiled CSS.`)
   }
 
   if (dist) {
@@ -341,7 +354,7 @@ export function withBlock(edits, { tokens = {}, themes = [], base = 'working', t
     })
 
   return [
-    `// ${header(base)}`,
+    `// ${header(base, layers)}`,
     ...notes.map(note => `// ${note}`),
     body.length > 0 ? `@use "bootstrap/scss/bootstrap" with (\n${body.join('\n')}\n);` : '@use "bootstrap/scss/bootstrap";',
     ''

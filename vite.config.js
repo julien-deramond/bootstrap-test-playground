@@ -222,7 +222,7 @@ function configChangesData(env, bootstrap) {
 }
 
 // The token editor's "Save as config" (src/js/token-editor.js), in dev only:
-// `POST <base>__playground/save-config` with `{ name, from, tokensCss,
+// `POST <base>__playground/save-config` with `{ name, from, layers, tokensCss,
 // description, category, force }` runs saveConfig() (scripts/lib/configs.mjs),
 // like `npm run save-config` but from the config being viewed. It writes
 // files from a browser request, so refuseSaveRequest() lets only the dev
@@ -266,10 +266,10 @@ function saveConfigEndpoint() {
         let options
         try {
           const {
-            name, from, tokensCss, description, category, force
+            name, from, layers, tokensCss, description, category, force
           } = JSON.parse(body)
           options = {
-            name: String(name ?? ''), from: String(from ?? 'working'), tokensCss: String(tokensCss ?? ''), description: String(description ?? ''), category: String(category ?? ''), force: force === true
+            name: String(name ?? ''), from: String(from ?? 'working'), layers: Array.isArray(layers) ? layers.map(String) : [], tokensCss: String(tokensCss ?? ''), description: String(description ?? ''), category: String(category ?? ''), force: force === true
           }
         } catch {
           send(response, 400, { error: 'Invalid JSON' })
@@ -283,7 +283,7 @@ function saveConfigEndpoint() {
 
         try {
           const { isNew } = saveConfig(options)
-          server.config.logger.info(`Token editor: saved configs/${options.name}/ from ${options.from === 'working' ? 'src/styles/' : `configs/${options.from}/`}`, { timestamp: true })
+          server.config.logger.info(`Token editor: saved configs/${options.name}/ from ${[options.from === 'working' ? 'src/styles/' : `configs/${options.from}/`, ...options.layers.map(layer => `configs/${layer}/tokens.css`)].join(' + ')}`, { timestamp: true })
           send(response, 200, { name: options.name, isNew })
         } catch (error) {
           send(response, 400, { error: error.message })

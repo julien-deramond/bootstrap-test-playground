@@ -6,6 +6,8 @@
 // ratio. With --diff, those cells show the difference in magenta instead.
 // Usage: npm run matrix -- <page>[#<example id>] [--configs=default,square,pill]
 //   [--themes=light,dark] [--dirs=ltr,rtl] [--width=600] [--diff]
+// A config can be a composition, a base and tokens-only layers on top:
+// --configs=default,square,square+dark-first (src/js/config-composition.js).
 // <page> is a kitchen sink page's name (`components-button`) or a path
 // (`/pages/dashboard.html`). Writes reports/page-matrix/<page>[--<example>].png.
 
@@ -13,6 +15,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { chromium } from '@playwright/test'
 import { createServer } from 'vite'
+import { parseConfig } from '../src/js/config-composition.js'
 import { fail, listConfigs, root } from './lib/configs.mjs'
 import { compareImages, PLACEHOLDER_IMAGE } from './lib/image-diff.mjs'
 import { collectPages } from './lib/pages.mjs'
@@ -35,9 +38,18 @@ if (!target) {
   fail(USAGE)
 }
 
-const configNames = ['working', ...listConfigs().map(({ name }) => name)]
-const shapes = listConfigs().filter(({ category }) => category === 'shape').map(({ name }) => name)
-const configs = listOption('configs', ['default', ...shapes].join(','), configNames)
+const configList = listConfigs()
+const configNames = ['working', ...configList.map(({ name }) => name)]
+const shapes = configList.filter(({ category }) => category === 'shape').map(({ name }) => name)
+// Each part of a composition is checked on its own.
+const configs = (option('configs') ?? ['default', ...shapes].join(',')).split(',').map(value => value.trim()).filter(Boolean).map(value => {
+  const { dropped, value: normalized } = parseConfig(value, configList)
+  if (dropped.length > 0) {
+    fail(`Can't use --configs=${value}: ${dropped.map(({ name, reason }) => `\`${name}\`: ${reason}`).join('; ')}. Pick from: ${configNames.join(', ')}`)
+  }
+
+  return normalized
+})
 const themes = listOption('themes', 'light,dark', ['light', 'dark'])
 const dirs = listOption('dirs', 'ltr', ['ltr', 'rtl'])
 const width = Number.parseInt(option('width') ?? '600', 10)

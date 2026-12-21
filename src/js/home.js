@@ -9,7 +9,9 @@
 // main.js, so it has no toolbar, and `data-playground-fixed` keeps it on
 // Bootstrap's defaults whatever the preferences (see playground-prefs.js).
 import source, { onChange as onSourceChange } from 'virtual:bootstrap-source'
-import { configs, groupConfigs } from './configs.js'
+import {
+  configs, groupConfigs, joinConfig, parseConfig
+} from './configs.js'
 import {
   groups, pages, queryText, readRecent, resultUrl, search
 } from './page-index.js'
@@ -410,7 +412,9 @@ function renderResults() {
 }
 
 // Configs: applying one saves the toolbar's Config preference, which every
-// example page opened next uses. This page itself doesn't change.
+// example page opened next uses. This page itself doesn't change. A
+// tokens-only config can also be layered on top of the applied one
+// (`square+dark-first`, see config-composition.js).
 const prefs = window.playgroundPrefs
 const issueUrl = issue => `https://github.com/julien-deramond/bootstrap-test-playground/issues/${issue}`
 
@@ -435,14 +439,20 @@ function renderConfigs() {
   }
 
   // The saved choice: URL overrides don't apply to this page.
-  const current = prefs?.read().config
+  const { base, layers } = parseConfig(prefs?.read().config, configs)
+  const takesLayers = (configs.find(config => config.name === base)?.prefix ?? 'bs-') === 'bs-'
   const found = matchingConfigs()
   const configCard = ({ name, label, description, gaps, tokensOnly }) => {
-    const active = name === current || (name === 'working' && configs.every(config => config.name !== current))
+    const active = name === base
+    const layered = layers.includes(name)
+    const layerButton = tokensOnly && name !== 'default' ?
+      `<button type="button" class="btn-sm ${layered ? 'btn-subtle theme-primary' : 'btn-outline theme-secondary'} config-card-layer" data-layer="${escapeHtml(name)}" aria-pressed="${layered}" aria-label="Layer ${escapeHtml(name)} on top" title="Apply its tokens.css on top of the applied config" ${prefs && takesLayers && !active ? '' : 'disabled'}>${layered ? '<svg width="14" height="14" aria-hidden="true"><use href="#icon-check"/></svg> ' : ''}Layer</button>` :
+      ''
     return `
-      <li class="config-card${active ? ' active' : ''}">
+      <li class="config-card${active ? ' active' : ''}${layered ? ' layered' : ''}">
         <div class="config-card-head">
           <h3 class="config-card-title"><code>${highlight(label ?? name, state.q)}</code></h3>
+          ${layerButton}
           <button type="button" class="btn-sm ${active ? 'btn-subtle' : 'btn-outline'} theme-${active ? 'success' : 'secondary'} config-card-apply" data-config="${escapeHtml(name)}" aria-pressed="${active}" aria-label="${active ? 'Applied' : 'Apply'} ${escapeHtml(label ?? name)}" ${prefs ? '' : 'disabled'}>${active ? '<svg width="14" height="14" aria-hidden="true"><use href="#icon-check"/></svg> Applied' : 'Apply'}</button>
         </div>
         <p class="config-card-description" title="${escapeHtml(description)}">${inlineCode(description || `configs/${name}/`)}</p>
@@ -604,9 +614,18 @@ window.addEventListener('hashchange', () => {
 })
 
 configList.addEventListener('click', event => {
-  const button = event.target.closest('[data-config]')
-  if (button && prefs) {
-    prefs.save({ config: button.dataset.config })
+  if (!prefs) {
+    return
+  }
+
+  // A new base keeps the layers it can take.
+  const { base, layers } = parseConfig(prefs.read().config, configs)
+  const apply = event.target.closest('[data-config]')
+  const layer = event.target.closest('[data-layer]')?.dataset.layer
+  if (apply) {
+    prefs.save({ config: parseConfig(joinConfig(apply.dataset.config, layers), configs).value })
+  } else if (layer) {
+    prefs.save({ config: joinConfig(base, layers.includes(layer) ? layers.filter(name => name !== layer) : [...layers, layer]) })
   }
 })
 
