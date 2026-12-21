@@ -1,5 +1,5 @@
 // Floating playground configurator on example pages. A small pill sums up the
-// current state (config, color mode, direction, hue, text size, zoom, dist) and opens a panel
+// current state (config, color mode, direction, hue, text size, zoom, dist, token edits) and opens a panel
 // with every customization axis: color mode, direction and where Bootstrap
 // comes from, the primary hue, the text size and zoom, and the saved configs by category. It renders
 // in a shadow root with its own styles, so it neither inherits from nor leaks
@@ -13,6 +13,7 @@
 //   O  show or hide the tab order (see tab-order.js)
 //   B  show or hide the breakpoint indicator (see breakpoint-indicator.js)
 //   I  inspect the tokens of an element (see token-inspector.js)
+//   E  open or close the token editor (see token-editor.js)
 // Ctrl+K (⌘K on macOS) opens the page switcher, see palette.js.
 // None of them fires while typing in a text field of the page, see shortcuts.js.
 //
@@ -31,6 +32,7 @@ import { siblings } from './page-index.js'
 import { leftToPage } from './shortcuts.js'
 import { mountTabOrder } from './tab-order.js'
 import { mountTokenInspector } from './token-inspector.js'
+import { mountTokenEditor } from './token-editor.js'
 
 const HUES = ['default', 'indigo', 'violet', 'purple', 'pink', 'red', 'orange', 'amber', 'lime', 'green', 'teal', 'cyan', 'brown', 'gray']
 const COLOR_MODES = ['auto', 'light', 'dark']
@@ -243,12 +245,16 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
   let renderTabOrder = () => {}
   let renderBreakpoints = () => {}
   let renderInspector = () => {}
+  let renderTokenEditor = () => {}
+  let closePanel = () => {}
 
   // The tab order overlay, on the page under test only: not in the embedded
   // copies of the compare and matrix pages, nor in screenshots.
   const tabOrder = prefs.embedded ? undefined : mountTabOrder({ onChange: on => renderTabOrder(on) })
   const breakpoints = prefs.embedded ? undefined : mountBreakpointIndicator({ onChange: on => renderBreakpoints(on) })
   const inspector = prefs.embedded ? undefined : mountTokenInspector({ onChange: on => renderInspector(on) })
+  // Not on the home page either, which keeps Bootstrap's defaults.
+  const tokenEditor = prefs.embedded || prefs.fixed ? undefined : mountTokenEditor({ configs, swappable, onToggle: on => renderTokenEditor(on) })
 
   // Keyboard shortcuts work even when the toolbar is hidden or embedded, but
   // not while typing in the page (see shortcuts.js).
@@ -271,6 +277,10 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
       breakpoints.toggle()
     } else if (event.code === 'KeyI' && inspector) {
       inspector.toggle()
+    } else if (event.code === 'KeyE' && tokenEditor) {
+      // The settings panel is modal: it would leave the editor inert.
+      closePanel()
+      tokenEditor.toggle()
     } else {
       return
     }
@@ -409,6 +419,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
           <div class="swatches">${swatches}</div>
         </fieldset>
         ${row('Font', 'font', FONT_OPTIONS)}
+        <button type="button" class="action token-editor" aria-pressed="false" aria-keyshortcuts="Alt+Shift+E" title="Edit the root tokens of this page live, and export them (Alt+Shift+E)"${tokenEditor ? '' : ' hidden'}>Edit tokens <kbd>Alt+Shift+E</kbd></button>
       </section>
       <section aria-labelledby="panel-display">
         <h3 id="panel-display">Display</h3>
@@ -445,6 +456,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
     </dialog>`
 
   const panel = shadow.querySelector('dialog')
+  closePanel = () => panel.close()
   const changesToggle = shadow.querySelector('.changes-toggle')
   const changesBox = shadow.querySelector('#config-changes')
   const changesStatus = shadow.querySelector('.changes-status')
@@ -463,6 +475,9 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
   const inspectorButton = shadow.querySelector('.token-inspector')
   renderInspector = on => inspectorButton.setAttribute('aria-pressed', String(on))
   renderInspector(inspector.on)
+  const tokenEditorButton = shadow.querySelector('.token-editor')
+  renderTokenEditor = on => tokenEditorButton.setAttribute('aria-pressed', String(on))
+  renderTokenEditor(tokenEditor?.on ?? false)
 
   // Where Bootstrap comes from, linked to its commit or branch on GitHub.
   // A local checkout's label follows its branch and dirty state in dev.
@@ -560,8 +575,10 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
       })
   }
 
-  // What the pill shows, like `shadcn · dark · RTL · dist`.
+  // What the pill shows, like `shadcn · dark · RTL · dist · 3 edits`. Edited
+  // tokens make the page another config, which screenshots and reports start from.
   const describe = current => {
+    const edits = prefs.embedded ? 0 : Object.keys(prefs.readEdits(prefs.editKey(current)).tokens).length
     const config = swappable ? (configNamed(current.config) ? current.config : 'src/styles') : 'own styles'
     const dist = current.css === 'dist' && current.js === 'dist' ? 'dist' : current.css === 'dist' ? 'CSS dist' : current.js === 'dist' ? 'JS dist' : ''
     return [
@@ -572,7 +589,8 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
       current.font !== 'default' && FONT_OPTIONS.find(([value]) => value === current.font)?.[1],
       current.fontSize !== '100' && `${current.fontSize}% text`,
       current.zoom !== '100' && `${current.zoom}% zoom`,
-      dist
+      dist,
+      edits > 0 && plural(edits, 'edit')
     ].filter(Boolean).join(' · ')
   }
 
@@ -703,6 +721,9 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
       dismissHint()
     } else if (button.classList.contains('search')) {
       palette.open()
+    } else if (button === tokenEditorButton) {
+      panel.close()
+      tokenEditor.toggle()
     } else if (button === tabOrderButton) {
       tabOrder.toggle()
     } else if (button === inspectorButton) {

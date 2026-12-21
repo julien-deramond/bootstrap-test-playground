@@ -37,6 +37,12 @@ npm run diff-config -- pill square
 
 `default` holds Bootstrap's defaults. Keep it pristine.
 
+### Saving from the browser
+
+The toolbar's token editor (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, see [Token editor](../docs/pages.md#token-editor)) saves a config too, on the dev server only (`npm run dev`). Its *Save as config* copies the config you're viewing, not `src/styles/`, appends your token edits to its `tokens.css`, and starts its README the way `npm run save-config` does, which runs the same code (`saveConfig()` in `scripts/lib/configs.mjs`). The page then switches to the new config. What's left is by hand: fill in the README, then run `npm run configs-table`, `npm run check-configs` and `npm run audit-tokens`.
+
+The dev server only takes the request from its own pages (a JSON `POST` with the server's own `Origin`), refuses `default` and a name that isn't lowercase letters, digits and dashes, and asks before it overwrites an existing config.
+
 ## What a config changes
 
 A config's effect is spread across its `with (…)` block, `_custom.scss` and `tokens.css`. `npm run diff-config -- <a> [<b>]` compiles both the way the dev server does, with `tokens.css` on top, and lists what differs: the tokens first, global ones on `:root` then per selector, then the other declarations, rule by rule. Each side is a config name, `working` for `src/styles/`, or a folder with a `main.scss`, like `issues/pg-27`. With one argument, it compares `default` with it.

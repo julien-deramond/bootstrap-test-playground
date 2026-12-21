@@ -5,7 +5,9 @@ import { defineConfig, loadEnv } from 'vite'
 import { bootstrapSource, gitDir } from './scripts/lib/bootstrap.mjs'
 import { readBootstrapIndex } from './scripts/lib/class-index.mjs'
 import { compileStyles, configChanges } from './scripts/lib/config-diff.mjs'
-import { CATEGORIES, configDir, listConfigs, readKnownGaps } from './scripts/lib/configs.mjs'
+import {
+  CATEGORIES, configDir, listConfigs, NAME_PATTERN, readKnownGaps, refuseSaveRequest, saveConfig
+} from './scripts/lib/configs.mjs'
 import { buildDist } from './scripts/lib/dist.mjs'
 import { EXPORT_FILES, exportIssue, listReproductions } from './scripts/lib/export-issue.mjs'
 import {
@@ -215,6 +217,78 @@ function configChangesData(env, bootstrap) {
       for (const [name, changes] of results) {
         this.emitFile({ type: 'asset', fileName: fileOf(name), source: JSON.stringify(changes) })
       }
+    }
+  }
+}
+
+// The token editor's "Save as config" (src/js/token-editor.js), in dev only:
+// `POST <base>__playground/save-config` with `{ name, from, tokensCss,
+// description, category, force }` runs saveConfig() (scripts/lib/configs.mjs),
+// like `npm run save-config` but from the config being viewed. It writes
+// files from a browser request, so refuseSaveRequest() lets only the dev
+// server's own pages through. An existing config answers 409 until the panel
+// confirms the overwrite with `force`.
+function saveConfigEndpoint() {
+  const send = (response, status, body) => {
+    response.statusCode = status
+    response.setHeader('Content-Type', 'application/json')
+    response.end(JSON.stringify(body))
+  }
+
+  return {
+    name: 'save-config-endpoint',
+    apply: 'serve',
+    configureServer(server) {
+      const url = `${server.config.base}__playground/save-config`
+      server.middlewares.use(async (request, response, next) => {
+        if (new URL(request.url, 'http://localhost').pathname !== url) {
+          next()
+          return
+        }
+
+        const refusal = refuseSaveRequest({
+          method: request.method, contentType: request.headers['content-type'], origin: request.headers.origin, host: request.headers.host
+        })
+        if (refusal) {
+          send(response, 403, { error: refusal })
+          return
+        }
+
+        let body = ''
+        for await (const chunk of request) {
+          body += chunk
+          if (body.length > 1_000_000) {
+            send(response, 413, { error: 'Too large' })
+            return
+          }
+        }
+
+        let options
+        try {
+          const {
+            name, from, tokensCss, description, category, force
+          } = JSON.parse(body)
+          options = {
+            name: String(name ?? ''), from: String(from ?? 'working'), tokensCss: String(tokensCss ?? ''), description: String(description ?? ''), category: String(category ?? ''), force: force === true
+          }
+        } catch {
+          send(response, 400, { error: 'Invalid JSON' })
+          return
+        }
+
+        if (!options.force && fs.existsSync(configDir(options.name)) && NAME_PATTERN.test(options.name)) {
+          send(response, 409, { error: `configs/${options.name}/ already exists`, exists: true })
+          return
+        }
+
+        try {
+          const { isNew } = saveConfig(options)
+          server.config.logger.info(`Token editor: saved configs/${options.name}/ from ${options.from === 'working' ? 'src/styles/' : `configs/${options.from}/`}`, { timestamp: true })
+          send(response, 200, { name: options.name, isNew })
+        } catch (error) {
+          send(response, 400, { error: error.message })
+        }
+      })
     }
   }
 }
@@ -529,6 +603,6 @@ export default defineConfig(async ({ mode }) => {
       cssTarget,
       rolldownOptions: { input }
     },
-    plugins: [rejectUnreviewedImports(), inlinePrefsScript(base), issueExports(env, bootstrap), configChangesData(env, bootstrap), playgroundData(base, dist, bootstrap), bootstrapSourceData(env, bootstrap), keepStyleMarkers(), ...(base === '/' ? [] : [prefixRootUrls(base)])]
+    plugins: [rejectUnreviewedImports(), inlinePrefsScript(base), issueExports(env, bootstrap), configChangesData(env, bootstrap), saveConfigEndpoint(), playgroundData(base, dist, bootstrap), bootstrapSourceData(env, bootstrap), keepStyleMarkers(), ...(base === '/' ? [] : [prefixRootUrls(base)])]
   }
 })

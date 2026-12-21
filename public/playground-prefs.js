@@ -18,6 +18,14 @@
 // (dist/css/bootstrap.css, js/dist/), built from the same source by
 // scripts/lib/dist.mjs. ?css=dist&js=dist tests what users get.
 //
+// Token edits made in the token editor (src/js/token-editor.js) live in their
+// own localStorage entry, per what styles the page: the config's name,
+// `working` for src/styles/, or `issue:<name>` on a reproduction, which
+// compiles its own styles. They are stored unprefixed, with the prefix the
+// editor detected on that config, and applied here as inline custom
+// properties on <html>, after the primary hue, so they win over it and are
+// there before first paint. Embedded and chromeless views don't apply them.
+//
 // A page marked `<html data-playground-fixed>`, like the home page, keeps
 // Bootstrap's defaults: none of the preferences apply to it, but it can still
 // read and save them for the example pages.
@@ -39,6 +47,7 @@
   const URL_PARAMS = {
     theme: 'colorMode', dir: 'dir', primary: 'primary', font: 'font', fs: 'fontSize', zoom: 'zoom', config: 'config', css: 'css', js: 'js'
   }
+  const TOKENS_KEY = 'bootstrap-playground-tokens'
   const FONT_SIZES = new Set(['100', '125', '150', '200', '62.5'])
   const ZOOMS = new Set(['100', '125', '150', '200'])
 
@@ -50,17 +59,21 @@
     }
   }
 
-  // Sub-keys of a `$theme-colors` entry, mapped like Bootstrap's own `primary`.
-  const themeTokens = hue => ({
-    base: `var(--bs-${hue}-500)`,
-    fg: `light-dark(var(--bs-${hue}-600), var(--bs-${hue}-400))`,
-    'fg-emphasis': `light-dark(var(--bs-${hue}-800), var(--bs-${hue}-200))`,
-    bg: `var(--bs-${hue}-500)`,
-    'bg-subtle': `light-dark(var(--bs-${hue}-100), var(--bs-${hue}-900))`,
-    'bg-muted': `light-dark(var(--bs-${hue}-200), var(--bs-${hue}-800))`,
-    border: `light-dark(var(--bs-${hue}-300), var(--bs-${hue}-600))`,
-    'focus-ring': `light-dark(color-mix(in oklch, var(--bs-${hue}-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-${hue}-500) 75%, var(--bs-bg-body)))`,
-    contrast: 'var(--bs-white)'
+  const chromeless = params.get('chrome') === '0'
+  const embedded = chromeless || params.has('embed')
+
+  // Sub-keys of a `$theme-colors` entry, mapped like Bootstrap's own
+  // `primary`. The token editor's "Remint from a hue" asks for them unprefixed.
+  const themeTokens = (hue, prefix = 'bs-') => ({
+    base: `var(--${prefix}${hue}-500)`,
+    fg: `light-dark(var(--${prefix}${hue}-600), var(--${prefix}${hue}-400))`,
+    'fg-emphasis': `light-dark(var(--${prefix}${hue}-800), var(--${prefix}${hue}-200))`,
+    bg: `var(--${prefix}${hue}-500)`,
+    'bg-subtle': `light-dark(var(--${prefix}${hue}-100), var(--${prefix}${hue}-900))`,
+    'bg-muted': `light-dark(var(--${prefix}${hue}-200), var(--${prefix}${hue}-800))`,
+    border: `light-dark(var(--${prefix}${hue}-300), var(--${prefix}${hue}-600))`,
+    'focus-ring': `light-dark(color-mix(in oklch, var(--${prefix}${hue}-500) 50%, var(--${prefix}bg-body)), color-mix(in oklch, var(--${prefix}${hue}-500) 75%, var(--${prefix}bg-body)))`,
+    contrast: `var(--${prefix}white)`
   })
 
   // The toolbar's Font switch: the stack set on `--bs-body-font-family`, and
@@ -94,6 +107,31 @@
 
   const fixed = document.documentElement.hasAttribute('data-playground-fixed')
 
+  // What styles the page, for the token edits: a reproduction's own folder,
+  // or the config (`working` for src/styles/).
+  const base = window.playgroundBase ?? '/'
+  const issue = location.pathname.startsWith(base) ?
+    location.pathname.slice(base.length).match(/^issues\/([a-z0-9][a-z0-9-]*)\//)?.[1] :
+    undefined
+  const editKey = prefs => (issue ? `issue:${issue}` : prefs.config)
+
+  const readAllEdits = () => {
+    try {
+      return JSON.parse(localStorage.getItem(TOKENS_KEY)) ?? {}
+    } catch {
+      return {}
+    }
+  }
+
+  // `{ prefix, tokens: { 'radius-5': '0' } }` for the page as it is now.
+  const readEdits = (key = editKey(effective())) => {
+    const entry = readAllEdits()[key]
+    return { prefix: entry?.prefix ?? 'bs-', tokens: { ...entry?.tokens } }
+  }
+
+  // Inline custom properties set by the last apply(), removed by the next one.
+  let appliedEdits = []
+
   // Swapping the stylesheets needs the list of configs and the dist stylesheet's
   // URL, which only the module script (src/js/configs.js) has. It registers
   // itself here, and gets the whole preferences (`config` and `css`).
@@ -109,6 +147,12 @@
     }
 
     const html = document.documentElement
+
+    for (const property of appliedEdits) {
+      html.style.removeProperty(property)
+    }
+
+    appliedEdits = []
 
     if (prefs.colorMode === 'auto') {
       html.removeAttribute('data-bs-theme')
@@ -153,7 +197,19 @@
     const zoom = Number(prefs.zoom) / 100
     zoomStyle.textContent = zoom === 1 ?
       '' :
-      `body { zoom: ${zoom}; }\n:is(#playground-toolbar, #playground-palette, #playground-breakpoints, #playground-token-inspector) { zoom: ${1 / zoom}; }`
+      `body { zoom: ${zoom}; }\n:is(#playground-toolbar, #playground-palette, #playground-breakpoints, #playground-token-inspector, #playground-token-editor) { zoom: ${1 / zoom}; }`
+
+    // Token edits, after the hue so they win over it. Names and the var()
+    // references in values take the page's prefix; the dist stylesheet keeps `--bs-`.
+    if (!embedded) {
+      const { prefix: stored, tokens } = readEdits(editKey(prefs))
+      const prefix = prefs.css === 'dist' ? 'bs-' : stored
+      for (const [name, value] of Object.entries(tokens)) {
+        const property = `--${prefix}${name}`
+        html.style.setProperty(property, prefix ? value.replace(/var\(\s*--/g, `var(--${prefix}`) : value)
+        appliedEdits.push(property)
+      }
+    }
 
     configHandler?.(prefs)
   }
@@ -180,7 +236,29 @@
     return effective()
   }
 
-  const reset = () => save({ ...DEFAULTS })
+  // Saves the token edits of the page as it is now (see readEdits). No
+  // tokens left removes the entry.
+  const saveEdits = ({ prefix, tokens }, key = editKey(effective())) => {
+    const all = readAllEdits()
+    if (Object.keys(tokens).length > 0) {
+      all[key] = { prefix, tokens }
+    } else {
+      delete all[key]
+    }
+
+    try {
+      localStorage.setItem(TOKENS_KEY, JSON.stringify(all))
+    } catch {}
+
+    apply(effective())
+    window.dispatchEvent(new Event('playground-prefs'))
+  }
+
+  // Back to Bootstrap's defaults, the current page's token edits included.
+  const reset = () => {
+    saveEdits({ prefix: 'bs-', tokens: {} })
+    return save({ ...DEFAULTS })
+  }
 
   const setConfigHandler = handler => {
     configHandler = handler
@@ -203,7 +281,6 @@
     setTimeout(() => style.remove(), 3000)
   }
 
-  const chromeless = params.get('chrome') === '0'
   const frozen = params.has('freeze') && !['0', 'false'].includes(params.get('freeze'))
   const section = params.get('section')
 
@@ -257,7 +334,7 @@
     DEFAULTS,
     URL_PARAMS,
     FONTS,
-    embedded: params.has('embed') || chromeless,
+    embedded,
     fixed,
     frozen,
     read,
@@ -265,7 +342,11 @@
     save,
     reset,
     apply,
-    setConfigHandler
+    setConfigHandler,
+    themeTokens,
+    editKey,
+    readEdits,
+    saveEdits
   }
 
   apply(effective())
