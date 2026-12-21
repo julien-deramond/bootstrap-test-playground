@@ -1,0 +1,46 @@
+// What tokens can't express in Bootstrap 5's look, in Bootstrap's `custom`
+// cascade layer (after components, before helpers and utilities). Each rule is a
+// gap listed in README.md.
+
+@layer custom {
+  // v5's heading sizes grow with the viewport up to a fixed size (h1: 2.5rem from
+  // 1200px). v6's heading sizes come from the shared `--font-size-*` scale, which
+  // other components read too, so they stay and the headings are set here.
+  h1,
+  .h1 {
+    font-size: min(calc(1.375rem + 1.5vw), 2.5rem);
+  }
+
+  h2,
+  .h2 {
+    font-size: min(calc(1.325rem + .9vw), 2rem);
+  }
+
+  h3,
+  .h3 {
+    font-size: min(calc(1.3rem + .6vw), 1.75rem);
+  }
+
+  h4,
+  .h4 {
+    font-size: min(calc(1.275rem + .3vw), 1.5rem);
+  }
+
+  h5,
+  .h5 {
+    font-size: 1.25rem;
+  }
+
+  h6,
+  .h6 {
+    font-size: 1rem;
+  }
+
+  // v5 writes an alert's text in the theme's emphasis color, and spaces alerts
+  // with a bottom margin. v6 reads the theme's `fg`, which an outline button
+  // needs to be the theme color, and has no margin token.
+  .alert {
+    margin-bottom: 1rem;
+    color: var(--theme-fg-emphasis, var(--alert-color));
+  }
+}

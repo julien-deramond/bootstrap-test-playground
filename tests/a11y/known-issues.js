@@ -29,6 +29,8 @@
 // gets removed and the tracking issue checked (see "Upstream issue tracking"
 // in CLAUDE.md).
 /* eslint-disable max-lines -- one list of entries, grouped by issue: splitting it would only hide them */
+import v5 from './known-v5.js'
+
 export default [
   {
     rule: 'color-contrast',
@@ -2236,5 +2238,7 @@ export default [
     rule: 'hidden-stop',
     pages: ['/pages/cheatsheet.html'],
     reason: 'Bootstrap\'s cheatsheet example: from 1200px its header is fixed and its section headings sticky, with no scroll-padding, so walking back with Shift+Tab scrolls links and controls under them'
-  }
+  },
+  // Bootstrap 5's own colors and sizes in configs/v5
+  ...v5
 ]

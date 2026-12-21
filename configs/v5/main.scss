@@ -1,0 +1,340 @@
+// Bootstrap 5.3's default look, configured on Bootstrap v6 tokens only. Every
+// value comes from Bootstrap 5.3's compiled CSS (`dist/css/bootstrap.css`), and
+// `npm run check-v5` compares them with the pinned `bootstrap5` dev dependency:
+// the :root custom properties and a set of components, in light and dark.
+//
+// The mapping, Bootstrap 5 custom property → v6 token:
+//
+//   --bs-primary … --bs-dark        → theme "base" (v5 has no "accent" or "inverse": they keep
+//                                      their v6 roles, on v5's indigo and gray)
+//   --bs-*-text-emphasis            → theme "fg-emphasis"
+//   --bs-*-bg-subtle                → theme "bg-subtle"
+//   --bs-*-border-subtle            → theme "border"
+//   --bs-body-bg, --bs-body-color   → --bg-body, --fg-body
+//   --bs-tertiary-bg, -secondary-bg → --bg-1, --bg-2
+//   --bs-secondary-color, -tertiary → --fg-1, --fg-2
+//   --bs-border-radius (-sm, -lg)   → --radius-4 (--radius-3, --radius-5)
+//
+// The Sass variables of v5 ($blue, $gray-500, $border-radius…) don't exist in v6:
+// each is a Sass option or a token here, with its v5 name in the comments.
+
+@use "bootstrap/scss/bootstrap" with (
+  $enable-gradients: false,
+  $color-mode-type: "data",
+
+  // Hues, v5's $blue … $cyan. The tints and shades of v6 (--blue-100 … --blue-900)
+  // are mixed from them, so they don't match v5's $blue-100 … $blue-900.
+  $blue: #0d6efd,
+  $indigo: #6610f2,
+  $purple: #6f42c1,
+  $pink: #d63384,
+  $red: #dc3545,
+  $orange: #fd7e14,
+  $yellow: #ffc107,
+  $green: #198754,
+  $teal: #20c997,
+  $cyan: #0dcaf0,
+  $gray: #6c757d,
+
+  // v5's $gray-100 … $gray-900, exactly.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #e9ecef,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #adb5bd,
+    --gray-600: #6c757d,
+    --gray-700: #495057,
+    --gray-800: #343a40,
+    --gray-900: #212529,
+  ),
+
+  // v5's $border-radius-sm, $border-radius, $border-radius-lg and $border-radius-xl
+  // are --radius-3, -4, -5 and -9 of v6's scale.
+
+  $root-tokens: (
+    --body-font-family: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
+    --font-mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
+
+    --link-color: light-dark(#0d6efd, #6ea8fe),
+    --link-hover-color: light-dark(#0a58ca, #8bb9fe),
+    --link-underline-offset: auto,
+    --code-color: light-dark(#d63384, #e685b5),
+
+    --border-color: light-dark(#dee2e6, #495057),
+    --border-color-translucent: light-dark(rgb(0 0 0 / 17.5%), rgb(255 255 255 / 15%)),
+
+    --focus-ring-width: .25rem,
+    --focus-ring-offset: 0,
+    --focus-ring-color: light-dark(rgb(13 110 253 / 25%), rgb(13 110 253 / 25%)),
+
+    --btn-input-min-height: 2.375rem,
+    --btn-input-border-radius: var(--radius-4),
+    --btn-input-sm-min-height: 1.9375rem,
+    --btn-input-sm-padding-y: .25rem,
+    --btn-input-sm-padding-x: .5rem,
+    --btn-input-sm-line-height: 1.5,
+    --btn-input-sm-border-radius: var(--radius-3),
+    --btn-input-lg-min-height: 3rem,
+    --btn-input-lg-padding-y: .5rem,
+    --btn-input-lg-padding-x: 1rem,
+    --btn-input-lg-font-size: 1.25rem,
+    --btn-input-lg-line-height: 1.5,
+    --btn-input-lg-border-radius: var(--radius-5),
+  ),
+
+  // v5's $box-shadow, -sm, -lg and -inset. xs and xl don't exist in v5: v6's stay.
+  $shadows: (
+    null: 0 .5rem 1rem rgb(0 0 0 / 15%),
+    xs: 0 .0625rem .125rem rgb(0 0 0 / 7.5%),
+    sm: 0 .125rem .25rem rgb(0 0 0 / 7.5%),
+    lg: 0 1rem 3rem rgb(0 0 0 / 17.5%),
+    xl: 0 1.5rem 4rem rgb(0 0 0 / 20%),
+    inset: inset 0 1px 2px rgb(0 0 0 / 7.5%),
+  ),
+
+  // Pass whole sub-maps: a theme listed here replaces Bootstrap's.
+  // "base" is v5's --bs-<theme>, and "bg-subtle", "border" and "fg-emphasis" its
+  // --bs-<theme>-bg-subtle, -border-subtle and -text-emphasis. "fg" colors the text of
+  // outline, subtle and text buttons, badges and links: v5's base color in light mode,
+  // as v5 draws them, and its lighter -text-emphasis in dark mode, where the base colors
+  // have 2.1:1 to 3.4:1 on the dark surface (v5 keeps them, and fails WCAG AA there).
+  $theme-colors: (
+    "primary": (
+      "base": #0d6efd,
+      "fg": light-dark(#0d6efd, #6ea8fe),
+      "fg-emphasis": light-dark(#052c65, #6ea8fe),
+      "bg": #0d6efd,
+      "bg-subtle": light-dark(#cfe2ff, #031633),
+      "bg-muted": light-dark(#9ec5fe, #084298),
+      "border": light-dark(#9ec5fe, #084298),
+      "focus-ring": rgb(49 132 253 / 50%),
+      "contrast": #fff
+    ),
+    "secondary": (
+      "base": #6c757d,
+      "fg": light-dark(#6c757d, #a7acb1),
+      "fg-emphasis": light-dark(#2b2f32, #a7acb1),
+      "bg": #6c757d,
+      "bg-subtle": light-dark(#e2e3e5, #161719),
+      "bg-muted": light-dark(#c4c8cb, #41464b),
+      "border": light-dark(#c4c8cb, #41464b),
+      "focus-ring": rgb(130 138 145 / 50%),
+      "contrast": #fff
+    ),
+    "success": (
+      "base": #198754,
+      "fg": light-dark(#198754, #75b798),
+      "fg-emphasis": light-dark(#0a3622, #75b798),
+      "bg": #198754,
+      "bg-subtle": light-dark(#d1e7dd, #051b11),
+      "bg-muted": light-dark(#a3cfbb, #0f5132),
+      "border": light-dark(#a3cfbb, #0f5132),
+      "focus-ring": rgb(60 153 110 / 50%),
+      "contrast": #fff
+    ),
+    "info": (
+      "base": #0dcaf0,
+      "fg": light-dark(#0dcaf0, #6edff6),
+      "fg-emphasis": light-dark(#055160, #6edff6),
+      "bg": #0dcaf0,
+      "bg-subtle": light-dark(#cff4fc, #032830),
+      "bg-muted": light-dark(#9eeaf9, #087990),
+      "border": light-dark(#9eeaf9, #087990),
+      "focus-ring": rgb(11 172 204 / 50%),
+      "contrast": #000
+    ),
+    "warning": (
+      "base": #ffc107,
+      "fg": light-dark(#ffc107, #ffda6a),
+      "fg-emphasis": light-dark(#664d03, #ffda6a),
+      "bg": #ffc107,
+      "bg-subtle": light-dark(#fff3cd, #332701),
+      "bg-muted": light-dark(#ffe69c, #997404),
+      "border": light-dark(#ffe69c, #997404),
+      "focus-ring": rgb(217 164 6 / 50%),
+      "contrast": #000
+    ),
+    "danger": (
+      "base": #dc3545,
+      "fg": light-dark(#dc3545, #ea868f),
+      "fg-emphasis": light-dark(#58151c, #ea868f),
+      "bg": #dc3545,
+      "bg-subtle": light-dark(#f8d7da, #2c0b0e),
+      "bg-muted": light-dark(#f1aeb5, #842029),
+      "border": light-dark(#f1aeb5, #842029),
+      "focus-ring": rgb(225 83 97 / 50%),
+      "contrast": #fff
+    ),
+    "light": (
+      "base": #f8f9fa,
+      "fg": light-dark(#f8f9fa, #f8f9fa),
+      "fg-emphasis": light-dark(#495057, #f8f9fa),
+      "bg": #f8f9fa,
+      "bg-subtle": light-dark(#fcfcfd, #343a40),
+      "bg-muted": light-dark(#e9ecef, #495057),
+      "border": light-dark(#e9ecef, #495057),
+      "focus-ring": rgb(211 212 213 / 50%),
+      "contrast": #000
+    ),
+    "dark": (
+      "base": #212529,
+      "fg": light-dark(#212529, #dee2e6),
+      "fg-emphasis": light-dark(#495057, #dee2e6),
+      "bg": #212529,
+      "bg-subtle": light-dark(#ced4da, #1a1d20),
+      "bg-muted": light-dark(#adb5bd, #343a40),
+      "border": light-dark(#adb5bd, #343a40),
+      "focus-ring": rgb(66 70 73 / 50%),
+      "contrast": #fff
+    ),
+    // v6's roles with no v5 theme, on v5's colors.
+    "accent": (
+      "base": #6610f2,
+      "fg": light-dark(#6610f2, #a370f7),
+      "fg-emphasis": light-dark(#290660, #a370f7),
+      "bg": #6610f2,
+      "bg-subtle": light-dark(#e0cffc, #140730),
+      "bg-muted": light-dark(#c29ffa, #3d0a91),
+      "border": light-dark(#c29ffa, #3d0a91),
+      "focus-ring": rgb(125 52 244 / 50%),
+      "contrast": #fff
+    ),
+    "inverse": (
+      "base": light-dark(#212529, #f8f9fa),
+      "fg": light-dark(#212529, #f8f9fa),
+      "fg-emphasis": light-dark(#000, #fff),
+      "bg": light-dark(#212529, #f8f9fa),
+      "bg-subtle": light-dark(#f8f9fa, #212529),
+      "bg-muted": light-dark(#e9ecef, #343a40),
+      "border": light-dark(#ced4da, #495057),
+      "focus-ring": rgb(66 70 73 / 50%),
+      "contrast": light-dark(#fff, #212529)
+    ),
+  ),
+
+  // v5's body, tertiary and secondary backgrounds, then its border colors up to the next step.
+  $theme-bgs: (
+    "body": light-dark(#fff, #212529),
+    "1": light-dark(#f8f9fa, #2b3035),
+    "2": light-dark(#e9ecef, #343a40),
+    "3": light-dark(#dee2e6, #495057),
+    "4": light-dark(#ced4da, #6c757d),
+  ),
+
+  // v5's body, secondary and tertiary text. v5 has two muted levels where v6 has four,
+  // and v6's pages write muted text in --fg-1 to --fg-3: the three take v5's secondary
+  // color (4.5:1 or better, where the tertiary 50% has 2.9:1) and --fg-4, the level for
+  // placeholders and disabled text, takes the tertiary one.
+  $theme-fgs: (
+    "body": light-dark(#212529, #dee2e6),
+    "1": light-dark(rgb(33 37 41 / 75%), rgb(222 226 230 / 75%)),
+    "2": light-dark(rgb(33 37 41 / 75%), rgb(222 226 230 / 75%)),
+    "3": light-dark(rgb(33 37 41 / 75%), rgb(222 226 230 / 75%)),
+    "4": light-dark(rgb(33 37 41 / 50%), rgb(222 226 230 / 50%)),
+  ),
+
+  $theme-borders: (
+    "body": light-dark(#dee2e6, #495057),
+    "muted": light-dark(#e9ecef, #343a40),
+    "subtle": light-dark(#e9ecef, #343a40),
+    "emphasized": light-dark(#ced4da, #6c757d),
+  ),
+
+  // v5 draws an outline button's border in the theme color, v6 in a lighter "border" step.
+  // The outline variant is passed whole: a variant listed here replaces Bootstrap's.
+  $button-variants: (
+    "outline": (
+      "base": (
+        "bg": "transparent",
+        "color": "fg",
+        "border-color": "bg"
+      ),
+      "hover": (
+        "bg": "bg",
+        "color": "contrast",
+        "border-color": "bg"
+      ),
+      "active": (
+        "bg": "bg",
+        "color": "contrast",
+        "border-color": "bg"
+      )
+    ),
+  ),
+
+  $button-tokens: (
+    --btn-border-radius: var(--btn-input-border-radius),
+  ),
+
+  // v5's headings: margin-bottom .5rem. Their sizes are in _custom.scss.
+  $type-tokens: (
+    --heading-margin-bottom: .5rem,
+  ),
+
+  // v5's form controls: no inset shadow, a #e9ecef disabled field.
+  $form-control-tokens: (
+    --control-box-shadow: none,
+    --control-placeholder-color: var(--fg-4),
+    --control-disabled-bg: var(--bg-2),
+    --control-border-radius: var(--radius-4),
+  ),
+
+  $form-text-tokens: (
+    --form-text-color: var(--fg-1),
+  ),
+
+  $card-tokens: (
+    --card-spacer-y: 1rem,
+    --card-spacer-x: 1rem,
+    --card-border-color: var(--border-color-translucent),
+    --card-border-radius: var(--radius-4),
+    --card-cap-padding-y: .5rem,
+    --card-cap-padding-x: 1rem,
+    --card-cap-bg: light-dark(rgb(33 37 41 / 3%), rgb(222 226 230 / 3%)),
+  ),
+
+  $badge-tokens: (
+    --badge-padding-x: .65em,
+    --badge-padding-y: .35em,
+    --badge-font-size: .75em,
+    --badge-font-weight: var(--font-weight-bold),
+    --badge-border-width: 0,
+    --badge-border-radius: var(--radius-4),
+  ),
+
+  $list-group-tokens: (
+    --list-group-border-radius: var(--radius-4),
+    --list-group-item-padding-y: .5rem,
+  ),
+
+  $progress-tokens: (
+    --progress-font-size: .75rem,
+    --progress-border-radius: var(--radius-4),
+    --progress-box-shadow: none,
+  ),
+
+  // v5's checkbox is 1em with a .25em corner, and its radio 1em too.
+  $check-tokens: (
+    --check-size: 1em,
+    --check-border-radius: .25em,
+  ),
+
+  $radio-tokens: (
+    --radio-size: 1em,
+  ),
+
+  // v5 writes a table's text in the emphasis color: black, or white in dark mode.
+  $table-tokens: (
+    --table-color: light-dark(#000, #fff),
+  ),
+
+  $alert-tokens: (
+    --alert-padding-x: 1rem,
+    --alert-padding-y: 1rem,
+    --alert-border-radius: var(--radius-4),
+  ),
+);
+
+// Your own Sass, with access to Bootstrap's mixins and functions.
+@use "custom";
