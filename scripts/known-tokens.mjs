@@ -92,6 +92,9 @@ export default [
   { kind: 'unused', reason: 'scale step, for users and utilities', pattern: /^--(spacer|radius|z|font-size|line-height)-(n?\d+|\d*x[sl])$/ },
   { kind: 'unused', reason: 'scale step, for users and utilities', tokens: ['--box-shadow-xs', '--font-weight-light', '--font-weight-lighter'] },
   {
+    kind: 'unused', configs: ['v5'], reason: 'the config sets `$shadows` to Bootstrap 5’s fixed values, which the shadow color, strength and opacity tokens no longer feed', tokens: ['--sc', '--so', '--shadow-color', '--shadow-strength']
+  },
+  {
     kind: 'unused', configs: ['utilities-custom'], reason: 'the config’s `variables` list exposes each .text-shadow-* value, for users', tokens: ['--text-shadow']
   },
   {
