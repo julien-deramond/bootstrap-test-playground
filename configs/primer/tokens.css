@@ -1,0 +1,4 @@
+/*
+ * Nothing at runtime: Primer's look is all Sass configuration in main.scss,
+ * and its font is the system stack, so there is no @font-face to declare.
+ */

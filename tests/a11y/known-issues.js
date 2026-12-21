@@ -123,7 +123,8 @@ export default [
       '/pages/focus.html',
       '/pages/forms-matrix.html',
       '/pages/states.html',
-      '/pages/theme-matrix.html'
+      '/pages/theme-matrix.html',
+      '/screens/settings.html'
     ],
     issue: 183
   },
@@ -379,7 +380,8 @@ export default [
       '/pages/states.html',
       '/pages/sticky-footer-navbar.html',
       '/pages/theme-matrix.html',
-      '/pages/utility-api.html'
+      '/pages/utility-api.html',
+      '/screens/settings.html'
     ],
     issue: 183
   },
@@ -891,6 +893,7 @@ export default [
       '/screens/onboarding.html',
       '/screens/playground.html',
       '/screens/products.html',
+      '/screens/settings.html',
       '/screens/tasks.html'
     ],
     reason: 'gray-cool config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
@@ -986,6 +989,7 @@ export default [
       '/screens/onboarding.html',
       '/screens/playground.html',
       '/screens/products.html',
+      '/screens/settings.html',
       '/screens/tasks.html'
     ],
     reason: 'gray-warm config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
@@ -1387,16 +1391,88 @@ export default [
     rule: 'color-contrast',
     target: /^\.bg-(success\.p-2|opacity-\d+)/,
     themes: ['light'],
-    configs: ['high-contrast', 'mono'],
+    configs: ['high-contrast', 'mono', 'primer'],
     pages: ['/kitchen-sink/utilities-background.html'],
     issue: 576
   },
   {
     rule: 'color-contrast',
     target: /\.nav-pills > \.active\.nav-link/,
-    configs: ['shadcn', 'material'],
+    configs: ['shadcn', 'material', 'primer'],
     pages: ['/kitchen-sink/components-navbar.html'],
     issue: 579
+  },
+  {
+    rule: 'color-contrast',
+    target: /^\.bg-[23] > div:nth-child\(\d+\) > /,
+    themes: ['dark'],
+    configs: ['primer'],
+    pages: ['/pages/focus.html'],
+    reason: 'primer config: Primer\'s own dark text colors (--fgColor-accent, -success, -danger, -done, -attention and -muted) over its translucent muted backgrounds and its control hover and active surfaces (--bg-2, --bg-3), under 4.5:1. The same text passes on the page background'
+  },
+  {
+    rule: 'color-contrast',
+    target: /^\.theme-(accent|secondary) > t[dh]/,
+    themes: ['dark'],
+    configs: ['primer'],
+    pages: ['/kitchen-sink/content-tables.html'],
+    reason: 'primer config: Primer\'s dark --fgColor-done and --fgColor-muted over its translucent --bgColor-done-muted and --bgColor-neutral-muted, as the table rows mix them, under 4.5:1'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#3fb950 on #363d35',
+    themes: ['dark'],
+    configs: ['primer'],
+    pages: ['/kitchen-sink/utilities-z-index.html'],
+    reason: 'primer config: Primer\'s dark --fgColor-success over the docs example\'s stacked translucent boxes, under 4.5:1'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#137cef on #111d2e',
+    themes: ['dark'],
+    configs: ['primer'],
+    pages: ['/pages/forced-colors.html', '/pages/states.html'],
+    reason: 'primer config: Bootstrap\'s pressed text button darkens Primer\'s dark --fgColor-accent, which lands under 4.5:1 on --bgColor-accent-muted'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#9960ed on #252139',
+    themes: ['dark'],
+    configs: ['primer'],
+    pages: ['/pages/states.html'],
+    reason: 'primer config: Bootstrap\'s pressed text button darkens Primer\'s dark --fgColor-done, which lands under 4.5:1 on --bgColor-done-muted'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#dedede on #7c37e0',
+    themes: ['dark'],
+    configs: ['primer'],
+    pages: ['/pages/states.html'],
+    reason: 'primer config: Bootstrap\'s pressed state darkens Primer\'s dark --bgColor-done-emphasis under the white text, below 4.5:1'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#dedede on #925700',
+    themes: ['dark'],
+    configs: ['primer'],
+    pages: ['/pages/states.html'],
+    reason: 'primer config: Bootstrap\'s pressed state darkens Primer\'s dark --bgColor-attention-emphasis under the white text, below 4.5:1'
+  },
+  {
+    rule: 'target-size',
+    configs: ['primer'],
+    pages: [
+      '/kitchen-sink/components-pagination.html',
+      '/kitchen-sink/content-reboot.html',
+      '/pages/blog.html',
+      '/pages/cheatsheet.html',
+      '/pages/checkout.html',
+      '/pages/elements.html',
+      '/pages/marketing-product.html',
+      '/pages/stress-narrow.html',
+      '/screens/cards.html'
+    ],
+    reason: 'primer config: Primer\'s 16px checkboxes and radios, its 28px small controls and its 14px body text, whose one-line links and summaries go under WCAG 2.2\'s 24px target size'
   },
   {
     rule: 'color-contrast',

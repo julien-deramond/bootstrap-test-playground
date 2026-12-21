@@ -1,0 +1,124 @@
+// What tokens can't express in Primer's look, in Bootstrap's `custom` cascade
+// layer (after components, before helpers and utilities). Each rule is a gap,
+// listed in README.md.
+
+@layer custom {
+  // Primer draws its focus outline 2px inside the border on buttons
+  // (--focus-outline-offset: -2px). Bootstrap's buttons set
+  // --focus-ring-offset: 1px on themselves, over the root token.
+  :is(.btn-solid, .btn-outline, .btn-subtle, .btn-text, .btn-icon, .btn-link):focus-visible {
+    --focus-ring-offset: -2px;
+  }
+
+  // A filled button keeps the outline visible with a 3px inner ring in its
+  // text color (Primer's primary button: inset 0 0 0 3px --fgColor-onEmphasis).
+  .btn-solid:focus-visible {
+    box-shadow: inset 0 0 0 3px var(--theme-contrast);
+  }
+
+  // Filled buttons have a border of their own: --borderColor-translucent on
+  // the primary button, --control-borderColor-rest on the default one.
+  // Bootstrap's solid button takes its border from the theme's "bg".
+  .btn-solid {
+    --btn-border-color: var(--border-color-translucent);
+
+    &:hover {
+      --btn-hover-border-color: var(--border-color-translucent);
+    }
+
+    &:active,
+    &.active,
+    &.show,
+    &.btn-check:has(input:checked) {
+      --btn-active-border-color: var(--border-color-translucent);
+    }
+  }
+
+  // The default button: --button-default-*. Its hover and active colors are
+  // their own values, lighter in dark mode, where Bootstrap darkens "bg".
+  .btn-solid.theme-secondary {
+    --btn-border-color: var(--border-color);
+    box-shadow: 0 1px 0 0 light-dark(#1f23280a, #0000);
+
+    &:hover {
+      --btn-hover-bg: light-dark(#eff2f5, #262c36);
+      --btn-hover-border-color: var(--border-color);
+    }
+
+    &:active,
+    &.active,
+    &.show,
+    &.btn-check:has(input:checked) {
+      --btn-active-bg: light-dark(#e6eaef, #2a313c);
+      --btn-active-border-color: var(--border-color);
+    }
+  }
+
+  // The primary button: --button-primary-bgColor-hover and -active, also
+  // lighter in dark mode
+  .btn-solid.theme-success {
+    &:hover {
+      --btn-hover-bg: light-dark(#1c8139, #29903b);
+    }
+
+    &:active,
+    &.active,
+    &.show,
+    &.btn-check:has(input:checked) {
+      --btn-active-bg: light-dark(#197935, #2e9a40);
+    }
+  }
+
+  // The danger button rests on the default button's colors with red text,
+  // then fills red (--button-danger-*). Bootstrap's outline button takes its
+  // border from the theme and has no background.
+  .btn-outline.theme-danger {
+    --btn-bg: light-dark(#f6f8fa, #212830);
+    --btn-color: light-dark(#d1242f, #fa5e55);
+    --btn-border-color: var(--border-color);
+
+    &:hover {
+      --btn-hover-bg: light-dark(#cf222e, #b62324);
+      --btn-hover-color: #fff;
+      --btn-hover-border-color: var(--border-color-translucent);
+    }
+
+    &:active,
+    &.active,
+    &.show,
+    &.btn-check:has(input:checked) {
+      --btn-active-bg: light-dark(#a40e26, #da3633);
+      --btn-active-color: #fff;
+      --btn-active-border-color: var(--border-color-translucent);
+    }
+  }
+
+  // Disabled buttons take their own colors (--button-*-disabled), where
+  // Bootstrap fades the whole button with one opacity
+  :is(.btn-solid, .btn-outline):is(:disabled, .disabled) {
+    --btn-disabled-bg: light-dark(#eff2f5, #212830);
+    --btn-disabled-border-color: light-dark(#818b981a, #656c761a);
+  }
+
+  :is(.btn-solid, .btn-outline, .btn-subtle, .btn-text):is(:disabled, .disabled) {
+    --btn-disabled-color: light-dark(#818b98, #656c76);
+  }
+
+  .btn-solid.theme-success:is(:disabled, .disabled) {
+    --btn-disabled-bg: light-dark(#95d8a6, #105823);
+    --btn-disabled-color: light-dark(#fffc, #fff6);
+    --btn-disabled-border-color: light-dark(#95d8a6, #105823);
+  }
+
+  // UnderlineNav: the selected tab's underline is coral
+  // (--underlineNav-borderColor-active) while its text stays --fgColor-default.
+  // Bootstrap draws the underline in currentcolor.
+  .nav-underline .nav-link.active,
+  .nav-underline .show > .nav-link {
+    border-block-end-color: light-dark(#fd8c73, #f78166);
+  }
+
+  .nav-underline .nav-link:not(.active):hover {
+    border-block-end-color: light-dark(#d1d9e0b3, #3d444db3);
+  }
+}
