@@ -968,7 +968,7 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
     event.preventDefault()
     const data = Object.fromEntries(new FormData(saveForm))
     const body = {
-      name: data.name.trim(), from: state.base, layers: state.layers, tokensCss: Object.keys(state.edits).length > 0 ? tokensCss(state.edits, { base: state.base, layers: state.layers }) : '', description: data.description.trim(), category: data.category
+      name: data.name.trim(), from: state.base, layers: state.layers, tokensCss: editCountOf() > 0 ? tokensCss(state.edits, { base: state.base, layers: state.layers, components: state.rules.map(rule => ({ ...rule, also: alsoOf(rule) })) }) : '', description: data.description.trim(), category: data.category
     }
     saveStatus.textContent = 'Saving…'
     let result = await post(body).catch(error => ({ status: 0, error: error.message }))

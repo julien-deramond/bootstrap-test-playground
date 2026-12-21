@@ -37,8 +37,9 @@
 // `@layer custom { … }`, the convention of src/styles/tokens.css. Layer order
 // is set by the first time a name appears, and this style is created before
 // Bootstrap's stylesheets: alone, `custom` would become the first layer, the
-// weakest. So the style starts with Bootstrap's own layer statement, read by
-// the editor from the loaded CSS and stored with the edits like the prefix.
+// weakest. So the style starts with the page's layer order, read by the
+// editor from the loaded CSS and stored with the edits like the prefix, or
+// Bootstrap's own statement when there's none.
 // It's also kept last in <head>, so it wins over a config's own
 // `@layer custom` rules of the same specificity.
 //
