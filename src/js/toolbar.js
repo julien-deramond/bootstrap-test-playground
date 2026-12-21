@@ -25,7 +25,9 @@
 // shows under automation, so tests and screenshots don't see it.
 
 import { mountBreakpointIndicator } from './breakpoint-indicator.js'
-import { groupConfigs } from './configs.js'
+import {
+  describeConfig, groupConfigs, joinConfig, parseConfig
+} from './configs.js'
 import { mountPalette, paletteShortcut } from './palette.js'
 import { FONT_OPTIONS } from './fonts.js'
 import { siblings } from './page-index.js'
@@ -182,15 +184,19 @@ const styles = `
   .category legend span { font-weight: 400; opacity: .55; }
   .config { position: relative; display: grid; gap: 2px; padding: 6px 8px; border: 1px solid transparent; border-radius: 6px; }
   .config:hover { background: rgb(255 255 255 / .05); }
-  .config:has(input:checked) { background: rgb(122 167 255 / .12); border-color: rgb(122 167 255 / .5); }
-  .config:has(input:focus-visible) { outline: 2px solid #7aa7ff; outline-offset: 1px; }
-  .config label { display: grid; gap: 2px; cursor: pointer; }
-  .config label::after { position: absolute; inset: 0; content: ""; }
+  .config:has(input[type="radio"]:checked) { background: rgb(122 167 255 / .12); border-color: rgb(122 167 255 / .5); }
+  .config:has(input[type="checkbox"]:checked) { border-color: rgb(122 167 255 / .5); border-style: dashed; }
+  .config:has(input[type="radio"]:focus-visible) { outline: 2px solid #7aa7ff; outline-offset: 1px; }
+  .config > label { display: grid; gap: 2px; cursor: pointer; }
+  .config > label::after { position: absolute; inset: 0; content: ""; }
   .config-name { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
   .config-description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; opacity: .7; }
   .config-description code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
   .config-meta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-self: start; font-size: 11px; }
   .config-meta a { font-weight: 400; color: #9ab8ff; }
+  .layer { display: inline-flex; gap: 4px; align-items: center; padding: 0 6px 0 4px; cursor: pointer; border: 1px solid rgb(255 255 255 / .25); border-radius: 999px; }
+  .layer:has(> input:disabled) { cursor: default; opacity: .45; }
+  .layer input { margin: 0; accent-color: #7aa7ff; }
   .badge { padding: 0 6px; border: 1px solid rgb(255 255 255 / .25); border-radius: 999px; opacity: .8; }
   .note { margin: 8px 0 0; padding: 6px 8px; font-size: 11px; background: rgb(255 200 80 / .1); border-radius: 6px; }
   .empty { padding: 12px; text-align: center; opacity: .6; }
@@ -229,15 +235,20 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
   }
 
   const configNamed = name => configs.find(config => config.name === name)
+  // The current config as a base and its layers (`square+dark-first`).
+  const composition = current => parseConfig(current.config, configs)
 
-  // Auto, Light and Dark, the custom color modes of the current config
-  // (configs/color-modes-custom/), and the current one if it's another, set
-  // with ?theme=.
-  const colorModes = current => [...new Set([
-    ...COLOR_MODES,
-    ...(configNamed(current.config)?.colorModes ?? []),
-    current.colorMode
-  ])]
+  // Auto, Light and Dark, the custom color modes of every part of the current
+  // config (configs/color-modes-custom/), and the current one if it's another,
+  // set with ?theme=.
+  const colorModes = current => {
+    const { base, layers } = composition(current)
+    return [...new Set([
+      ...COLOR_MODES,
+      ...[base, ...layers].flatMap(name => configNamed(name)?.colorModes ?? []),
+      current.colorMode
+    ])]
+  }
 
   let render = () => {}
   let togglePanel = () => {}
@@ -327,6 +338,9 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
   const working = {
     name: 'working', label: 'src/styles', category: 'baseline', description: 'The working copy in `src/styles/`, what pages use until a config is applied.', gaps: []
   }
+  // A tokens-only config can also go on top of the base as a layer: its
+  // tokens.css only (src/js/config-composition.js). `default` would add nothing.
+  const layerable = ({ name, tokensOnly }) => tokensOnly && name !== 'default'
   const configRow = ({ name, label, description, gaps, tokensOnly }) => `
     <div class="config" data-config="${escapeHtml(name)}" data-search="${escapeHtml(`${name} ${label ?? ''} ${description}`.toLowerCase())}">
       <label>
@@ -334,10 +348,11 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
         <span class="config-name">${escapeHtml(label ?? name)}</span>
         ${description ? `<span class="config-description">${inlineCode(description)}</span>` : ''}
       </label>
-      ${(tokensOnly && name !== 'default') || gaps.length > 0 ?
+      ${layerable({ name, tokensOnly }) || gaps.length > 0 ?
         `
         <span class="config-meta">
-          ${tokensOnly && name !== 'default' ? '<span class="badge" title="Only changes tokens.css, so it also applies on top of the prebuilt dist">tokens only</span>' : ''}
+          ${layerable({ name, tokensOnly }) ? '<span class="badge" title="Only changes tokens.css, so it also applies on top of the prebuilt dist">tokens only</span>' : ''}
+          ${layerable({ name, tokensOnly }) ? `<label class="layer" title="Apply its tokens.css on top of the config picked above, like ?config=square+${escapeHtml(name)}"><input type="checkbox" name="layer" value="${escapeHtml(name)}" aria-label="Layer ${escapeHtml(name)} on top"${swappable ? '' : ' disabled'}>Layer</label>` : ''}
           ${gaps.map(issue => `<a href="${REPOSITORY_URL}/issues/${issue}" target="_blank" rel="noopener" title="Known gap: tracking issue #${issue}">#${issue}</a>`).join('')}
         </span>` :
         ''}
@@ -512,7 +527,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
   })[kind]
   const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`
 
-  const renderChangesList = (name, dist, { tokens, rules }) => {
+  const renderChangesList = (name, dist, { tokens, rules }, layers) => {
     const entries = ['changed', 'added', 'removed'].flatMap(kind => tokens[kind].map(entry => ({ ...entry, kind })))
     const line = entry => `<li>${tokenLine(entry)}</li>`
     const isGlobal = entry => entry.selector === ':root' && !entry.context
@@ -532,7 +547,8 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
     changesStatus.innerHTML = [
       dist ? 'With the CSS from dist, only <code>tokens.css</code> applies. ' : '',
       entries.length ? `Compared with <code>default</code>, ${counts}.` : 'Compared with <code>default</code>, no token changes.',
-      ruleCount ? ` ${plural(ruleCount, 'rule')} differ too: ${command} lists them.` : ''
+      ruleCount ? ` ${plural(ruleCount, 'rule')} differ too: ${command} lists them.` : '',
+      layers.length ? ` Not counted: the tokens.css of ${layers.map(code).join(', ')} on top.` : ''
     ].join('')
     changesList.innerHTML = [
       global.length ? `<h4>Global <span>${global.length}</span></h4><ul>${global.map(line).join('')}</ul>` : '',
@@ -541,13 +557,13 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
   }
 
   const renderChanges = current => {
-    const name = configNamed(current.config) ? current.config : 'working'
+    const { base: name, layers } = composition(current)
     const dist = current.css === 'dist'
     changesToggle.hidden = !swappable || name === 'default'
     changesToggle.querySelector('.changes-name').textContent = name === 'working' ? 'src/styles' : name
     const open = !changesToggle.hidden && changesToggle.getAttribute('aria-expanded') === 'true'
     changesBox.hidden = !open
-    const key = `${name}|${dist}`
+    const key = `${name}|${dist}|${layers.join('+')}`
     if (!open) {
       // Load it again next time: the working copy may change meanwhile.
       shownChanges = ''
@@ -565,7 +581,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
       .then(response => (response.ok ? response.json() : Promise.reject(new Error(`${response.status} ${response.statusText}`))))
       .then(changes => {
         if (shownChanges === key) {
-          renderChangesList(name, dist, dist ? changes.dist : changes)
+          renderChangesList(name, dist, dist ? changes.dist : changes, layers)
         }
       }, error => {
         if (shownChanges === key) {
@@ -579,7 +595,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
   // tokens make the page another config, which screenshots and reports start from.
   const describe = current => {
     const edits = prefs.embedded ? 0 : Object.keys(prefs.readEdits(prefs.editKey(current)).tokens).length
-    const config = swappable ? (configNamed(current.config) ? current.config : 'src/styles') : 'own styles'
+    const config = swappable ? describeConfig(composition(current), 'src/styles') : 'own styles'
     const dist = current.css === 'dist' && current.js === 'dist' ? 'dist' : current.css === 'dist' ? 'CSS dist' : current.js === 'dist' ? 'JS dist' : ''
     return [
       config,
@@ -625,15 +641,24 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
       modeGroup.dataset.modes = modes.join(',')
     }
 
-    const values = { ...current, config: configNamed(current.config) ? current.config : 'working' }
+    const { base, layers } = composition(current)
+    const values = { ...current, config: base }
     for (const input of shadow.querySelectorAll('input[type="radio"]')) {
       input.checked = values[input.name] === input.value
+    }
+
+    // A base with another custom property prefix takes no layer, and a config
+    // can't be both the base and a layer.
+    const takesLayers = (configNamed(base)?.prefix ?? 'bs-') === 'bs-'
+    for (const input of shadow.querySelectorAll('input[name="layer"]')) {
+      input.checked = layers.includes(input.value)
+      input.disabled = !swappable || !takesLayers || input.value === base
     }
 
     const text = describe(current)
     summaryText.textContent = text
     summary.setAttribute('aria-label', `Playground settings: ${text}`)
-    shadow.querySelector('[data-note="dist"]').hidden = !(swappable && current.css === 'dist' && configNamed(current.config) && !configNamed(current.config).tokensOnly)
+    shadow.querySelector('[data-note="dist"]').hidden = !(swappable && current.css === 'dist' && configNamed(base) && !configNamed(base).tokensOnly)
     renderChanges(current)
   }
 
@@ -748,8 +773,16 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
 
   shadow.addEventListener('change', event => {
     const { name, value } = event.target
-    if (event.target.type === 'radio') {
+    if (event.target.type === 'radio' && name === 'config') {
+      // A new base keeps the layers it can take.
+      const { layers } = composition(prefs.effective())
+      render(prefs.save({ config: parseConfig(joinConfig(value, layers), configs).value }))
+    } else if (event.target.type === 'radio') {
       render(saveAndReload(prefs.effective(), prefs.save({ [name]: value })))
+    } else if (name === 'layer') {
+      const { base, layers } = composition(prefs.effective())
+      const next = event.target.checked ? [...layers, value] : layers.filter(layer => layer !== value)
+      render(prefs.save({ config: joinConfig(base, next) }))
     }
   })
 

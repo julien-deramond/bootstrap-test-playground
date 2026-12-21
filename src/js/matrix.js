@@ -4,10 +4,15 @@
 // toolbar or the page's own UI (`embed&chrome=0`). The state lives in the URL:
 // /matrix.html?page=/kitchen-sink/components-button.html&section=sizes&configs=default,square,pill
 //
+// A column can be a composition, a base config and tokens-only layers on top
+// (`configs=default,square,square+dark-first`, see config-composition.js),
+// the quickest way to see one next to its parts.
+//
 // `npm run matrix` writes the same grid as one image, with a pixel diff
 // against the first column (scripts/matrix.mjs).
 import configs, { categories } from 'virtual:playground-configs'
 import groups from 'virtual:playground-pages'
+import { parseConfig, splitConfig } from './config-composition.js'
 
 const escapeHtml = value => String(value).replace(/[&<>"]/g, char => `&#${char.charCodeAt(0)};`)
 
@@ -23,6 +28,20 @@ const list = (name, fallback, allowed) => {
   return values.length > 0 ? values : fallback
 }
 
+// A column's config, normalized (`square+dark-first`), or null when a part of
+// it is unknown or can't be a layer.
+const toColumn = value => {
+  const parsed = parseConfig(value, configs)
+  return splitConfig(value).length > 0 && parsed.dropped.length === 0 ? parsed.value : null
+}
+
+const configColumns = () => {
+  const values = [...new Set((state.get('configs') ?? '').split(',').map(toColumn).filter(Boolean))]
+  return values.length > 0 ? values : DEFAULT_CONFIGS
+}
+
+const isComposed = config => config.includes('+')
+
 // Only same-origin paths: `page` ends up in a link's href and the iframes' src.
 const toPath = value => {
   const url = new URL(value, location.origin)
@@ -32,7 +51,7 @@ const toPath = value => {
 const view = {
   page: toPath(state.get('page') ?? `${import.meta.env.BASE_URL}kitchen-sink/components-button.html`),
   section: state.get('section') ?? '',
-  configs: list('configs', DEFAULT_CONFIGS, CONFIG_NAMES),
+  configs: configColumns(),
   themes: list('themes', THEMES, THEMES),
   dirs: list('dirs', ['ltr'], DIRS),
   width: Math.min(Math.max(Number.parseInt(state.get('width'), 10) || 600, 240), 1600),
@@ -61,17 +80,27 @@ const grid = document.getElementById('matrix-grid')
 
 const byCategory = categories.map(category => ({ ...category, configs: configs.filter(config => config.category === category.id) }))
   .filter(category => category.configs.length > 0)
-configList.innerHTML = [
+const configCheck = ({ name, description }) => `
+      <label class="d-flex gap-1 align-items-center" title="${escapeHtml(description)}">
+        <input type="checkbox" class="check" data-config="${escapeHtml(name)}"> ${escapeHtml(name)}
+      </label>`
+configList.innerHTML = `${[
   { label: 'Working copy', configs: [{ name: 'working', description: 'src/styles/, what you are editing' }] },
   ...byCategory
 ].map(({ label, configs }) => `
   <fieldset>
     <legend>${escapeHtml(label)}</legend>
-    ${configs.map(({ name, description }) => `
-      <label class="d-flex gap-1 align-items-center" title="${escapeHtml(description)}">
-        <input type="checkbox" class="check" data-config="${escapeHtml(name)}"> ${escapeHtml(name)}
-      </label>`).join('')}
-  </fieldset>`).join('')
+    ${configs.map(configCheck).join('')}
+  </fieldset>`).join('')}
+  <fieldset>
+    <legend>Compositions</legend>
+    <span class="d-flex flex-wrap gap-1" id="matrix-compositions"></span>
+    <label class="d-flex gap-1 align-items-center">Add a column
+      <input type="text" class="form-control form-control-sm" id="matrix-composition" size="20" placeholder="square+dark-first" autocomplete="off" spellcheck="false" aria-describedby="matrix-composition-help">
+    </label>
+    <small class="w-100" id="matrix-composition-help">A base config, then tokens-only configs applied on top, separated with +.</small>
+  </fieldset>`
+const compositionList = document.getElementById('matrix-compositions')
 
 function frameUrl(config, theme, dir) {
   const url = new URL(view.page, location.origin)
@@ -125,7 +154,7 @@ function renderGrid() {
 
   grid.innerHTML = [
     '<div class="matrix-head matrix-corner"></div>',
-    ...columns.map(config => `<div class="matrix-head" title="${escapeHtml(configs.find(({ name }) => name === config)?.description ?? 'src/styles/')}">${escapeHtml(config)}</div>`),
+    ...columns.map(config => `<div class="matrix-head" title="${escapeHtml(isComposed(config) ? `${config.split('+')[0]}, then the tokens.css of ${config.split('+').slice(1).join(', ')}` : configs.find(({ name }) => name === config)?.description ?? 'src/styles/')}">${escapeHtml(config)}</div>`),
     ...rows.flatMap(row => [
       `<div class="matrix-row-head">${row.theme} · ${row.dir}</div>`,
       ...columns.map((config, index) => `<div class="matrix-cell">
@@ -151,6 +180,7 @@ function render() {
   sectionSelect.value = view.section
   sectionSelect.disabled = sections.length === 0
 
+  compositionList.innerHTML = view.configs.filter(isComposed).map(name => configCheck({ name, description: 'A composition' })).join('')
   for (const input of configList.querySelectorAll('[data-config]')) {
     input.checked = view.configs.includes(input.dataset.config)
   }
@@ -202,7 +232,18 @@ document.addEventListener('change', event => {
   } else if (target === sectionSelect) {
     view.section = target.value
   } else if (target.dataset.config) {
-    view.configs = toggle(view.configs, target.dataset.config, target.checked, CONFIG_NAMES)
+    // Compositions come after the single configs.
+    view.configs = toggle(view.configs, target.dataset.config, target.checked, [...CONFIG_NAMES, ...view.configs.filter(isComposed)])
+  } else if (target.id === 'matrix-composition') {
+    const column = toColumn(target.value)
+    target.setCustomValidity(column ? '' : 'Unknown config, or a layer that isn\'t tokens-only')
+    target.reportValidity()
+    if (!column) {
+      return
+    }
+
+    target.value = ''
+    view.configs = [...new Set([...view.configs, column])]
   } else if (target.dataset.row) {
     const key = `${target.dataset.row}s`
     view[key] = toggle(view[key], target.value, target.checked, target.dataset.row === 'theme' ? THEMES : DIRS)

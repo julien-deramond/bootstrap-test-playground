@@ -37,6 +37,7 @@ Its `README.md` starts from [the template](../scripts/templates/config/README.md
 Then:
 
 - **Preview it on any example page** with the toolbar's *Config* list, the *Configs* section at the bottom of the home page (which saves the choice for the example pages, and keeps its own default styles), or `?config=rounded-dark` in the URL. The shared stylesheets are swapped live, and the page doesn't need a reload.
+- **Stack tokens-only configs on top of it** with `?config=square+dark-first`: the first name is the base, which brings its `main.scss` and `tokens.css`, and each name after it adds only its `tokens.css`, in order, so a later one wins. Only a *tokens only* config can come after the first name, and a base that changes the prefix (`prefix-x`, `prefix-none`) takes none: a part that can't apply is left out with a console warning. The toolbar's *Layer* checkbox, the home page's *Layer* button and the compare view's *Layers* field build the same value, and `matrix.html?configs=square,square+dark-first` shows a composition next to its parts.
 - **Start a reproduction from it**: `npm run new-issue 42928 -- --config rounded-dark`
 - **Make it the working copy**: `npm run use-config rounded-dark`. This refuses to run if `src/styles/` has uncommitted changes, unless you pass `-- --force`.
 

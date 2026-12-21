@@ -19,8 +19,8 @@
 // scripts/lib/dist.mjs. ?css=dist&js=dist tests what users get.
 //
 // Token edits made in the token editor (src/js/token-editor.js) live in their
-// own localStorage entry, per what styles the page: the config's name,
-// `working` for src/styles/, or `issue:<name>` on a reproduction, which
+// own localStorage entry, per what styles the page: the config's name or
+// composition (`square+dark-first`), `working` for src/styles/, or `issue:<name>` on a reproduction, which
 // compiles its own styles. They are stored unprefixed, with the prefix the
 // editor detected on that config, and applied here as inline custom
 // properties on <html>, after the primary hue, so they win over it and are
@@ -113,7 +113,9 @@
   const issue = location.pathname.startsWith(base) ?
     location.pathname.slice(base.length).match(/^issues\/([a-z0-9][a-z0-9-]*)\//)?.[1] :
     undefined
-  const editKey = prefs => (issue ? `issue:${issue}` : prefs.config)
+  // A composition is one key however its URL spells it: `square+dark-first`
+  // and `square dark-first` (a decoded `+`, see src/js/config-composition.js).
+  const editKey = prefs => (issue ? `issue:${issue}` : String(prefs.config).split(/[\s+]+/).filter(Boolean).join('+'))
 
   const readAllEdits = () => {
     try {

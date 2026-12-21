@@ -85,6 +85,14 @@ describe('exports', () => {
     assert.doesNotMatch(css, /breakpoint/)
   })
 
+  test('a composition names its base and layers, and the with () block keeps the layers out', () => {
+    assert.match(tokensCss({ 'radius-5': '0' }, { base: 'square', layers: ['dark-first'] }), /on top of the square \+ dark-first composition/)
+    assert.match(tokensCss({ 'radius-5': '0' }, { base: 'working', layers: ['dark-first'] }), /on top of the src\/styles\/ \+ dark-first composition/)
+    const block = withBlock({ 'radius-5': '0' }, { base: 'square', layers: ['dark-first', 'compact'] })
+    assert.match(block, /square \+ dark-first \+ compact composition/)
+    assert.match(block, /tokens\.css of dark-first, compact: keep loading them after the compiled CSS/)
+  })
+
   test('routes generated tokens to the map that owns them', () => {
     assert.deepEqual(sassRoute('radius-5'), { map: '$radii', key: '5', numeric: true })
     assert.deepEqual(sassRoute('primary-bg', THEMES), { map: '$theme-colors', key: 'primary', sub: 'bg' })
