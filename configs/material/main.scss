@@ -1,0 +1,289 @@
+// Material 3 look: Bootstrap configured with Material Design 3's baseline
+// scheme (seed #6750A4), shape scale, Roboto and component sizes, light and dark.
+//
+// Values come from material-web 2.5.0 (Apache 2.0), tokens/versions/latest/sass:
+// _md-sys-color.scss and _md-sys-color__dark.scss resolved through
+// _md-ref-palette.scss, _md-sys-shape.scss, _md-sys-state.scss,
+// _md-sys-typescale.scss and the _md-comp-* files. The mapping, Material
+// token → Bootstrap token:
+//
+//   primary / on-primary                 → theme "primary": "bg" / "contrast"
+//   primary-container / on-…-container   → theme "primary": "bg-subtle" / "fg-emphasis"
+//   inverse-primary                      → theme "primary": "border"
+//   secondary, tertiary, error (same)    → themes "secondary", "accent", "danger"
+//   inverse-surface / inverse-on-surface → theme "inverse": "bg" / "contrast"
+//   surface                              → --bg-body
+//   surface-container-low…highest        → --bg-1…--bg-4 (elevation by tonal shift)
+//   on-surface / on-surface-variant      → --fg-body, --fg-1 / --fg-3
+//   outline / outline-variant            → --border-emphasized, text field and switch
+//                                          outlines / --border-color, --border-body
+//   secondary (focus indicator)          → every theme's "focus-ring", 3px, 2px offset
+//   shape extra-small 4, small 8,        → $radius: 1rem, so --radius-1, -3, -4, -5
+//     medium 12, large 16,                 and -8 land on Material's steps
+//     extra-large 28, full                 and --radius-pill
+//   typescale label-large 14/20 500      → button text
+//   typescale body-large 16/24           → body and text field text
+//
+// success, warning and info have no Material role: they keep Bootstrap's.
+// Rules that tokens can't express (state layers above all) live in _custom.scss,
+// each one a gap listed in README.md.
+
+// Material roles, light then dark, used in light-dark() below.
+$on-surface: light-dark(#1d1b20, #e6e0e9);
+$on-surface-variant: light-dark(#49454f, #cac4d0);
+$outline: light-dark(#79747e, #938f99);
+$outline-variant: light-dark(#cac4d0, #49454f);
+$focus-indicator: light-dark(#625b71, #ccc2dc);
+
+@use "bootstrap/scss/bootstrap" with (
+  $enable-gradients: false,
+
+  // corner-small is $radius * .5, so $radius is corner-large (16px)
+  $radius: 1rem,
+
+  $root-tokens: (
+    --body-font-family: "Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+
+    --link-color: var(--primary-fg),
+    --link-hover-color: var(--primary-fg-emphasis),
+
+    // outline-variant for dividers and card outlines
+    --border-color: $outline-variant,
+
+    // md.sys.state.focus-indicator: 3px thick, 2px outside, in secondary
+    --focus-ring-width: 3px,
+    --focus-ring-offset: 2px,
+    --focus-ring-color: $focus-indicator,
+
+    // Text fields: 56px high, 16px padding, body-large, corner-extra-small.
+    // Buttons and inputs share these tokens; the 40px button lives in $button-tokens.
+    --btn-input-min-height: 3.5rem,
+    --btn-input-padding-y: .9375rem,
+    --btn-input-padding-x: 1rem,
+    --btn-input-gap: .5rem,
+    --btn-input-border-radius: var(--radius-1),
+    --btn-input-xs-border-radius: var(--radius-1),
+    --btn-input-sm-border-radius: var(--radius-1),
+    --btn-input-lg-border-radius: var(--radius-1),
+
+    // md.sys.state.disabled-state-layer-opacity
+    --control-disabled-opacity: .38,
+  ),
+
+  // Pass whole sub-maps: a theme listed here replaces Bootstrap's.
+  $theme-colors: (
+    "primary": (
+      "base": light-dark(#6750a4, #d0bcff),
+      "fg": light-dark(#6750a4, #d0bcff),
+      "fg-emphasis": light-dark(#4f378b, #eaddff),
+      "bg": light-dark(#6750a4, #d0bcff),
+      "bg-subtle": light-dark(#eaddff, #4f378b),
+      "bg-muted": light-dark(color-mix(in srgb, #4f378b 5%, #eaddff), color-mix(in srgb, #eaddff 5%, #4f378b)),
+      "border": light-dark(#d0bcff, #6750a4),
+      "focus-ring": $focus-indicator,
+      "contrast": light-dark(#fff, #381e72)
+    ),
+    "secondary": (
+      "base": light-dark(#625b71, #ccc2dc),
+      "fg": light-dark(#625b71, #ccc2dc),
+      "fg-emphasis": light-dark(#4a4458, #e8def8),
+      "bg": light-dark(#625b71, #ccc2dc),
+      "bg-subtle": light-dark(#e8def8, #4a4458),
+      "bg-muted": light-dark(color-mix(in srgb, #4a4458 5%, #e8def8), color-mix(in srgb, #e8def8 5%, #4a4458)),
+      "border": light-dark(#ccc2dc, #625b71),
+      "focus-ring": $focus-indicator,
+      "contrast": light-dark(#fff, #332d41)
+    ),
+    // tertiary
+    "accent": (
+      "base": light-dark(#7d5260, #efb8c8),
+      "fg": light-dark(#7d5260, #efb8c8),
+      "fg-emphasis": light-dark(#633b48, #ffd8e4),
+      "bg": light-dark(#7d5260, #efb8c8),
+      "bg-subtle": light-dark(#ffd8e4, #633b48),
+      "bg-muted": light-dark(color-mix(in srgb, #633b48 5%, #ffd8e4), color-mix(in srgb, #ffd8e4 5%, #633b48)),
+      "border": light-dark(#efb8c8, #7d5260),
+      "focus-ring": $focus-indicator,
+      "contrast": light-dark(#fff, #492532)
+    ),
+    // error
+    "danger": (
+      "base": light-dark(#b3261e, #f2b8b5),
+      "fg": light-dark(#b3261e, #f2b8b5),
+      "fg-emphasis": light-dark(#8c1d18, #f9dedc),
+      "bg": light-dark(#b3261e, #f2b8b5),
+      "bg-subtle": light-dark(#f9dedc, #8c1d18),
+      "bg-muted": light-dark(color-mix(in srgb, #8c1d18 5%, #f9dedc), color-mix(in srgb, #f9dedc 5%, #8c1d18)),
+      // error, not inverse: invalid text fields take this outline
+      "border": light-dark(#b3261e, #f2b8b5),
+      "focus-ring": $focus-indicator,
+      "contrast": light-dark(#fff, #601410)
+    ),
+    // inverse-surface, for tooltips and snackbars
+    "inverse": (
+      "base": light-dark(#322f35, #e6e0e9),
+      "fg": $on-surface,
+      "fg-emphasis": $on-surface,
+      "bg": light-dark(#322f35, #e6e0e9),
+      "bg-subtle": light-dark(#e6e0e9, #36343b),
+      "bg-muted": light-dark(#ded8e1, #3b383e),
+      "border": $outline,
+      "focus-ring": $focus-indicator,
+      "contrast": light-dark(#f5eff7, #322f35)
+    ),
+  ),
+
+  // surface, then surface-container-low, -container, -high and -highest
+  $theme-bgs: (
+    "body": light-dark(#fef7ff, #141218),
+    "1": light-dark(#f7f2fa, #1d1b20),
+    "2": light-dark(#f3edf7, #211f26),
+    "3": light-dark(#ece6f0, #2b2930),
+    "4": light-dark(#e6e0e9, #36343b),
+  ),
+
+  $theme-fgs: (
+    "body": $on-surface,
+    "1": $on-surface,
+    "2": light-dark(color-mix(in srgb, #1d1b20 50%, #49454f), color-mix(in srgb, #e6e0e9 50%, #cac4d0)),
+    "3": $on-surface-variant,
+    "4": $outline,
+  ),
+
+  $theme-borders: (
+    "body": $outline-variant,
+    "muted": $outline-variant,
+    "subtle": light-dark(color-mix(in srgb, #cac4d0 50%, #fef7ff), color-mix(in srgb, #49454f 50%, #141218)),
+    "emphasized": $outline,
+  ),
+
+  // Common buttons: 40px high, 24px side padding, label-large, corner-full
+  $button-tokens: (
+    --btn-min-height: 2.5rem,
+    --btn-padding-y: .625rem,
+    --btn-padding-x: 1.5rem,
+    --btn-font-size: .875rem,
+    --btn-font-weight: var(--font-weight-medium),
+    --btn-line-height: 1.25rem,
+    --btn-border-radius: var(--radius-pill),
+  ),
+
+  // Outlined text field: outline, corner-extra-small, no shadow
+  $form-control-tokens: (
+    --control-border-color: $outline,
+    --control-box-shadow: none,
+    --control-placeholder-color: $on-surface-variant,
+    --control-disabled-bg: transparent,
+  ),
+
+  // Filled text field: 56px, the label shrinks from body-large to body-small
+  $form-floating-tokens: (
+    --form-floating-height: 3.5rem,
+    --form-floating-padding-x: 1rem,
+    --form-floating-input-padding-t: 1.5rem,
+    --form-floating-input-padding-b: .5rem,
+    --form-floating-label-opacity: 100%,
+    --form-floating-label-transform: scale(.75) translateY(-.75rem),
+    --form-floating-label-bg: transparent,
+  ),
+
+  // Checkbox: 18px, 2px corner, on-surface-variant outline
+  $check-tokens: (
+    --check-size: 1.125rem,
+    --check-bg: transparent,
+    --check-border-color: $on-surface-variant,
+    --check-border-radius: 2px,
+  ),
+
+  // Radio button: 20px, on-surface-variant outline
+  $radio-tokens: (
+    --radio-size: 1.25rem,
+    --radio-bg: transparent,
+    --radio-border-color: $on-surface-variant,
+  ),
+
+  // Switch: a 52 × 32px track with a 2px outline and a 16px handle,
+  // surface-container-highest when off, primary when on
+  $switch-tokens: (
+    --switch-height: 2rem,
+    --switch-width: calc(var(--switch-height) * 1.625),
+    --switch-padding: calc(var(--switch-height) * .1875),
+    --switch-border-width: 2px,
+    --switch-bg: light-dark(#e6e0e9, #36343b),
+    --switch-border-color: $outline,
+    --switch-indicator-bg: $outline,
+  ),
+
+  // Outlined card: surface, outline-variant, corner-medium, no elevation
+  $card-tokens: (
+    --card-bg: var(--bg-body),
+    --card-border-radius: var(--radius-4),
+    --card-box-shadow: none,
+    --card-cap-bg: transparent,
+  ),
+
+  // Badge: corner-full
+  $badge-tokens: (
+    --badge-border-radius: var(--radius-pill),
+  ),
+
+  // Assist chip: 32px, corner-small, outline
+  $chip-tokens: (
+    --chip-height: 2rem,
+    --chip-border-radius: var(--radius-3),
+  ),
+
+  // Menu: surface-container, corner-extra-small, 8px vertical padding,
+  // 48px items with 12px side padding, secondary-container when selected
+  $menu-tokens: (
+    --menu-bg: var(--bg-2),
+    --menu-border-width: 0,
+    --menu-border-radius: var(--radius-1),
+    --menu-padding-x: 0,
+    --menu-padding-y: .5rem,
+    --menu-box-shadow: "0 1px 2px 0 rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%)",
+    --menu-item-padding-x: .75rem,
+    --menu-item-padding-y: .75rem,
+    --menu-item-border-radius: 0,
+    --menu-item-hover-color: var(--fg-body),
+    --menu-item-hover-bg: color-mix(in srgb, var(--fg-body) 8%, transparent),
+    --menu-item-active-color: var(--secondary-fg-emphasis),
+    --menu-item-active-bg: var(--secondary-bg-subtle),
+  ),
+
+  // Rich tooltip: surface-container, corner-medium, elevation level 2
+  $popover-tokens: (
+    --popover-bg: var(--bg-2),
+    --popover-border-width: 0,
+    --popover-border-radius: var(--radius-4),
+    --popover-inner-border-radius: var(--radius-4),
+    --popover-box-shadow: "0 1px 2px 0 rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%)",
+    --popover-header-bg: transparent,
+  ),
+
+  // Plain tooltip: inverse-surface, body-small, corner-extra-small
+  $tooltip-tokens: (
+    --tooltip-font-size: .75rem,
+    --tooltip-padding-x: .5rem,
+    --tooltip-padding-y: .25rem,
+    --tooltip-color: var(--inverse-contrast),
+    --tooltip-bg: var(--inverse-bg),
+    --tooltip-border-radius: var(--radius-1),
+    --tooltip-opacity: 1,
+  ),
+
+  // Dialog: surface-container-high, corner-extra-large, 24px padding, scrim at 32%
+  $dialog-tokens: (
+    --dialog-bg: var(--bg-3),
+    --dialog-border-width: 0,
+    --dialog-border-radius: var(--radius-8),
+    --dialog-box-shadow: none,
+    --dialog-backdrop-bg: rgb(0 0 0 / 32%),
+    --dialog-backdrop-blur: 0,
+    --dialog-header-border-width: 0,
+    --dialog-footer-border-width: 0,
+  ),
+);
+
+// Your own Sass, with access to Bootstrap's mixins and functions.
+@use "custom";

@@ -1,0 +1,140 @@
+// What tokens can't express in Material 3's look, in Bootstrap's `custom`
+// cascade layer (after components, before helpers and utilities). Each rule
+// is a gap, listed in README.md.
+
+@layer custom {
+  // State layers. Material draws hover, focus and pressed as the content
+  // color at 8%, 10% and 10% over the container (md.sys.state). Bootstrap
+  // darkens or lightens the container instead, with no opacity token.
+  .btn-solid {
+    &:hover {
+      --btn-hover-color: var(--theme-contrast);
+      --btn-hover-bg: color-mix(in srgb, var(--theme-contrast) 8%, var(--theme-bg));
+      --btn-hover-border-color: var(--btn-hover-bg);
+    }
+
+    &:focus-visible {
+      background-color: color-mix(in srgb, var(--theme-contrast) 10%, var(--theme-bg));
+    }
+
+    &:active,
+    &.active,
+    &.show,
+    &.btn-check:has(input:checked) {
+      --btn-active-color: var(--theme-contrast);
+      --btn-active-bg: color-mix(in srgb, var(--theme-contrast) 10%, var(--theme-bg));
+      --btn-active-border-color: var(--btn-active-bg);
+    }
+  }
+
+  // Tonal button: on-secondary-container over secondary-container
+  .btn-subtle {
+    --btn-color: var(--theme-fg-emphasis);
+
+    &:hover {
+      --btn-hover-color: var(--theme-fg-emphasis);
+      --btn-hover-bg: color-mix(in srgb, var(--theme-fg-emphasis) 8%, var(--theme-bg-subtle));
+    }
+
+    &:focus-visible {
+      background-color: color-mix(in srgb, var(--theme-fg-emphasis) 10%, var(--theme-bg-subtle));
+    }
+
+    &:active,
+    &.active,
+    &.show,
+    &.btn-check:has(input:checked) {
+      --btn-active-color: var(--theme-fg-emphasis);
+      --btn-active-bg: color-mix(in srgb, var(--theme-fg-emphasis) 10%, var(--theme-bg-subtle));
+    }
+  }
+
+  // Outlined button: the outline role whatever the theme, and a state layer
+  // where Bootstrap fills the button on hover
+  .btn-outline {
+    --btn-border-color: var(--border-emphasized);
+    --btn-disabled-border-color: color-mix(in srgb, var(--fg-body) 12%, transparent);
+  }
+
+  .btn-outline,
+  .btn-text {
+    &:hover {
+      --btn-hover-color: var(--theme-fg);
+      --btn-hover-bg: color-mix(in srgb, var(--theme-fg) 8%, transparent);
+      --btn-hover-border-color: var(--btn-border-color);
+    }
+
+    &:focus-visible {
+      background-color: color-mix(in srgb, var(--theme-fg) 10%, transparent);
+    }
+
+    &:active,
+    &.active,
+    &.show,
+    &.btn-check:has(input:checked) {
+      --btn-active-color: var(--theme-fg);
+      --btn-active-bg: color-mix(in srgb, var(--theme-fg) 10%, transparent);
+      --btn-active-border-color: var(--btn-border-color);
+    }
+  }
+
+  // Buttons stay corner-full at every size: the size modifiers read the
+  // --btn-input-*-border-radius tokens, which text fields share at 4px.
+  :is(.btn-solid, .btn-outline, .btn-subtle, .btn-text, .btn-icon) {
+    --btn-border-radius: var(--radius-pill);
+  }
+
+  // Disabled: on-surface at 12% for the container and 38% for the label,
+  // where Bootstrap fades the whole button with one opacity
+  :is(.btn-solid, .btn-subtle):is(:disabled, .disabled) {
+    --btn-disabled-bg: color-mix(in srgb, var(--fg-body) 12%, transparent);
+    --btn-disabled-border-color: transparent;
+  }
+
+  :is(.btn-solid, .btn-outline, .btn-subtle, .btn-text):is(:disabled, .disabled) {
+    --btn-disabled-color: color-mix(in srgb, var(--fg-body) 38%, transparent);
+    --btn-disabled-opacity: 1;
+  }
+
+  // Text fields: the focused outline turns primary and 2px thick, inside the
+  // field, instead of the focus indicator ring
+  .form-control:is(:focus-visible, :focus-within) {
+    outline: 2px solid var(--primary-base);
+    outline-offset: -2px;
+  }
+
+  .form-control.is-invalid:is(:focus-visible, :focus-within),
+  [data-bs-validate] .form-control:user-invalid:is(:focus-visible, :focus-within) {
+    outline-color: var(--danger-base);
+  }
+
+  // Filled text field for floating labels: surface-container-highest, top
+  // corners only, a bottom active indicator and no side or top border
+  .form-floating > .form-control {
+    background-color: var(--bg-4);
+    border-color: transparent transparent var(--control-border-color);
+    border-radius: var(--radius-1) var(--radius-1) 0 0;
+  }
+
+  // The label is on-surface-variant, and primary while the field is focused.
+  // Bootstrap mixes --fg-body with an opacity instead.
+  .form-floating > label {
+    color: var(--fg-3);
+  }
+
+  .form-floating > label:has(~ .form-control:focus) {
+    color: var(--primary-fg);
+  }
+
+  // Checkbox and radio button outlines are 2px; Bootstrap hard-codes 1px
+  .check,
+  .radio {
+    border-width: 2px;
+  }
+
+  // Switch: the handle grows from 16px to 24px once selected. Its size
+  // follows the padding, which no checked token sets.
+  .switch:has(input:checked) {
+    --switch-padding: calc(var(--switch-height) * .0625);
+  }
+}

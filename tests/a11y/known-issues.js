@@ -1360,6 +1360,22 @@ export default [
     reason: 'shadcn config: shadcn/ui\'s own destructive color, under 4.5:1 on the danger chip\'s background in dark'
   },
   {
+    rule: 'color-contrast',
+    colors: '#a87700 on #f5eae6',
+    themes: ['light'],
+    configs: ['material'],
+    pages: ['/pages/states.html'],
+    reason: 'material config: Bootstrap\'s warning and info text, which Material has no role for, over Material\'s 10% pressed state layer. The same text passes on the plain surface'
+  },
+  {
+    rule: 'color-contrast',
+    colors: '#008ec4 on #e5edf9',
+    themes: ['light'],
+    configs: ['material'],
+    pages: ['/pages/states.html'],
+    reason: 'material config: Bootstrap\'s warning and info text, which Material has no role for, over Material\'s 10% pressed state layer. The same text passes on the plain surface'
+  },
+  {
     rule: 'target-size',
     configs: ['shadcn'],
     pages: ['/screens/cards.html'],
@@ -1376,7 +1392,7 @@ export default [
   {
     rule: 'color-contrast',
     target: /\.nav-pills > \.active\.nav-link/,
-    configs: ['shadcn'],
+    configs: ['shadcn', 'material'],
     pages: ['/kitchen-sink/components-navbar.html'],
     issue: 579
   },
