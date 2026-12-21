@@ -4,7 +4,12 @@
 // The toolbar in src/js/toolbar.js drives it.
 //
 // Saved preferences live in localStorage. URL parameters override them for the
-// current view only, without saving: ?theme=dark&dir=rtl&primary=teal&font=inter&config=name
+// current view only, without saving: ?theme=dark&dir=rtl&lang=ar&primary=teal&font=inter&config=name
+//
+// `lang` sets `lang` on <html>. `auto`, the default, follows the direction the
+// way Bootstrap's RTL docs do: `ar` in RTL, and the page's own `lang` back in
+// LTR. Any other language tag (`en`, `ar`, `he`, `ja`, `th`, or `?lang=fr`) is
+// set as is; a value that isn't a language tag counts as `auto`.
 //
 // `fs` sets the root font size as a percentage of the browser's (100, 125, 150,
 // 200 or 62.5), on <html>, so every `rem` follows it: ?fs=200 is what a user
@@ -39,13 +44,15 @@
 // - `freeze` makes the page render the same way every time: no animations,
 //   transitions or caret, carousels don't autoplay, a fixed date and a seeded
 //   Math.random
+// - `pseudo=ar` turns the kitchen sink's text into Arabic placeholder words,
+//   see src/js/pseudo.js
 (() => {
   const STORAGE_KEY = 'bootstrap-playground'
   const DEFAULTS = {
-    colorMode: 'auto', dir: 'ltr', primary: 'default', font: 'default', fontSize: '100', zoom: '100', config: 'working', css: 'src', js: 'src'
+    colorMode: 'auto', dir: 'ltr', lang: 'auto', primary: 'default', font: 'default', fontSize: '100', zoom: '100', config: 'working', css: 'src', js: 'src'
   }
   const URL_PARAMS = {
-    theme: 'colorMode', dir: 'dir', primary: 'primary', font: 'font', fs: 'fontSize', zoom: 'zoom', config: 'config', css: 'css', js: 'js'
+    theme: 'colorMode', dir: 'dir', lang: 'lang', primary: 'primary', font: 'font', fs: 'fontSize', zoom: 'zoom', config: 'config', css: 'css', js: 'js'
   }
   const TOKENS_KEY = 'bootstrap-playground-tokens'
   const FONT_SIZES = new Set(['100', '125', '150', '200', '62.5'])
@@ -107,6 +114,17 @@
 
   const fixed = document.documentElement.hasAttribute('data-playground-fixed')
 
+  // The page's own language, which apply() overwrites: `auto` brings it back in LTR.
+  const pageLang = document.documentElement.getAttribute('lang')
+  const LANG_TAG = /^[a-z]{2,3}(?:-[a-z\d]{2,8})*$/i
+  const langFor = prefs => {
+    if (prefs.lang !== 'auto' && LANG_TAG.test(prefs.lang)) {
+      return prefs.lang
+    }
+
+    return prefs.dir === 'rtl' ? 'ar' : pageLang
+  }
+
   // What styles the page, for the token edits: a reproduction's own folder,
   // or the config (`working` for src/styles/).
   const base = window.playgroundBase ?? '/'
@@ -163,6 +181,13 @@
     }
 
     html.setAttribute('dir', prefs.dir)
+
+    const lang = langFor(prefs)
+    if (lang) {
+      html.setAttribute('lang', lang)
+    } else {
+      html.removeAttribute('lang')
+    }
 
     for (const key of Object.keys(themeTokens('blue'))) {
       html.style.removeProperty(`--bs-primary-${key}`)

@@ -7,6 +7,7 @@ import { configs, initConfigs } from './configs.js'
 import { initExamples, outsideExampleFrames } from './examples.js'
 import { markChangedSections } from './last-update.js'
 import { recordVisit } from './page-index.js'
+import { initPseudo } from './pseudo.js'
 import { initReproduction } from './reproduction.js'
 import { mountToolbar } from './toolbar.js'
 
@@ -27,6 +28,10 @@ const { swappable } = window.playgroundPrefs ? initConfigs(window.playgroundPref
 // Also before the import: a reproduction's dark copy has to exist before the
 // page's own module scripts run, and they can start while this one awaits.
 initReproduction()
+
+// And `?pseudo=ar`, so components that measure their text (tooltips,
+// scrollspy, carousels) start with the Arabic one.
+initPseudo()
 
 // Until Bootstrap's JavaScript and the demo wiring have run, the page isn't
 // what users see: components like the navbars' overflow menu or the combobox

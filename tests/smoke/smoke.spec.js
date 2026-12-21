@@ -687,6 +687,98 @@ test.describe('playground', () => {
     await expect(summary).toHaveAccessibleName('Playground settings: src/styles')
   })
 
+  // `lang` on <html> (public/playground-prefs.js): a URL override applies
+  // without saving, Auto follows the direction, a panel choice is saved and
+  // applied before first paint, and Reset brings Auto back.
+  test('language', async ({ page }) => {
+    const lang = () => page.evaluate(() => document.documentElement.lang)
+    const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('bootstrap-playground') ?? '{}').lang)
+
+    await page.goto('/kitchen-sink/components-button.html?freeze&lang=ja')
+    await page.waitForFunction(() => window.bootstrap)
+    expect(await lang()).toBe('ja')
+    expect(await saved()).toBeUndefined()
+
+    await page.goto('/kitchen-sink/components-button.html?freeze&dir=rtl')
+    await page.waitForFunction(() => window.bootstrap)
+    expect(await lang()).toBe('ar')
+
+    const toolbar = page.locator('#playground-toolbar')
+    const summary = toolbar.getByRole('button', { name: /^Playground settings/ })
+    const panel = toolbar.getByRole('dialog', { name: 'Playground settings' })
+    await summary.click()
+    await panel.getByRole('group', { name: 'Direction' }).locator('label', { hasText: 'LTR' }).click()
+    await expect.poll(lang).toBe('en')
+
+    await panel.getByRole('group', { name: 'Language' }).locator('label', { hasText: 'he' }).click()
+    await expect(panel.getByRole('radio', { name: 'he, Hebrew' })).toBeChecked()
+    await expect.poll(lang).toBe('he')
+    expect(await saved()).toBe('he')
+    await expect(summary).toHaveAccessibleName(/lang he/)
+
+    // Saved, so the next page starts in Hebrew, before any module runs.
+    await page.goto('/kitchen-sink/components-card.html?freeze')
+    expect(await lang()).toBe('he')
+
+    // The panel stays open from page to page.
+    await page.waitForFunction(() => window.bootstrap)
+    await expect(panel).toBeVisible()
+    await panel.getByRole('button', { name: 'Reset' }).click()
+    await expect.poll(lang).toBe('en')
+    await expect(panel.getByRole('radio', { name: 'Auto, follows the direction' })).toBeChecked()
+  })
+
+  // `?pseudo=ar` (src/js/pseudo.js) turns every Latin word of the examples
+  // into Arabic, code aside, with `lang="ar"` on each example, and the page
+  // logs nothing.
+  test('pseudo-localization', async ({ page }) => {
+    const messages = []
+    page.on('console', message => {
+      if (['error', 'warning'].includes(message.type())) {
+        messages.push(message.text())
+      }
+    })
+    page.on('pageerror', error => messages.push(error.message))
+
+    await page.goto('/kitchen-sink/components-tooltip.html?freeze&pseudo=ar')
+    await page.waitForFunction(() => window.bootstrap)
+    const result = await page.evaluate(() => {
+      const skip = 'code, pre, kbd, samp, script, style, svg, textarea, [data-playground-chrome]'
+      const examples = [...document.querySelectorAll('.bd-example')]
+      const latin = []
+      let arabic = 0
+      for (const example of examples) {
+        const walker = document.createTreeWalker(example, NodeFilter.SHOW_TEXT)
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (node.parentElement.closest(skip)) {
+            continue
+          }
+
+          latin.push(...(node.data.match(/\p{Script=Latin}+/gu) ?? []))
+          arabic += (node.data.match(/\p{Script=Arabic}+/gu) ?? []).length
+        }
+      }
+
+      return {
+        examples: examples.length,
+        arabicLang: examples.filter(example => example.lang === 'ar').length,
+        dir: document.documentElement.dir,
+        latin,
+        arabic,
+        title: document.querySelector('.bd-example [data-bs-title]')?.dataset.bsTitle.replace(/<[^>]*>/g, '')
+      }
+    })
+
+    expect(result.examples).toBeGreaterThan(0)
+    expect(result.arabicLang).toBe(result.examples)
+    expect(result.dir).toBe('ltr')
+    expect(result.latin).toEqual([])
+    expect(result.arabic).toBeGreaterThan(0)
+    expect(result.title).toMatch(/\p{Script=Arabic}/u)
+    expect(result.title).not.toMatch(/\p{Script=Latin}/u)
+    expect(messages).toEqual([])
+  })
+
   // The config's "What it changes" list: the tokens it changes against
   // `default`, from the changes.json the build writes next to each config, and
   // only its tokens.css with the CSS from dist.
