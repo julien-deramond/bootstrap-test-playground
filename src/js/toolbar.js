@@ -599,7 +599,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
   // What the pill shows, like `shadcn · dark · RTL · dist · 3 edits`. Edited
   // tokens make the page another config, which screenshots and reports start from.
   const describe = current => {
-    const edits = prefs.embedded ? 0 : Object.keys(prefs.readEdits(prefs.editKey(current)).tokens).length
+    const edits = prefs.embedded ? 0 : prefs.countEdits(prefs.readEdits(prefs.editKey(current)))
     const config = swappable ? describeConfig(composition(current), 'src/styles') : 'own styles'
     const dist = current.css === 'dist' && current.js === 'dist' ? 'dist' : current.css === 'dist' ? 'CSS dist' : current.js === 'dist' ? 'JS dist' : ''
     return [

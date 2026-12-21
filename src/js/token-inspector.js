@@ -25,8 +25,10 @@
 // token reference (pages/tokens.html), and has "Copy as CSS", which copies a
 // rule for the selector that declares it, with its current value. A root
 // token, the kind the token editor edits, also has "Edit", which leaves the
-// inspector and opens the editor on it (src/js/token-editor.js). Editing a
-// component token on its selector is #342.
+// inspector and opens the editor on it (src/js/token-editor.js). So does a
+// component token, in a state group too: the editor's Component tab opens on
+// the whole rule that declares it, with the part of its selector list that
+// matched the element as a narrower target.
 //
 // Nothing assumes the `--bs-` prefix: configs/prefix-x and prefix-none work
 // the same, and the panel names the prefix it finds. The rules are read again
@@ -271,6 +273,7 @@ export function inspect(element, doc = document) {
         order: rule.order,
         value: declaration.value,
         selector: parts.join(', '),
+        rule: rule.selector,
         layer: rule.layer,
         conditions: rule.conditions.filter(condition => condition.type !== 'media' || condition.text),
         sheet: rule.sheet
@@ -322,6 +325,7 @@ export function inspect(element, doc = document) {
       value: declaration.value,
       computed,
       selector: declaration.selector,
+      rule: declaration.rule ?? null,
       layer: declaration.layer,
       conditions: declaration.conditions,
       sheet: declaration.sheet,
@@ -377,6 +381,8 @@ export function inspect(element, doc = document) {
           value,
           important,
           selector: part,
+          rule: rule.selector,
+          conditions: rule.conditions.filter(condition => condition.type !== 'media' || condition.text),
           layer: rule.layer,
           references: varReferences(value).map(reference => ({ ...reference, node: resolve(element, reference.name) }))
         })
@@ -465,6 +471,34 @@ export const isRootToken = (node, prefix) => prefix !== null &&
   !isPalette(node.name.slice(2 + prefix.length)) &&
   (node.selector === 'style attribute' || (!node.layer && node.conditions.length === 0 && node.selector.split(',').some(selector => selector.trim() === ':root')))
 
+// Whether the editor's Component tab takes the token: declared by a rule of
+// the page's prefix, other than the root ones.
+export const isComponentToken = (node, prefix) => prefix !== null &&
+  Boolean(node.rule) &&
+  node.on !== ':root' &&
+  node.name.startsWith(`--${prefix}`)
+
+// The Component tab's hand-off: the declaring rule, and the part that matched.
+const editRule = node => JSON.stringify({
+  selector: node.rule,
+  conditions: node.conditions.map(({ type, text }) => `@${type}${text ? ` ${text}` : ''}`),
+  matched: node.selector
+})
+
+const editButton = (node, prefix) => {
+  if (!hasTokenEditor()) {
+    return ''
+  }
+
+  if (isRootToken(node, prefix)) {
+    return `<button type="button" class="edit" data-edit="${escapeHtml(node.name)}" aria-label="Edit ${escapeHtml(node.name)} in the token editor">Edit</button>`
+  }
+
+  return isComponentToken(node, prefix) ?
+    `<button type="button" class="edit" data-edit="${escapeHtml(node.name)}" data-rule="${escapeHtml(editRule(node))}" aria-label="Edit ${escapeHtml(node.name)} on its rule in the token editor">Edit</button>` :
+    ''
+}
+
 const renderStep = (node, prefix) => {
   if (node.missing) {
     return `
@@ -481,7 +515,7 @@ const renderStep = (node, prefix) => {
         ${tokenName(node.name, prefix)}
         <span class="where">${where}</span>
         <button type="button" class="copy" data-copy="${escapeHtml(copyAsCss(node))}" aria-label="Copy ${escapeHtml(node.name)} as CSS">Copy as CSS</button>
-        ${hasTokenEditor() && isRootToken(node, prefix) ? `<button type="button" class="edit" data-edit="${escapeHtml(node.name)}" aria-label="Edit ${escapeHtml(node.name)} in the token editor">Edit</button>` : ''}
+        ${editButton(node, prefix)}
       </div>
       <div><code class="declared">${escapeHtml(node.value)}</code>${node.references.length > 0 || CSS_WIDE.test(node.value) ? ` → ${node.computed ? `<code class="value">${escapeHtml(node.computed)}</code>` : '<span class="where">no value</span>'}` : ''}${node.important ? ' <span class="flag">!important</span>' : ''}</div>
       ${node.live ? `<div class="where">The element is in the ${escapeHtml(node.live)} state right now: its value is <code class="value">${escapeHtml(node.computed)}</code>, see the state groups below.</div>` : ''}
@@ -508,8 +542,8 @@ const renderPanel = data => {
     <details data-state="${escapeHtml(state)}">
       <summary>${escapeHtml(state.split(' ').map(item => (item.startsWith('::') ? item : `on ${item}`)).join(', '))} (${declarations.length})</summary>
       ${declarations.map(declaration => `
-        <div class="property">
-          <div><code class="name">${escapeHtml(declaration.name)}</code>: <code class="declared">${escapeHtml(declaration.value)}</code></div>
+        <div class="property" data-token="${escapeHtml(declaration.name)}">
+          <div class="step-head"><span><code class="name">${escapeHtml(declaration.name)}</code>: <code class="declared">${escapeHtml(declaration.value)}</code></span>${declaration.name.startsWith('--') ? editButton({ ...declaration, on: null }, data.prefix) : ''}</div>
           <div class="where"><code>${escapeHtml(declaration.selector)}</code> · ${escapeHtml(layerName(declaration.layer))}</div>
           ${declaration.references.length > 0 ? `<ol>${declaration.references.map(({ node }) => renderStep(node, data.prefix)).join('')}</ol>` : ''}
         </div>`).join('')}
@@ -534,7 +568,7 @@ const renderPanel = data => {
       ${states ? `<h3>In other states</h3>${states}` : ''}
       ${data.tokens.length > 0 ? `<details class="set-here"><summary>Tokens set on this element (${data.tokens.length})</summary><ol>${data.tokens.map(node => renderStep(node, data.prefix)).join('')}</ol></details>` : ''}
       ${data.skipped.length > 0 ? `<p class="note">Skipped ${data.skipped.length} cross-origin stylesheet${data.skipped.length > 1 ? 's' : ''}: their rules can't be read.</p>` : ''}
-      <p class="note">${hasTokenEditor() ? 'Edit opens a root token in the token editor. ' : ''}Copy as CSS gives a rule to paste in a config's <code>tokens.css</code>.</p>
+      <p class="note">${hasTokenEditor() ? 'Edit opens the token in the token editor, a component token on the rule that declares it. ' : ''}Copy as CSS gives a rule to paste in a config's <code>tokens.css</code>.</p>
     </div>`
 }
 
@@ -695,7 +729,8 @@ export function mountTokenInspector({ onChange = () => {} } = {}) {
     } else if (button.dataset.edit) {
       // The panel sits in the top layer, above the editor: leave the mode.
       inspector.toggle(false)
-      openTokenEditor({ token: button.dataset.edit })
+      const { matched, ...rule } = button.dataset.rule ? JSON.parse(button.dataset.rule) : {}
+      openTokenEditor(button.dataset.rule ? { token: button.dataset.edit, rule, matched } : { token: button.dataset.edit })
     }
   }
 

@@ -4,6 +4,16 @@
 // from the settings panel's "Edit tokens" and with Alt+Shift+E (see
 // toolbar.js), and `openTokenEditor({ token })` opens it on one token.
 //
+// Its Component tab edits the tokens a component rule declares, like
+// `--btn-padding-x` on `.btn, .btn-link, .btn-icon, .btn-solid, …`. The token
+// inspector opens it with `openTokenEditor({ token, rule, matched })`: the
+// declaring rule (selector list and conditions), and the part of it that
+// matched the element, offered as a narrower target. The edit goes on the
+// whole list by default, which is what the component's Sass map reaches. The
+// tab lists the other rules that set each token (sizes, variants), which an
+// edit in `@layer custom` wins over, and shows read-only the tokens declared
+// in a later layer or unlayered, which it can't reach.
+//
 // It isn't modal, unlike the settings panel: the page stays usable while it's
 // open. It renders in its own shadow root, like the toolbar.
 //
@@ -16,8 +26,9 @@
 import { categories, parseConfig } from './configs.js'
 import { styleRules, themeColors, tokenPrefix } from './theme-colors.js'
 import {
-  addPrefix, GROUPS, groupOf, isPalette, KEYWORDS, lightDark, parseLength, stripPrefix, tokenKind, tokenNotes, tokensCss, withBlock
+  addPrefix, COMPONENT_GROUPS, componentGroupOf, editability, GROUPS, groupOf, isPalette, KEYWORDS, LAYER_STATEMENT, lightDark, parseLength, ruleKey, selectorKey, stripPrefix, tokenKind, tokenNotes, tokensCss, withBlock
 } from './token-edits.js'
+import { readRules, varReferences } from './tokens/rules.js'
 
 const OPEN_KEY = 'bootstrap-playground-token-editor-open'
 const SAVED_KEY = 'bootstrap-playground-token-editor-saved'
@@ -78,7 +89,8 @@ const styles = `
   .filter { inline-size: 100%; padding: 5px 8px; }
   ::placeholder { color: inherit; opacity: .5; }
   select.field option { color: #111; }
-  .context { margin: 6px 0 0; font-size: 11px; opacity: .7; }
+  .context, .hint { margin: 6px 0 0; font-size: 11px; opacity: .7; }
+  span.hint { margin: 0; }
   .note { margin: 6px 0 0; padding: 6px 8px; font-size: 11px; background: rgb(255 200 80 / .1); border-radius: 6px; }
   .groups { flex: 1; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
   details.group { border-block-end: 1px solid rgb(255 255 255 / .08); }
@@ -101,6 +113,28 @@ const styles = `
   .light { color-scheme: light; }
   .dark { color-scheme: dark; }
   .token .note { margin-block-start: 4px; }
+  .tabs { display: flex; gap: 4px; padding: 6px 14px 0; border-block-end: 1px solid rgb(255 255 255 / .1); }
+  [role="tab"] { padding: 6px 10px; margin-block-end: -1px; font-weight: 600; border: 1px solid transparent; border-radius: 6px 6px 0 0; }
+  [role="tab"][aria-selected="true"] { background: rgb(255 255 255 / .06); border-color: rgb(255 255 255 / .14); border-block-end-color: rgb(24 24 27); }
+  [role="tab"]:hover { background: rgb(255 255 255 / .1); }
+  [role="tab"] span { font-weight: 400; opacity: .7; }
+  [role="tabpanel"] { display: flex; flex: 1; flex-direction: column; min-block-size: 0; }
+  .rule-picker { display: flex; gap: 6px; align-items: center; }
+  .rule-picker .field { flex: 1; }
+  .target { margin: 8px 0 0; overflow-wrap: anywhere; }
+  .target code { font-size: 11px; }
+  .targets { display: grid; gap: 2px; padding: 0; margin: 6px 0 0; border: 0; }
+  .targets legend { padding: 0; margin-block-end: 2px; font-size: 11px; opacity: .7; }
+  .targets label { display: grid; grid-template-columns: auto auto 1fr; gap: 6px; align-items: baseline; overflow-wrap: anywhere; }
+  .targets label span { white-space: nowrap; }
+  .component-head { max-block-size: 35dvh; overflow: auto; overscroll-behavior: contain; }
+  .rules-list { padding: 0; margin: 6px 0 0; list-style: none; }
+  .rules-list li { display: flex; gap: 6px; align-items: baseline; }
+  .link { padding: 0; color: #9ab8ff; text-align: start; text-decoration: underline; overflow-wrap: anywhere; }
+  .also { margin: 4px 0 0; font-size: 11px; }
+  .also summary { min-block-size: 24px; padding-block: 5px; cursor: pointer; opacity: .8; }
+  .also ul { padding-inline-start: 16px; margin: 4px 0 0; }
+  .also li, .rules-list li { min-block-size: 24px; padding-block: 3px; }
   .remint { display: flex; gap: 6px; align-items: center; padding: 6px 14px 8px; }
   .remint label { flex: 1; }
   .empty { padding: 12px; text-align: center; opacity: .6; }
@@ -178,6 +212,70 @@ function readTokens(prefix) {
   return { tokens, hues: [...hues] }
 }
 
+// The layer order of the loaded stylesheets, as a statement, for the editor's
+// `<style>` (see public/playground-prefs.js): each top-level layer name where
+// it first appears, the editor's own style aside. Not Bootstrap's statement as
+// written: the build's minifier splits it (`@layer colors, config, root;` then
+// `@layer custom;`). Null when the page declares no `custom` layer.
+function readLayerStatement() {
+  const names = []
+  const add = name => {
+    if (name && !names.includes(name)) {
+      names.push(name)
+    }
+  }
+
+  for (const sheet of document.styleSheets) {
+    if (sheet.ownerNode?.id === 'playground-token-edits') {
+      continue
+    }
+
+    try {
+      for (const rule of sheet.cssRules) {
+        if (rule instanceof CSSLayerStatementRule) {
+          for (const name of rule.nameList) {
+            add(name)
+          }
+        } else if (rule instanceof CSSLayerBlockRule) {
+          add(rule.name)
+        }
+      }
+    } catch {}
+  }
+
+  return names.includes('custom') && names.includes('components') ? `@layer ${names.join(', ')};` : null
+}
+
+const conditionText = ({ type, text }) => `@${type}${text ? ` ${text}` : ''}`
+
+// The rules that declare tokens of the prefix outside `:root` and color modes,
+// the editor's own aside: `{ componentRules: [{ selector, conditions, layer,
+// tokens }], layerOrder }`, tokens unprefixed with their declared values.
+function readComponentRules(prefix) {
+  const { rules, layers } = readRules()
+  const componentRules = []
+  for (const rule of rules) {
+    if (rule.rule.parentStyleSheet?.ownerNode?.id === 'playground-token-edits' || rule.parts.some(part => /^(:root|:host|html)$|\[data-bs-theme/.test(part))) {
+      continue
+    }
+
+    const tokens = {}
+    for (const { name, value } of rule.declarations) {
+      if (name.startsWith(`--${prefix}`)) {
+        tokens[name.slice(prefix.length + 2)] = stripPrefix(value, prefix)
+      }
+    }
+
+    if (Object.keys(tokens).length > 0) {
+      componentRules.push({
+        selector: rule.selector, conditions: rule.conditions.filter(condition => condition.type !== 'media' || condition.text).map(conditionText), layer: rule.layer, tokens
+      })
+    }
+  }
+
+  return { componentRules, layerOrder: layers }
+}
+
 let editor
 export const openTokenEditor = options => editor?.open(options)
 // The editor isn't mounted on embedded views nor on the home page.
@@ -198,14 +296,32 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
     <style>${styles}</style>
     <dialog aria-labelledby="token-editor-title">
       <header>
-        <h2 id="token-editor-title">Root tokens <span class="edit-count"></span></h2>
+        <h2 id="token-editor-title">Token editor <span class="edit-count"></span></h2>
         <button type="button" class="icon close" aria-label="Close" title="Close (Esc)">&#x2715;</button>
       </header>
-      <div class="tools">
-        <input type="search" class="filter" aria-label="Filter tokens" autocomplete="off" spellcheck="false">
-        <p class="context"></p>
+      <div class="tabs" role="tablist" aria-label="Tokens">
+        <button type="button" role="tab" id="token-tab-root" aria-controls="token-panel-root" aria-selected="true" data-tab="root">Root</button>
+        <button type="button" role="tab" id="token-tab-component" aria-controls="token-panel-component" aria-selected="false" tabindex="-1" data-tab="component">Component <span class="component-count"></span></button>
       </div>
-      <div class="groups"></div>
+      <div role="tabpanel" id="token-panel-root" aria-labelledby="token-tab-root">
+        <div class="tools">
+          <input type="search" class="filter" aria-label="Filter tokens" autocomplete="off" spellcheck="false">
+          <p class="context"></p>
+        </div>
+        <div class="groups"></div>
+      </div>
+      <div role="tabpanel" id="token-panel-component" aria-labelledby="token-tab-component" hidden>
+        <div class="tools">
+          <form class="rule-picker">
+            <label for="token-rule">Rule</label>
+            <input id="token-rule" class="field rule-field" list="token-rules" placeholder="A component selector, like .alert" autocomplete="off" spellcheck="false">
+            <button type="submit" class="action">Open</button>
+          </form>
+          <datalist id="token-rules"></datalist>
+          <div class="component-head"></div>
+        </div>
+        <div class="groups component-groups"></div>
+      </div>
       <div class="export">
         <div class="export-row">
           <div class="segmented" role="radiogroup" aria-label="Export as">
@@ -243,7 +359,13 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
   const copyButton = shadow.querySelector('.copy')
   const resetAll = shadow.querySelector('.reset-all')
   const saveBox = shadow.querySelector('.save')
-  const saveForm = shadow.querySelector('form')
+  const saveForm = shadow.querySelector('.save form')
+  const tabs = [...shadow.querySelectorAll('[role="tab"]')]
+  const componentHead = shadow.querySelector('.component-head')
+  const componentBox = shadow.querySelector('.component-groups')
+  const componentCount = shadow.querySelector('.component-count')
+  const ruleField = shadow.querySelector('.rule-field')
+  const rulesList = shadow.querySelector('#token-rules')
   const saveStatus = shadow.querySelector('.status')
 
   shadow.querySelector('#save-category').innerHTML = categories
@@ -261,18 +383,24 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
     // A composition (`square+dark-first`) saves from its base, with its
     // layers' tokens.css (src/js/config-composition.js).
     const { base, layers } = issue ? { base: key.slice('issue:'.length), layers: [] } : parseConfig(current.config, configs)
+    const stored = prefs.readEdits(key)
     state = {
-      current, key, prefix, themes, issue, base, layers, ...readTokens(prefix), edits: prefs.readEdits(key).tokens
+      current, key, prefix, themes, issue, base, layers, ...readTokens(prefix), edits: stored.tokens, rules: stored.rules, layerStatement: readLayerStatement() ?? stored.layers ?? LAYER_STATEMENT, ...readComponentRules(prefix)
     }
   }
+
+  // Every edit, root and component, as stored.
+  const saveAll = () => prefs.saveEdits({
+    prefix: state.prefix, tokens: state.edits, rules: state.rules, layers: state.layerStatement
+  }, state.key)
+  const editCountOf = () => prefs.countEdits({ tokens: state.edits, rules: state.rules })
 
   const valueOf = name => state.edits[name] ?? state.tokens[name] ?? ''
   const live = value => addPrefix(value, state.prefix)
 
   // The typed controls of a token, next to its raw text field.
   const swatch = (value, mode = '') => `<span class="swatch${mode ? ` ${mode}` : ''}" style="background: ${escapeHtml(live(value))}"></span>`
-  const controls = (name, kind) => {
-    const value = valueOf(name)
+  const controls = (name, kind, value = valueOf(name)) => {
     const label = `--${name}`
     const raw = `<input class="field raw" data-part="raw" value="${escapeHtml(value)}" aria-label="${label} value" spellcheck="false" autocomplete="off"${kind === 'readonly' ? ' readonly' : ''}${kind.includes('color') || kind === 'light-dark' ? ' list="token-palette"' : ''}>`
     if (kind === 'color') {
@@ -334,6 +462,217 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
       </select>
     </div>`
 
+  // The Component tab: the rule being edited (`from` when it's a narrower part
+  // of a declaring rule), the narrower targets the inspector offered, and the
+  // token maps index once loaded.
+  let target = null
+  let offered = []
+  let tokenMaps = null
+  let mapsLoading = false
+  let component = { defaults: {}, source: null }
+
+  const loadTokenMaps = () => {
+    if (tokenMaps || mapsLoading) {
+      return
+    }
+
+    mapsLoading = true
+    import('virtual:playground-token-maps').then(module => {
+      tokenMaps = module.default
+      renderSummary()
+    }, () => {
+      mapsLoading = false
+    })
+  }
+
+  const sameRule = rule => other => ruleKey(other) === ruleKey(rule)
+  const targetEdit = () => (target ? state.rules.find(sameRule(target)) : undefined)
+  const sourceOf = rule => state.componentRules.filter(sameRule(rule.from ? { selector: rule.from, conditions: rule.conditions } : rule))
+
+  // The other rules that set `name`, each with whether an edit in `@layer
+  // custom` wins over it.
+  const othersSetting = (rule, name) => {
+    const own = ruleKey(rule.from ? { selector: rule.from, conditions: rule.conditions } : rule)
+    const seen = new Set([own, ruleKey(rule)])
+    return state.componentRules.filter(other => {
+      const key = ruleKey(other)
+      if (!(name in other.tokens) || seen.has(key)) {
+        return false
+      }
+
+      seen.add(key)
+      return true
+    }).map(other => ({ ...other, beaten: editability(other, state.layerOrder).editable }))
+  }
+
+  // Per token of an edited rule, the rules it wins over, for the exports.
+  const alsoOf = rule => Object.fromEntries(Object.keys(rule.tokens).map(name => [
+    name, othersSetting(rule, name).filter(other => other.beaten).map(other => [...other.conditions, other.selector].join(' '))
+  ]))
+
+  const setComponentToken = (name, value) => {
+    const clean = stripPrefix(value.trim(), state.prefix)
+    let rule = targetEdit()
+    if (!rule) {
+      rule = {
+        selector: target.selector, conditions: target.conditions, tokens: {}, ...(target.from ? { from: target.from } : {})
+      }
+      state.rules.push(rule)
+    }
+
+    if (!clean || clean === component.defaults[name]) {
+      delete rule.tokens[name]
+    } else {
+      rule.tokens[name] = clean
+    }
+
+    state.rules = state.rules.filter(item => Object.keys(item.tokens).length > 0)
+    saveAll()
+  }
+
+  const ruleButton = (rule, label, focus) => `<button type="button" class="link" data-rule="${escapeHtml(JSON.stringify({ selector: rule.selector, conditions: rule.conditions, from: rule.from }))}"${focus ? ` data-focus="${escapeHtml(focus)}"` : ''}>${label}</button>`
+  const ruleLabel = rule => `<code>${escapeHtml([...rule.conditions, rule.selector].join(' '))}</code>`
+
+  const componentRow = (name, readonly) => {
+    const defaultValue = component.defaults[name]
+    const value = targetEdit()?.tokens[name] ?? defaultValue ?? ''
+    const kind = readonly ? 'readonly' : tokenKind(name, defaultValue ?? value, state.themes)
+    const edited = name in (targetEdit()?.tokens ?? {})
+    const notes = []
+    const references = varReferences(defaultValue ?? '')
+    const root = references.length === 1 ? references[0].name.replace(/^--/, '') : null
+    if (root && root in state.tokens) {
+      notes.push(`<p class="hint">Reads <button type="button" class="link" data-root="${escapeHtml(root)}" aria-label="Edit --${escapeHtml(root)} in the Root tab">--${escapeHtml(root)}</button>, a root token.</p>`)
+    }
+
+    const others = othersSetting(target, name)
+    if (others.length > 0) {
+      const beaten = others.filter(other => other.beaten)
+      const summary = beaten.length === others.length ?
+        `Also set by ${plural(others.length, 'other rule')}: this edit wins over ${others.length === 1 ? 'it' : 'them'}` :
+        `Also set by ${plural(others.length, 'other rule')}`
+      notes.push(`<details class="also"><summary>${summary}</summary><ul>${others.map(other => `<li>${ruleButton(other, ruleLabel(other), name)} <span class="hint">· ${escapeHtml(other.layer ? `@layer ${other.layer}` : 'unlayered')}${other.beaten ? '' : ', wins over this edit'}</span></li>`).join('')}</ul></details>`)
+    }
+
+    return `
+      <div class="token${edited ? ' edited' : ''}" data-component-token="${escapeHtml(name)}" data-kind="${kind}">
+        <div class="token-head">
+          <code>--${escapeHtml(name)}</code>
+          <button type="button" class="icon reset-token" aria-label="Reset --${escapeHtml(name)}" title="Back to ${escapeHtml(defaultValue ?? 'no value')}"${edited ? '' : ' hidden'}>&#x21BA;</button>
+        </div>
+        <div class="controls">${controls(name, kind, value)}</div>
+        ${notes.join('')}
+      </div>`
+  }
+
+  const renderComponent = () => {
+    const declared = [...new Set(state.componentRules.map(rule => rule.selector))]
+    rulesList.innerHTML = declared.map(selector => `<option value="${escapeHtml(selector)}">`).join('')
+    const edited = state.rules.length > 0 ?
+      `<p class="hint">Edited rules:</p><ul class="rules-list">${state.rules.map(rule => `<li>${ruleButton(rule, ruleLabel(rule))} <span class="hint">${plural(Object.keys(rule.tokens).length, 'token')}${sourceOf(rule).length === 0 ? ', unmatched: not in the loaded CSS' : ''}</span></li>`).join('')}</ul>` :
+      ''
+    if (!target) {
+      componentHead.innerHTML = `<p class="hint">Pick a rule, or use <em>Edit</em> on a component token in the token inspector. Edits go in <code>@layer custom</code>, after the components and before the helpers and utilities.</p>${edited}`
+      componentBox.replaceChildren()
+      return
+    }
+
+    const sources = sourceOf(target)
+    const source = sources.at(-1)
+    component = { defaults: Object.assign({}, ...sources.map(rule => rule.tokens)), source }
+    const access = source ? editability(source, state.layerOrder) : { editable: true }
+    // A token that only the stored edit names, once its rule is gone.
+    const names = [...new Set([...Object.keys(component.defaults), ...Object.keys(targetEdit()?.tokens ?? {})])]
+
+    // The whole declaring rule, and the narrower parts offered for it.
+    const whole = target.from ?? target.selector
+    const parts = [...new Set([...offered, ...(target.from ? [target.selector] : [])])].filter(part => selectorKey(part) !== selectorKey(whole))
+    const choices = [{ selector: whole, label: 'The whole rule' }, ...parts.map(part => ({ selector: part, from: whole, label: 'Only' }))]
+    const targets = choices.length > 1 ?
+      `<fieldset class="targets"><legend>Edit on</legend>${choices.map(choice => {
+        const value = JSON.stringify([choice.selector, choice.from])
+        const checked = choice.selector === target.selector && (choice.from ?? undefined) === (target.from ?? undefined)
+        return `<label><input type="radio" name="target" value="${escapeHtml(value)}"${checked ? ' checked' : ''}><span>${escapeHtml(choice.label)}</span> <code>${escapeHtml(choice.selector)}</code></label>`
+      }).join('')}</fieldset>` :
+      ''
+    const where = source ? `${escapeHtml(source.layer ? `@layer ${source.layer}` : 'unlayered')}${target.conditions.length > 0 ? ` · ${escapeHtml(target.conditions.join(' '))}` : ''}` : 'not in the loaded CSS'
+    const notes = []
+    if (target.from) {
+      notes.push(`<p class="note">A part of <code>${escapeHtml(target.from)}</code>: the elements that match it alone change, and the Sass export has no map for it.</p>`)
+    }
+
+    if (!access.editable) {
+      notes.push(note({ text: access.reason, issue: access.issue }))
+    }
+
+    if (!source) {
+      notes.push('<p class="note">This rule isn\'t in the loaded CSS (another config, or a Bootstrap update): the edit is kept, and applies again where the rule exists.</p>')
+    }
+
+    componentHead.innerHTML = `
+      <p class="target">${ruleLabel(target)} <span class="hint">· ${where}</span></p>
+      ${targets}${notes.join('')}${edited}`
+
+    const groups = COMPONENT_GROUPS.map(group => ({ ...group, names: names.filter(name => componentGroupOf(name) === group.id) })).filter(group => group.names.length > 0)
+    componentBox.innerHTML = groups.length > 0 ?
+      groups.map(group => `
+        <details class="group" data-component-group="${group.id}" open>
+          <summary>${escapeHtml(group.label)} <span>${group.names.length}</span></summary>
+          ${group.names.map(name => componentRow(name, !access.editable)).join('')}
+        </details>`).join('') :
+      '<p class="empty">This rule declares no token.</p>'
+  }
+
+  const selectedTab = () => tabs.find(tab => tab.getAttribute('aria-selected') === 'true').dataset.tab
+  const selectTab = (id, { focus = false } = {}) => {
+    for (const tab of tabs) {
+      const selected = tab.dataset.tab === id
+      tab.setAttribute('aria-selected', String(selected))
+      tab.tabIndex = selected ? 0 : -1
+      shadow.getElementById(tab.getAttribute('aria-controls')).hidden = !selected
+      if (selected && focus) {
+        tab.focus()
+      }
+    }
+  }
+
+  // Arrow keys, Home and End move between the tabs.
+  shadow.querySelector('[role="tablist"]').addEventListener('keydown', event => {
+    const index = tabs.indexOf(event.target)
+    const next = {
+      ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1
+    }[event.key]
+    if (index === -1 || next === undefined) {
+      return
+    }
+
+    event.preventDefault()
+    selectTab(tabs.at(next % tabs.length).dataset.tab, { focus: true })
+  })
+
+  // A selector typed or picked in the Rule field.
+  shadow.querySelector('.rule-picker').addEventListener('submit', event => {
+    event.preventDefault()
+    const typed = ruleField.value.trim()
+    const same = rule => selectorKey(rule.selector) === selectorKey(typed)
+    const found = state.componentRules.find(rule => same(rule) && rule.conditions.length === 0) ?? state.componentRules.find(same)
+    if (!found) {
+      componentHead.querySelector('.target')?.remove()
+      ruleField.setCustomValidity('No rule with this selector declares a token.')
+      ruleField.reportValidity()
+      return
+    }
+
+    ruleField.setCustomValidity('')
+    target = { selector: found.selector, conditions: found.conditions }
+    offered = []
+    ruleField.value = ''
+    renderComponent()
+    componentBox.querySelector('[data-part]')?.focus()
+  })
+
+  ruleField.addEventListener('input', () => ruleField.setCustomValidity(''))
+
   const openGroups = new Set()
 
   const renderList = () => {
@@ -369,8 +708,10 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
   }
 
   const renderSummary = () => {
-    const count = Object.keys(state.edits).length
+    const count = editCountOf()
     editCount.textContent = count ? `· ${plural(count, 'edit')}` : ''
+    const componentEdits = count - Object.keys(state.edits).length
+    componentCount.textContent = componentEdits ? `· ${componentEdits}` : ''
     const where = state.issue ? `the <code>${escapeHtml(state.base)}</code> reproduction` :
       state.layers.length > 0 ? `the <code>${escapeHtml([state.base === 'working' ? 'src/styles/' : state.base, ...state.layers].join(' + '))}</code> composition` :
         state.base === 'working' ? '<code>src/styles/</code>' : `the <code>${escapeHtml(state.base)}</code> config`
@@ -379,24 +720,30 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
     resetAll.disabled = count === 0
     const sass = shadow.querySelector('input[name="export"][value="sass"]').checked
     const config = configNamed(state.base)
+    const components = state.rules.map(rule => ({ ...rule, also: alsoOf(rule) }))
+    if (sass && components.length > 0) {
+      loadTokenMaps()
+    }
+
     exportCode.textContent = count === 0 ? '/* No edits yet: change a token above, and its export shows here. */' : sass ?
       withBlock(state.edits, {
-        tokens: state.tokens, themes: state.themes, base: state.base, layers: state.layers, tokensOnly: state.base === 'working' || state.issue || (config?.tokensOnly ?? true), dist: state.current.css === 'dist'
+        tokens: state.tokens, themes: state.themes, base: state.base, layers: state.layers, tokensOnly: state.base === 'working' || state.issue || (config?.tokensOnly ?? true), dist: state.current.css === 'dist', components, index: tokenMaps
       }) :
-      tokensCss(state.edits, { base: state.base, layers: state.layers })
+      tokensCss(state.edits, { base: state.base, layers: state.layers, components })
     saveBox.hidden = !dev || state.issue || !swappable
   }
 
   const render = () => {
     read()
     renderList()
+    renderComponent()
     renderSummary()
   }
 
   const applyFilter = () => {
     const words = filter.value.toLowerCase().replace(/^--/, '').split(/\s+/).filter(Boolean)
     let found = 0
-    for (const group of shadow.querySelectorAll('details.group')) {
+    for (const group of groupsBox.querySelectorAll('details.group')) {
       let visible = 0
       for (const item of group.querySelectorAll('.token')) {
         const match = words.every(word => item.dataset.token.includes(word))
@@ -413,7 +760,7 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
       found += visible
     }
 
-    shadow.querySelector('.empty').hidden = found > 0
+    groupsBox.querySelector('.empty').hidden = found > 0
   }
 
   // Stores one token's value, unprefixed; its default, or nothing, removes the edit.
@@ -425,12 +772,12 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
       state.edits[name] = clean
     }
 
-    prefs.saveEdits({ prefix: state.prefix, tokens: state.edits }, state.key)
+    saveAll()
   }
 
   // Brings a token's other controls in line with the one that changed.
   const syncRow = (item, value, except) => {
-    const name = item.dataset.token
+    const name = item.dataset.token ?? item.dataset.componentToken
     const set = (part, next) => {
       const input = item.querySelector(`[data-part="${part}"]`)
       if (input && input !== except) {
@@ -457,7 +804,7 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
       swatchElement.style.background = live(part ?? value)
     }
 
-    const edited = name in state.edits
+    const edited = item.dataset.componentToken ? name in (targetEdit()?.tokens ?? {}) : name in state.edits
     item.classList.toggle('edited', edited)
     item.querySelector('.reset-token').hidden = !edited
     const group = item.closest('details.group')
@@ -487,7 +834,7 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
     }
 
     const { part } = input.dataset
-    const name = item.dataset.token
+    const name = item.dataset.token ?? item.dataset.componentToken
     const field = selector => item.querySelector(`[data-part="${selector}"]`).value
     const value = {
       raw: () => input.value,
@@ -502,8 +849,14 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
       return
     }
 
-    setToken(name, value)
-    syncRow(item, value || state.tokens[name], input)
+    if (item.dataset.componentToken) {
+      setComponentToken(name, value)
+      syncRow(item, value || component.defaults[name] || '', input)
+    } else {
+      setToken(name, value)
+      syncRow(item, value || state.tokens[name], input)
+    }
+
     renderSummary()
   })
 
@@ -511,6 +864,10 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
     const input = event.target
     if (input.name === 'export') {
       renderSummary()
+    } else if (input.name === 'target') {
+      const [selector, from] = JSON.parse(input.value)
+      target = { selector, conditions: target.conditions, from }
+      renderComponent()
     } else if (input.dataset.part === 'remint' && input.value) {
       const theme = input.closest('[data-remint]').dataset.remint
       for (const [key, value] of Object.entries(prefs.themeTokens(input.value, ''))) {
@@ -545,14 +902,37 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
       close()
     } else if (button.classList.contains('reset-token')) {
       const item = button.closest('.token')
-      setToken(item.dataset.token, '')
-      item.querySelector('[data-part="raw"]').focus()
+      const name = item.dataset.token ?? item.dataset.componentToken
+      if (item.dataset.componentToken) {
+        setComponentToken(name, '')
+      } else {
+        setToken(name, '')
+      }
+
       render()
+      shadow.querySelector(`[data-${item.dataset.componentToken ? 'component-token' : 'token'}="${CSS.escape(name)}"] [data-part="raw"]`)?.focus()
     } else if (button === resetAll) {
       state.edits = {}
-      prefs.saveEdits({ prefix: state.prefix, tokens: {} }, state.key)
+      state.rules = []
+      saveAll()
       render()
-      filter.focus()
+      const next = selectedTab() === 'root' ? filter : ruleField
+      next.focus()
+    } else if (button.dataset.tab) {
+      selectTab(button.dataset.tab)
+    } else if (button.dataset.rule) {
+      // Another rule that sets the token, or an edited rule: edit there.
+      const { selector, conditions = [], from } = JSON.parse(button.dataset.rule)
+      target = { selector, conditions, from }
+      offered = []
+      renderComponent()
+      const field = shadow.querySelector(`[data-component-token="${CSS.escape(button.dataset.focus ?? '')}"] [data-part]`) ?? ruleField
+      field.focus()
+    } else if (button.dataset.root) {
+      selectTab('root')
+      filter.value = button.dataset.root
+      applyFilter()
+      shadow.querySelector(`[data-token="${CSS.escape(button.dataset.root)}"] [data-part]`)?.focus()
     } else if (button === copyButton) {
       navigator.clipboard.writeText(exportCode.textContent).then(() => 'Copied', () => 'Copy failed').then(text => {
         copyButton.textContent = text
@@ -642,7 +1022,13 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
   })
   window.addEventListener('storage', refresh)
   let pending = 0
-  new MutationObserver(() => {
+  // The edits' own style moving to the end of <head> changes no token.
+  const ownStyle = node => node.id === 'playground-token-edits'
+  new MutationObserver(records => {
+    if (records.every(record => [...record.addedNodes, ...record.removedNodes].every(ownStyle))) {
+      return
+    }
+
     cancelAnimationFrame(pending)
     pending = requestAnimationFrame(refresh)
   }).observe(document.head, { childList: true })
@@ -653,13 +1039,29 @@ export function mountTokenEditor({ configs, swappable, onToggle = () => {} }) {
     } catch {}
   }
 
-  const open = ({ token } = {}) => {
+  // `rule` ({ selector, conditions }) opens the Component tab on that rule,
+  // with `matched`, the part of its selector list that matched the inspected
+  // element, as a narrower target.
+  const open = ({ token, rule, matched } = {}) => {
     if (!dialog.open) {
       dialog.show()
       remember(true)
       onToggle(true)
     }
 
+    if (rule) {
+      target = { selector: rule.selector, conditions: rule.conditions ?? [] }
+      offered = matched && selectorKey(matched) !== selectorKey(rule.selector) ? [matched] : []
+      selectTab('component')
+      render()
+      const name = token?.replace(/^--/, '').replace(new RegExp(`^${state.prefix}`), '')
+      const field = componentBox.querySelector(`[data-component-token="${CSS.escape(name ?? '')}"] [data-part]`)
+      const next = field ?? ruleField
+      next.focus()
+      return
+    }
+
+    selectTab('root')
     render()
     if (token) {
       const name = token.replace(/^--/, '').replace(new RegExp(`^${state.prefix}`), '')

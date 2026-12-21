@@ -7,7 +7,15 @@
 // Sass source and a config's tokens.css, which go through the playground's
 // PostCSS. public/playground-prefs.js adds the page's prefix when it applies
 // the edits.
+//
+// Component tokens (`--btn-padding-x` on `.btn, .btn-link, …`) are edited on
+// the rule that declares them: `{ selector, conditions, tokens, from? }`,
+// written in `@layer custom`, the convention of src/styles/tokens.css, after
+// `components` and before `helpers` and `utilities`. `from` is the declaring
+// rule when the edit targets a narrower selector, like the `.btn-solid` part
+// of that list.
 import knownEquivalence from '../../scripts/known-equivalence.mjs'
+import knownLayers from '../../scripts/known-layers.mjs'
 
 // The sub-keys of a `$theme-colors` entry (scss/_theme.scss).
 export const THEME_KEYS = ['base', 'fg', 'fg-emphasis', 'bg', 'bg-subtle', 'bg-muted', 'border', 'focus-ring', 'contrast']
@@ -196,13 +204,88 @@ const header = (base, layers = []) => {
   return `Token edits on top of ${where}, from the playground's token editor.`
 }
 
-// A `:root` block of the edited tokens, for a config's tokens.css. Breakpoints
-// are left out: they move nothing at runtime.
-export function tokensCss(edits, { base = 'working', layers = [] } = {}) {
+// Bootstrap's layer order, for the editor's `<style>` when the loaded CSS
+// declares none it can read.
+export const LAYER_STATEMENT = '@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;'
+
+// A selector list as one comparable string: the CSSOM and PostCSS don't
+// serialize spaces, combinators and attribute quotes the same way
+// (`[class*=btn-]` and `[class*="btn-"]`).
+export const selectorKey = selector => selector
+  .replace(/\s+/g, ' ')
+  .replace(/\s*([>+~,])\s*/g, '$1')
+  .replace(/=\s*"([^"\]]*)"\s*\]/g, '=$1]')
+  .trim()
+
+// A rule's place in the stylesheet: its conditions (`@media (…)`) and its selector.
+export const ruleKey = ({ selector, conditions = [] }) => `${conditions.join(' ').replace(/\s+/g, '').toLowerCase()}|${selectorKey(selector)}`
+
+// The groups of the Component tab. A token named for a state only shows in
+// that state, as in the token inspector.
+export const COMPONENT_GROUPS = [
+  { id: 'hover', label: 'On hover', match: name => /-hover(-|$)/.test(name) },
+  { id: 'focus', label: 'On focus', match: name => /-focus(-|$)/.test(name) },
+  { id: 'active', label: 'When active', match: name => /-active(-|$)/.test(name) },
+  { id: 'disabled', label: 'When disabled', match: name => /-disabled(-|$)/.test(name) },
+  { id: 'rest', label: 'Tokens', match: () => true }
+]
+
+export const componentGroupOf = name => COMPONENT_GROUPS.find(group => group.match(name)).id
+
+// Whether an edit in `@layer custom` reaches a rule in `layer` (null when
+// unlayered), given the page's layer order: `{ editable, reason?, issue? }`.
+export function editability({ layer, selector }, layers = []) {
+  if (layer === null || layer === undefined) {
+    const known = knownLayers.find(entry => entry.kind === 'unlayered' && (entry.selector instanceof RegExp ? entry.selector.test(selector) : selector.includes(entry.selector)))
+    return { editable: false, reason: 'Declared outside every cascade layer, so it wins over `@layer custom`: an edit there would change nothing.', issue: known?.issue }
+  }
+
+  const order = layers.includes('custom') ? layers : LAYER_STATEMENT.slice(7, -1).split(', ')
+  const rank = order.indexOf(layer.split('.')[0])
+  if (rank > order.indexOf('custom')) {
+    return { editable: false, reason: `Declared in \`@layer ${layer}\`, which comes after \`custom\` on purpose: an edit there would change nothing.` }
+  }
+
+  return { editable: true }
+}
+
+const indented = (text, depth) => text.split('\n').map(line => (line ? `${'  '.repeat(depth)}${line}` : line)).join('\n')
+
+// One edited rule, its conditions around it, as CSS. `also` lists, per token,
+// the rules this edit wins over, for a comment. `prefix` names the tokens and
+// the var()s of the values, for the page.
+export function componentRule({
+  selector, conditions = [], tokens, also = {}
+}, { prefix = '', notes = false } = {}) {
+  const names = Object.keys(tokens)
+  const comments = notes ?
+    names.filter(name => also[name]?.length > 0).map(name => `/* Also wins over ${also[name].map(other => `\`${other}\``).join(', ')}, which set --${name} in an earlier layer. */\n`) :
+    []
+  const body = names.map(name => `  --${prefix}${name}: ${addPrefix(tokens[name], prefix)};`).join('\n')
+  let css = `${selector} {\n${body}\n}`
+  for (const condition of [...conditions].reverse()) {
+    css = `${condition} {\n${indented(css, 1)}\n}`
+  }
+
+  return comments.join('') + css
+}
+
+// `@layer custom { … }` with every edited rule that has tokens.
+export const customLayer = (components, options) => {
+  const rules = components.filter(rule => Object.keys(rule.tokens).length > 0).map(rule => indented(componentRule(rule, options), 1))
+  return rules.length > 0 ? `@layer custom {\n${rules.join('\n\n')}\n}\n` : ''
+}
+
+// A `:root` block of the edited tokens, for a config's tokens.css, then the
+// component edits in `@layer custom`. Breakpoints are left out: they move
+// nothing at runtime.
+export function tokensCss(edits, { base = 'working', layers = [], components = [] } = {}) {
   const lines = Object.entries(edits)
     .filter(([name]) => !name.startsWith('breakpoint-'))
     .map(([name, value]) => `  --${name}: ${value};`)
-  return `/* ${header(base, layers)} */\n:root {\n${lines.join('\n')}\n}\n`
+  const custom = customLayer(components, { notes: true })
+  const root = lines.length > 0 || !custom ? `:root {\n${lines.join('\n')}\n}\n` : ''
+  return `/* ${header(base, layers)} */\n${root}${root && custom ? '\n' : ''}${custom}`
 }
 
 // Where each token lives in Bootstrap's Sass: the map that owns it, its key,
@@ -244,6 +327,9 @@ export function sassRoute(name, themes = []) {
 // The order of the maps in the export, as in scss/_config.scss, _theme.scss and _root.scss.
 const MAP_ORDER = ['$root-tokens', '$type-tokens', '$font-sizes', '$font-weights', '$theme-colors', '$theme-bgs', '$theme-fgs', '$theme-borders', '$spacers', '$radii', '$shadows', '$zindex-levels']
 
+// Root maps first, in that order, then the component maps as they come.
+const mapRank = map => (MAP_ORDER.includes(map) ? MAP_ORDER.indexOf(map) : MAP_ORDER.length)
+
 // A Sass map key: custom properties and numbers bare, `null` for the
 // default shadow, and strings quoted (`"2xl"` would otherwise be a number,
 // and `"1"` in `$theme-bgs` is a string).
@@ -265,8 +351,14 @@ const sassValue = value => (splitTopLevel(value).length > 1 ? `#{"${value.replac
 // a partial entry would empty: a `$theme-colors` or `$font-sizes` entry
 // replaces the default one whole, and `$shadows` and `$zindex-levels` aren't
 // merged with their defaults at all.
+//
+// `components` are the component edits, routed through `index`
+// (`virtual:playground-token-maps`): an edit of the rule a map writes goes in
+// that map, `$button-tokens: (--btn-padding-x: …)`, which merges per key. The
+// other rules (sizes, variants, a part of a selector list) have no map: the
+// block says to keep them in tokens.css.
 export function withBlock(edits, {
-  tokens = {}, themes = [], base = 'working', layers = [], tokensOnly = true, dist = false
+  tokens = {}, themes = [], base = 'working', layers = [], tokensOnly = true, dist = false, components = [], index = null
 } = {}) {
   const maps = new Map()
   const notes = []
@@ -331,6 +423,36 @@ export function withBlock(edits, {
     notes.push(`\`--spacer\` is exported as it was edited live. \`$spacer\` would also rescale \`--spacer-1\` to \`--spacer-12\` (#${diverges('spacer').issue}).`)
   }
 
+  const indexed = new Map((index?.rules ?? []).map(rule => [ruleKey({ selector: rule.selector, conditions: rule.context ? [rule.context] : [] }), rule]))
+  for (const rule of components) {
+    const names = Object.keys(rule.tokens)
+    if (names.length === 0) {
+      continue
+    }
+
+    const found = rule.from ? undefined : indexed.get(ruleKey(rule))
+    const owner = name => found?.maps.find(map => index.maps[map]?.keys.includes(`--${name}`))
+    const routed = names.filter(name => owner(name))
+    for (const name of routed) {
+      entry(owner(name), `--${name}`).value = rule.tokens[name]
+      if (rule.also?.[name]?.length > 0) {
+        notes.push(`\`${owner(name)}\` sets \`--${name}\` on \`${rule.selector}\` only: ${rule.also[name].map(other => `\`${other}\``).join(', ')} set it again in an earlier layer and keep their value, which the live edit changed too.`)
+      }
+    }
+
+    const left = names.filter(name => !routed.includes(name))
+    if (left.length > 0) {
+      const what = `${left.map(name => `\`--${name}\``).join(', ')} on \`${rule.selector}\``
+      if (!index) {
+        notes.push(`${what}: the token map index isn't loaded, keep this rule in tokens.css.`)
+      } else if (rule.from) {
+        notes.push(`${what}: Sass has no map for a part of \`${rule.from}\` alone, keep this rule in tokens.css.`)
+      } else {
+        notes.push(`${what}: no token map writes this rule${found?.at ? ` (it comes from ${found.at})` : ''}, keep it in tokens.css.`)
+      }
+    }
+  }
+
   if (!tokensOnly) {
     notes.push(`The ${base} config has its own \`with (…)\`: merge these maps into it.`)
   }
@@ -345,7 +467,7 @@ export function withBlock(edits, {
 
   const indent = depth => '  '.repeat(depth)
   const body = [...maps]
-    .sort(([a], [b]) => MAP_ORDER.indexOf(a) - MAP_ORDER.indexOf(b))
+    .sort(([a], [b]) => mapRank(a) - mapRank(b))
     .map(([map, { numeric, keys }]) => {
       const lines = [...keys].map(([key, { value, subs }]) => (subs.size > 0 ?
         `${indent(2)}${sassKey(key)}: (\n${[...subs].map(([sub, subValue]) => `${indent(3)}"${sub}": ${sassValue(subValue)},`).join('\n')}\n${indent(2)}),` :
