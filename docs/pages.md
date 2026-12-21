@@ -275,6 +275,7 @@ The settings panel is a modal dialog, a bottom sheet on small screens. It closes
 | --- | --- | --- | --- |
 | Color mode | Auto (system), Light or Dark, through `data-bs-theme` on `<html>`, plus the custom modes of the current config, like *Sepia* with `configs/color-modes-custom/` | <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> cycles | `?theme=dark`, `?theme=sepia` |
 | Direction | LTR or RTL, through `dir` on `<html>` | <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> toggles | `?dir=rtl` |
+| Language | `lang` on `<html>`. *Auto* follows the direction, as Bootstrap's RTL docs do: `ar` in RTL, the page's own `lang` (`en`) in LTR. Or `en`, `ar`, `he`, `ja` or `th`, whatever the direction. `lang` changes the quotes of `<q>`, `hyphens: auto` and the font the browser picks for text the stack's fonts don't cover. The URL takes any language tag, like `?lang=fr` | | `?lang=ar` |
 | CSS, JavaScript | *Source* compiles Bootstrap from `scss/` or `js/src/`, *Dist* loads `dist/css/bootstrap.css` or `js/dist/`, built from the same source, (see [Where Bootstrap comes from](bootstrap.md#source-or-dist)) | | `?css=dist`, `?js=dist` |
 | Primary | Remaps the `--bs-primary-*` tokens to another hue at runtime | | `?primary=teal` |
 | Edit tokens | Opens the [token editor](#token-editor) | <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> toggles | |
@@ -320,6 +321,7 @@ More URL parameters change what a page shows, for screenshots, embeds and visual
 | `?chrome=0` | Hides the toolbar and the page's own playground UI: every element marked `data-playground-chrome`, like the kitchen sink header, navigation and example headings, or the header and steps of a reproduction. Only the markup under test remains. |
 | `?frame=0` | Removes the padding, border and background of the kitchen sink's `.bd-example` frames. |
 | `?section=<id>` | Shows one kitchen sink example only. The id is the example heading's, as in the page's *On this page* links. |
+| `?pseudo=ar` | Pseudo-localizes the kitchen sink: every Latin word in a `.bd-example`, and in its visible attributes (`placeholder`, `title`, `data-bs-title`, `data-bs-content`, `aria-label`), becomes an Arabic placeholder word of about the same length, picked by position so screenshots stay stable. Digits, punctuation and code (`code`, `pre`, `kbd`, `samp`) stay. Each changed example gets `lang="ar"` but keeps the toolbar's direction: `?pseudo=ar&dir=rtl` is the full RTL view. Text that JavaScript writes after load, like the datepicker's month names or generated toasts, stays in English. |
 | `?freeze` | Makes the page render the same way on every load: no animations, transitions or text caret, no smooth scrolling, carousels don't autoplay, "today" is January 15, 2026 (for the datepicker), and `Math.random` is seeded. |
 
 Mark playground UI on a new page with `data-playground-chrome` so `?chrome=0` hides it. The kitchen sink generator and the reproduction template already do.

@@ -133,6 +133,7 @@ test.describe('playground keyboard', () => {
     const groups = {
       'Color mode': ['Auto', 'Light', 'Dark'],
       Direction: ['LTR', 'RTL'],
+      Language: ['Auto, follows the direction', 'en, English', 'ar, Arabic', 'he, Hebrew', 'ja, Japanese', 'th, Thai'],
       CSS: ['Source', 'Dist'],
       JavaScript: ['Source', 'Dist'],
       Primary: ['Default primary', 'Indigo', 'Teal', 'Gray'],

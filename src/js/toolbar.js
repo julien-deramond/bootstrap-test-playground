@@ -1,6 +1,6 @@
 // Floating playground configurator on example pages. A small pill sums up the
-// current state (config, color mode, direction, hue, text size, zoom, dist, token edits) and opens a panel
-// with every customization axis: color mode, direction and where Bootstrap
+// current state (config, color mode, direction, language, hue, text size, zoom, dist, token edits) and opens a panel
+// with every customization axis: color mode, direction, language and where Bootstrap
 // comes from, the primary hue, the text size and zoom, and the saved configs by category. It renders
 // in a shadow root with its own styles, so it neither inherits from nor leaks
 // into the Bootstrap page under test. Preferences are applied by
@@ -30,6 +30,7 @@ import {
 } from './configs.js'
 import { mountPalette, paletteShortcut } from './palette.js'
 import { FONT_OPTIONS } from './fonts.js'
+import { LANGUAGE_OPTIONS } from './languages.js'
 import { siblings } from './page-index.js'
 import { leftToPage } from './shortcuts.js'
 import { mountTabOrder } from './tab-order.js'
@@ -404,7 +405,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
     <style>${styles}</style>
     <div class="dock">${originHtml}
       <div class="hint" role="note" aria-labelledby="hint-title" hidden>
-        <p><strong id="hint-title">Playground settings</strong><span id="hint-text">Switch the config, color mode, direction, primary color, font, text size and dist from here.</span> <kbd>Alt+Shift+P</kbd></p>
+        <p><strong id="hint-title">Playground settings</strong><span id="hint-text">Switch the config, color mode, direction, language, primary color, font, text size and dist from here.</span> <kbd>Alt+Shift+P</kbd></p>
         <button type="button" class="icon dismiss" aria-label="Dismiss" title="Dismiss">${ICONS.close}</button>
       </div>
       <div class="pill" role="group" aria-label="Playground">
@@ -424,6 +425,10 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
         <h3 id="panel-environment">Environment</h3>
         ${row('Color mode', 'colorMode', [], 'Alt+Shift+T')}
         ${row('Direction', 'dir', [['ltr', 'LTR'], ['rtl', 'RTL']], 'Alt+Shift+D')}
+        <fieldset class="row">
+          <legend>Language</legend>
+          <div class="segmented" data-radios="lang">${LANGUAGE_OPTIONS.map(([value, text, name]) => radio('lang', value, escapeHtml(text), { label: name })).join('')}</div>
+        </fieldset>
         ${row('CSS', 'css', sourceOptions)}
         ${row('JavaScript', 'js', sourceOptions)}
       </section>
@@ -601,6 +606,7 @@ export function mountToolbar({ source, onSourceChange, configs, swappable }) {
       config,
       current.colorMode !== 'auto' && current.colorMode,
       current.dir === 'rtl' && 'RTL',
+      current.lang !== 'auto' && `lang ${current.lang}`,
       current.primary !== 'default' && current.primary,
       current.font !== 'default' && FONT_OPTIONS.find(([value]) => value === current.font)?.[1],
       current.fontSize !== '100' && `${current.fontSize}% text`,

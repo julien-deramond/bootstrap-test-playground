@@ -17,6 +17,7 @@ import {
   joinConfig, parseConfig, splitConfig, WORKING
 } from './config-composition.js'
 import { FONT_OPTIONS } from './fonts.js'
+import { LANGUAGE_OPTIONS } from './languages.js'
 
 // Set by `diff-bootstrap --serve`: labels of the two commits being served.
 const COMMITS = import.meta.env.VITE_BOOTSTRAP_B ? { a: import.meta.env.VITE_BOOTSTRAP_A, b: import.meta.env.VITE_BOOTSTRAP_B } : null
@@ -26,6 +27,7 @@ const FIELDS = {
   // The configs' own color modes too, like `sepia` from configs/color-modes-custom/.
   theme: { label: 'Theme', options: [...new Set(['auto', 'light', 'dark', ...configs.flatMap(config => config.colorModes)])] },
   dir: { label: 'Dir', options: ['ltr', 'rtl'] },
+  lang: { label: 'Lang', options: LANGUAGE_OPTIONS.map(([value]) => value) },
   primary: { label: 'Primary', options: ['default', 'indigo', 'violet', 'purple', 'pink', 'red', 'orange', 'amber', 'lime', 'green', 'teal', 'cyan', 'brown', 'gray'] },
   font: { label: 'Font', options: FONT_OPTIONS.map(([value]) => value) },
   config: { label: 'Styles', options: ['working', ...configs.map(config => config.name)] },
