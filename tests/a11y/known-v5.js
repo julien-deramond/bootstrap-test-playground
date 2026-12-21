@@ -495,6 +495,8 @@ export default [
     rule: 'target-size',
     target: /^\.pagination-sm > /,
     configs: ['v5'],
+    // The small links are under 24px on macOS fonts only; the Linux runners draw them taller.
+    platforms: ['darwin'],
     pages: ['/pages/cheatsheet.html'],
     reason: reason['target-size']
   },
