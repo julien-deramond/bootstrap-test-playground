@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Adapted from Primer React's "SettingsPage" story (SplitPageLayout) and its FormControl stories ("ValidationExample", "WithCheckboxAndRadioInputs"), MIT License. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Screens: Settings</title>
+    <meta
+      name="description"
+      content="An account settings page in Primer's layout: a side navigation, a username form with validation, email preferences with checkboxes and radios, and a danger zone. Use it with the primer config."
+    />
+    <meta name="playground-tags" content="forms, nav, layout" />
+    <meta
+      name="playground-source"
+      content="Primer React story “SplitPageLayout: Settings page”"
+      data-url="https://github.com/primer/react/blob/4dca8fd23d53c4b5686ac9302d999750942f2590/packages/react/src/SplitPageLayout/SplitPageLayout.features.stories.tsx"
+      data-license="MIT"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/playground-prefs.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss" data-playground-styles="main" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" data-playground-styles="tokens" />
+    <link rel="stylesheet" href="/screens/settings.css" />
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <main class="d-grid settings-layout gap-6 p-5 md:p-7">
+      <h1 class="visually-hidden">Account settings</h1>
+      <nav aria-label="Main navigation" class="settings-pane">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link justify-content-start" href="#">Profile</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link justify-content-start active" href="#" aria-current="page">Account</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link justify-content-start" href="#">Emails</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link justify-content-start" href="#">Notifications</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="settings-content d-flex flex-column gap-7">
+        <form class="d-flex flex-column gap-4" aria-labelledby="username-title" onsubmit="return false">
+          <h2 class="settings-subhead" id="username-title">Change username</h2>
+          <div>
+            <label for="handle" class="form-label">GitHub handle</label>
+            <input
+              type="text"
+              class="form-control"
+              id="handle"
+              value="monalisa"
+              autocomplete="username"
+              aria-describedby="handle-validation handle-caption"
+            />
+            <div class="form-text fg-success" id="handle-validation">Valid name</div>
+            <div class="form-text" id="handle-caption">With or without “@”. For example “monalisa” or “@monalisa”</div>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn-solid theme-secondary">Change username</button>
+            <button type="button" class="btn-text theme-secondary">Cancel</button>
+          </div>
+        </form>
+
+        <form class="d-flex flex-column gap-4" aria-labelledby="preferences-title" onsubmit="return false">
+          <h2 class="settings-subhead" id="preferences-title">
+            Email preferences <span class="badge badge-outline theme-primary">Beta</span>
+          </h2>
+          <div class="d-grid settings-groups gap-5">
+            <fieldset class="d-flex flex-column gap-2 border-0 p-0 m-0">
+              <legend class="form-label mb-1">Checkboxes</legend>
+              <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" class="check" id="check-one" checked />
+                <label for="check-one" class="form-label mb-0 fw-normal">Checkbox one</label>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" class="check" id="check-two" />
+                <label for="check-two" class="form-label mb-0 fw-normal">Checkbox two</label>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" class="check" id="check-three" disabled />
+                <label for="check-three" class="form-label mb-0 fw-normal">Checkbox three</label>
+              </div>
+            </fieldset>
+            <fieldset class="d-flex flex-column gap-2 border-0 p-0 m-0">
+              <legend class="form-label mb-1">Radios</legend>
+              <div class="d-flex align-items-center gap-2">
+                <input type="radio" class="radio" name="radio-choices" id="radio-one" checked />
+                <label for="radio-one" class="form-label mb-0 fw-normal">Radio one</label>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="radio" class="radio" name="radio-choices" id="radio-two" />
+                <label for="radio-two" class="form-label mb-0 fw-normal">Radio two</label>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="radio" class="radio" name="radio-choices" id="radio-three" />
+                <label for="radio-three" class="form-label mb-0 fw-normal">Radio three</label>
+              </div>
+            </fieldset>
+          </div>
+          <div>
+            <button type="submit" class="btn-solid theme-success">Save preferences</button>
+          </div>
+        </form>
+
+        <section class="d-flex flex-column gap-2" aria-labelledby="danger-title">
+          <h2 class="settings-danger-heading fg-danger" id="danger-title">Danger zone</h2>
+          <div class="settings-danger d-flex align-items-center justify-content-between gap-5 p-5">
+            <div class="d-grid gap-1">
+              <p class="fw-semibold fg-danger mb-0">Delete account</p>
+              <p class="fg-3 mb-0">
+                Are you sure you don’t want to just downgrade your account to a free account? We won’t charge your
+                credit card anymore.
+              </p>
+            </div>
+            <button type="button" class="btn-outline theme-danger flex-shrink-0">Delete account</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

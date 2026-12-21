@@ -87,7 +87,13 @@ A port's *Known gaps* are the tokens Bootstrap would need and doesn't have. This
 | --- | --- | --- | --- |
 | Focus ring placed outside the border | shadcn | `--focus-ring-offset: 0` in `_custom.scss` on buttons, checks, radios and form controls | None yet |
 | Button shadow on solid and outline buttons | shadcn | `box-shadow: var(--box-shadow-xs)` in `_custom.scss` | None yet |
-| Hover that lightens instead of darkening | shadcn | `--btn-hover-bg` set again with `color-mix()` in `_custom.scss` | None yet |
+| Hover that lightens instead of darkening | shadcn, primer (dark mode) | `--btn-hover-bg` set again with `color-mix()` in `_custom.scss` | None yet |
+| Focus ring offset that buttons and nav links read from the root | primer | `--focus-ring-offset: -2px` again on every button variant in `_custom.scss` | [#609](https://github.com/julien-deramond/bootstrap-test-playground/issues/609) |
+| Inner focus ring on filled buttons | primer | `box-shadow: inset 0 0 0 3px var(--theme-contrast)` in `_custom.scss` | None yet |
+| Solid button border apart from its background | primer | `--btn-border-color` set again on `.btn-solid` in `_custom.scss` | None yet |
+| Exact hover and active colors per theme | primer | `--btn-hover-bg` and `--btn-active-bg` set again per theme in `_custom.scss` | None yet |
+| Disabled button colors instead of one opacity | primer | `--btn-disabled-opacity: 1` in `main.scss`, the colors in `_custom.scss` | None yet |
+| Underline nav bar color apart from the text color | primer | `border-block-end-color` on `.nav-underline .nav-link.active` in `_custom.scss` | None yet |
 | Checkbox radius | shadcn | No longer a gap: shadcn sets `--check-border-radius` in `main.scss` | [#4](https://github.com/julien-deramond/bootstrap-test-playground/issues/4) |
 
 The candidates to port next are in [`PORTING.md`](PORTING.md#candidates).
@@ -197,6 +203,7 @@ Complete looks that combine all of the above.
 | --- | --- | --- | --- |
 | [`high-contrast`](high-contrast/) | Toward WCAG AAA, as accessibility teams customize Bootstrap: black and white body text, every text token at 7:1 or more, 2px borders at 3:1, a 4px focus ring in the text color with a 2px offset, darker theme fills, solid disabled controls and no translucent borders. All 152 token pairings it sets reach AAA in both modes, against 75 below AAA with the defaults. What still falls short is hard-coded in Bootstrap. | [#208](https://github.com/julien-deramond/bootstrap-test-playground/issues/208), [#210](https://github.com/julien-deramond/bootstrap-test-playground/issues/210), [#183](https://github.com/julien-deramond/bootstrap-test-playground/issues/183) | No |
 | [`material`](material/) | Material Design 3's baseline look (seed `#6750A4`), light and dark. It has tonal roles for primary, secondary, tertiary and error, and surfaces that step up in tone instead of casting shadows. Roboto, pill buttons, 56px text fields, 4px to 28px corners and state layers complete it. Use it to see how far v6 tokens carry a design system that isn't built like Bootstrap. | – | No |
+| [`primer`](primer/) | GitHub's Primer look, light and dark: functional colors, 32px controls, 6px radii and an outline drawn inside the border on focus. Primer names its colors by role (`fgColor-*`, `bgColor-*`, `borderColor-*`), which maps almost one to one onto v6's `fg`, `bg` and `border` tokens. Use it with `screens/settings.html` to see how close v6 tokens get. | [#609](https://github.com/julien-deramond/bootstrap-test-playground/issues/609) | No |
 | [`shadcn`](shadcn/) | shadcn/ui's default look (new-york style, neutral base color): near-black primary, neutral grays, .625rem radius, Geist, 36px controls, flat buttons and outer focus rings. Use it with the screens ported from shadcn/ui to compare them with the originals. | – | No |
 | [`v5`](v5/) | Bootstrap 5.3's default look on Bootstrap v6's tokens: the blue `#0d6efd`, the `#212529` text, `.375rem` corners, the 38px controls, `system-ui` type and the flat, unshadowed components, in light and dark. Use it to see how far v6's tokens carry the look v5 users know, and to compare a v6 change with what v5 did. | – | No |
 

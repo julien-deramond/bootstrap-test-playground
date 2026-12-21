@@ -1,0 +1,49 @@
+/*
+ * Page glue for screens/settings.html. Everything else comes from Bootstrap.
+ *
+ * Custom CSS this screen needed, for upstream token requests:
+ * - a pane and content layout with a fixed pane column (`.grid-cols-*` only
+ *   has equal columns), like Primer's SplitPageLayout
+ * - Primer's Subhead: a 24px normal-weight heading over a bottom border
+ *   (no heading token for a weight lighter than the headings')
+ * - the danger zone box: a border in the danger color
+ *   (SplitPageLayout.features.stories.module.css)
+ */
+
+@layer custom {
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+
+    @media (min-width: 768px) {
+      grid-template-columns: 16rem minmax(0, 1fr);
+    }
+  }
+
+  .settings-content {
+    max-inline-size: 48rem;
+  }
+
+  .settings-groups {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+
+  .settings-subhead {
+    padding-block-end: var(--spacer-2);
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-normal);
+    border-block-end: var(--border-width) solid var(--border-color);
+  }
+
+  .settings-danger-heading {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-normal);
+  }
+
+  .settings-danger {
+    border: var(--border-width) solid var(--danger-bg);
+    border-radius: var(--radius-5);
+  }
+}

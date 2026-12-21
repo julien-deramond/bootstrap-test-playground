@@ -1,0 +1,338 @@
+// Primer look: Bootstrap configured with GitHub's Primer design system, its
+// light and dark themes, functional colors, 32px controls and 6px radii.
+//
+// Values come from @primer/primitives 11.10.1 (MIT): the light and dark
+// functional colors (dist/css/functional/themes/light.css and dark.css, with
+// their var() references resolved), the base color scales
+// (src/tokens/base/color/), and the size, radius, border and typography
+// files. The mapping, Primer token → Bootstrap token:
+//
+//   --bgColor-default / --fgColor-default    → --bg-body / --fg-body
+//   --bgColor-muted                          → --bg-1
+//   --control-bgColor-hover, -active         → --bg-2, --bg-3
+//   --control-fgColor-rest                   → --fg-1
+//   --fgColor-muted / --fgColor-disabled     → --fg-3 / --fg-4
+//   --borderColor-default                    → --border-color, border "body"
+//   --borderColor-muted / -emphasis          → border "muted" / "emphasized"
+//   --borderColor-translucent                → --border-color-translucent
+//   accent (blue)                            → theme "primary", links, checked controls
+//   success, danger, attention               → themes "success", "danger", "warning"
+//   done (purple)                            → theme "accent"
+//   --control-bgColor-rest, neutral          → theme "secondary" (the default button)
+//   --bgColor-inverse / --fgColor-onInverse  → theme "inverse"
+//   *-emphasis / *-muted / --fgColor-*       → a theme's "bg" / "bg-subtle", "border" / "fg"
+//   --focus-outlineColor, 2px, -2px offset   → every theme's "focus-ring", --focus-ring-*
+//   --borderRadius-medium: 6px               → $radius (--radius-5), small 3px is --radius-3,
+//                                              large 12px is --radius-9
+//   --control-medium-size: 32px              → --btn-input-min-height (small 28px, large 40px,
+//                                              xsmall 24px for the sizes)
+//   --text-body-size-medium: 14px            → --body-font-size
+//   --fontStack-monospace                    → --font-mono
+//
+// Primer's primary button is green: here it is `.btn-solid.theme-success`, so
+// the primary theme can stay Primer's blue accent, which links, checked
+// controls and selected items use. A theme's "fg-emphasis" and "bg-muted" have
+// no functional token: they take a step of Primer's base scale (light 6 and 1,
+// dark 2 and 9). info has no Primer role and keeps Bootstrap's.
+//
+// The font is the system stack of --fontStack-sansSerif without Mona Sans,
+// which GitHub serves but doesn't publish with the tokens.
+//
+// Rules that tokens can't express live in _custom.scss, each one a gap listed
+// in README.md.
+
+// Primer's focus outline color, light then dark, used in light-dark() below.
+$focus-outline: light-dark(#0969da, #1f6feb);
+
+@use "bootstrap/scss/bootstrap" with (
+  $enable-gradients: false,
+
+  // --borderRadius-medium. --radius-3 lands on small (3px), --radius-9 on large (12px).
+  $radius: .375rem,
+
+  $root-tokens: (
+    --body-font-family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'",
+    --body-font-size: .875rem,
+    --font-mono: "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace",
+
+    // --fgColor-link
+    --link-color: light-dark(#0969da, #4493f8),
+    --link-hover-color: light-dark(#0969da, #4493f8),
+
+    --border-color: light-dark(#d1d9e0, #3d444d),
+    --border-color-translucent: light-dark(#1f232826, #ffffff26),
+
+    // --focus-outline: 2px, inside the border (--focus-outline-offset: -2px)
+    --focus-ring-width: 2px,
+    --focus-ring-offset: -2px,
+    --focus-ring-color: $focus-outline,
+
+    // Medium controls: 32px, 12px side padding, 14/20 text, --borderRadius-medium
+    --btn-input-bg: light-dark(#fff, #0d1117),
+    --btn-input-gap: .5rem,
+    --btn-input-min-height: 2rem,
+    --btn-input-padding-y: .3125rem,
+    --btn-input-padding-x: .75rem,
+    --btn-input-font-size: .875rem,
+    --btn-input-line-height: 1.25rem,
+    --btn-input-border-radius: var(--radius-5),
+
+    // xsmall: 24px
+    --btn-input-xs-gap: .25rem,
+    --btn-input-xs-min-height: 1.5rem,
+    --btn-input-xs-padding-y: .125rem,
+    --btn-input-xs-padding-x: .5rem,
+    --btn-input-xs-font-size: .75rem,
+    --btn-input-xs-line-height: 1.25rem,
+    --btn-input-xs-border-radius: var(--radius-5),
+
+    // small: 28px
+    --btn-input-sm-gap: .25rem,
+    --btn-input-sm-min-height: 1.75rem,
+    --btn-input-sm-padding-y: .1875rem,
+    --btn-input-sm-padding-x: .5rem,
+    --btn-input-sm-font-size: .75rem,
+    --btn-input-sm-line-height: 1.25rem,
+    --btn-input-sm-border-radius: var(--radius-5),
+
+    // large: 40px
+    --btn-input-lg-gap: .5rem,
+    --btn-input-lg-min-height: 2.5rem,
+    --btn-input-lg-padding-y: .5625rem,
+    --btn-input-lg-padding-x: 1rem,
+    --btn-input-lg-font-size: .875rem,
+    --btn-input-lg-line-height: 1.25rem,
+    --btn-input-lg-border-radius: var(--radius-5),
+
+    // --control-checked-bgColor-rest and -active, --control-bgColor-disabled
+    --control-checked-bg: light-dark(#0969da, #1f6feb),
+    --control-active-bg: light-dark(#0757ba, #3685f3),
+    --control-disabled-bg: light-dark(#eff2f5, #212830),
+  ),
+
+  // Pass whole sub-maps: a theme listed here replaces Bootstrap's.
+  $theme-colors: (
+    // accent
+    "primary": (
+      "base": light-dark(#0969da, #1f6feb),
+      "fg": light-dark(#0969da, #4493f8),
+      "fg-emphasis": light-dark(#0550ae, #79c0ff),
+      "bg": light-dark(#0969da, #1f6feb),
+      "bg-subtle": light-dark(#ddf4ff, #388bfd1a),
+      "bg-muted": light-dark(#b6e3ff, #051d4d),
+      "border": light-dark(#54aeff66, #388bfd66),
+      "focus-ring": $focus-outline,
+      "contrast": #fff
+    ),
+    // done
+    "accent": (
+      "base": light-dark(#8250df, #8957e5),
+      "fg": light-dark(#8250df, #ab7df8),
+      "fg-emphasis": light-dark(#6639ba, #d2a8ff),
+      "bg": light-dark(#8250df, #8957e5),
+      "bg-subtle": light-dark(#fbefff, #ab7df826),
+      "bg-muted": light-dark(#ecd8ff, #271052),
+      "border": light-dark(#c297ff66, #ab7df866),
+      "focus-ring": $focus-outline,
+      "contrast": #fff
+    ),
+    // success, and the primary button
+    "success": (
+      "base": light-dark(#1f883d, #238636),
+      "fg": light-dark(#1a7f37, #3fb950),
+      "fg-emphasis": light-dark(#116329, #7ee787),
+      "bg": light-dark(#1f883d, #238636),
+      "bg-subtle": light-dark(#dafbe1, #2ea04326),
+      "bg-muted": light-dark(#aceebb, #04260f),
+      "border": light-dark(#4ac26b66, #2ea04366),
+      "focus-ring": $focus-outline,
+      "contrast": #fff
+    ),
+    "danger": (
+      "base": light-dark(#cf222e, #da3633),
+      "fg": light-dark(#d1242f, #f85149),
+      "fg-emphasis": light-dark(#a40e26, #ffa198),
+      "bg": light-dark(#cf222e, #da3633),
+      "bg-subtle": light-dark(#ffebe9, #f851491a),
+      "bg-muted": light-dark(#ffcecb, #490202),
+      "border": light-dark(#ff818266, #f8514966),
+      "focus-ring": $focus-outline,
+      "contrast": #fff
+    ),
+    // attention
+    "warning": (
+      "base": light-dark(#9a6700, #9e6a03),
+      "fg": light-dark(#9a6700, #d29922),
+      "fg-emphasis": light-dark(#7d4e00, #f2cc60),
+      "bg": light-dark(#9a6700, #9e6a03),
+      "bg-subtle": light-dark(#fff8c5, #bb800926),
+      "bg-muted": light-dark(#fae17d, #341a00),
+      "border": light-dark(#d4a72c66, #bb800966),
+      "focus-ring": $focus-outline,
+      "contrast": #fff
+    ),
+    // --bgColor-inverse, --fgColor-onInverse
+    "inverse": (
+      "base": light-dark(#25292e, #fff),
+      "fg": light-dark(#1f2328, #f0f6fc),
+      "fg-emphasis": light-dark(#1f2328, #fff),
+      "bg": light-dark(#25292e, #fff),
+      "bg-subtle": light-dark(#eff2f5, #212830),
+      "bg-muted": light-dark(#e6eaef, #2a313c),
+      "border": light-dark(#818b98, #656c76),
+      "focus-ring": $focus-outline,
+      "contrast": light-dark(#fff, #010409)
+    ),
+    // The default button: --control-bgColor-rest, --control-fgColor-rest,
+    // --borderColor-default, and --fgColor-neutral for text
+    "secondary": (
+      "base": light-dark(#f6f8fa, #212830),
+      "fg": light-dark(#59636e, #9198a1),
+      "fg-emphasis": light-dark(#25292e, #f0f6fc),
+      "bg": light-dark(#f6f8fa, #212830),
+      "bg-subtle": light-dark(#818b981f, #656c7633),
+      "bg-muted": light-dark(#e6eaef, #2a313c),
+      "border": light-dark(#d1d9e0, #3d444d),
+      "focus-ring": $focus-outline,
+      "contrast": light-dark(#25292e, #f0f6fc)
+    ),
+  ),
+
+  // --bgColor-default, --bgColor-muted, --control-bgColor-hover and -active,
+  // then base neutral 5 (light) and 6 (dark), which no functional token uses
+  $theme-bgs: (
+    "body": light-dark(#fff, #0d1117),
+    "1": light-dark(#f6f8fa, #151b23),
+    "2": light-dark(#eff2f5, #262c36),
+    "3": light-dark(#e6eaef, #2a313c),
+    "4": light-dark(#dae0e7, #2f3742),
+  ),
+
+  // --fgColor-default, --control-fgColor-rest, base neutral 10,
+  // --fgColor-muted and --fgColor-disabled
+  $theme-fgs: (
+    "body": light-dark(#1f2328, #f0f6fc),
+    "1": light-dark(#25292e, #f0f6fc),
+    "2": light-dark(#454c54, #b7bdc8),
+    "3": light-dark(#59636e, #9198a1),
+    "4": light-dark(#818b98, #656c76),
+  ),
+
+  $theme-borders: (
+    "body": light-dark(#d1d9e0, #3d444d),
+    "muted": light-dark(#d1d9e0b3, #3d444db3),
+    "subtle": light-dark(#d1d9e0b3, #3d444db3),
+    "emphasized": light-dark(#818b98, #656c76),
+  ),
+
+  // Button: medium weight, no shadow (Primer's resting shadow is in _custom.scss)
+  $button-tokens: (
+    --btn-font-weight: var(--font-weight-medium),
+    --btn-border-radius: var(--radius-5),
+    --btn-disabled-opacity: 1,
+  ),
+
+  // TextInput: --control-borderColor-rest, --shadow-inset, placeholder,
+  // disabled colors
+  $form-control-tokens: (
+    --control-border-color: light-dark(#d1d9e0, #3d444d),
+    --control-border-radius: var(--radius-5),
+    --control-box-shadow: inset 0 1px 0 0 light-dark(#1f23280a, #0104093d),
+    --control-placeholder-color: light-dark(#59636e, #9198a1),
+    --control-disabled-color: light-dark(#818b98, #656c76),
+    --control-disabled-bg: light-dark(#eff2f5, #212830),
+    --control-disabled-border-color: light-dark(#818b981a, #656c761a),
+  ),
+
+  // Checkbox: 16px, --borderRadius-small, --control-borderColor-emphasis
+  $check-tokens: (
+    --check-size: 1rem,
+    --check-border-color: light-dark(#818b98, #656c76),
+    --check-border-radius: var(--radius-3),
+  ),
+
+  // Radio: 16px, --control-borderColor-emphasis
+  $radio-tokens: (
+    --radio-size: 1rem,
+    --radio-border-color: light-dark(#818b98, #656c76),
+  ),
+
+  // Box: --borderColor-default, --borderRadius-medium, a --bgColor-muted
+  // header, 16px padding
+  $card-tokens: (
+    --card-spacer-y: 1rem,
+    --card-spacer-x: 1rem,
+    --card-border-radius: var(--radius-5),
+    --card-cap-padding-y: 1rem,
+    --card-cap-padding-x: 1rem,
+    --card-cap-bg: var(--bg-1),
+  ),
+
+  // Label: pill, 12px, medium weight
+  $badge-tokens: (
+    --badge-font-size: .75rem,
+    --badge-font-weight: var(--font-weight-medium),
+    --badge-border-radius: var(--radius-pill),
+  ),
+
+  // Flash: --borderRadius-medium
+  $alert-tokens: (
+    --alert-border-radius: var(--radius-5),
+  ),
+
+  // ActionMenu: --overlay-bgColor, --overlay-borderColor, --borderRadius-large,
+  // --shadow-floating-small, 8px padding, items on --control-transparent-*
+  $menu-tokens: (
+    --menu-padding-x: .5rem,
+    --menu-padding-y: .5rem,
+    --menu-font-size: .875rem,
+    --menu-bg: light-dark(#fff, #010409),
+    --menu-border-color: light-dark(#d1d9e080, #3d444db3),
+    --menu-border-radius: var(--radius-9),
+    --menu-box-shadow: "0 0 0 1px light-dark(#d1d9e040, #3d444d), 0 6px 12px -3px light-dark(#25292e0a, #01040966), 0 6px 18px 0 light-dark(#25292e1f, #01040966)",
+    --menu-item-padding-x: .5rem,
+    --menu-item-padding-y: .375rem,
+    --menu-item-border-radius: var(--radius-5),
+    --menu-item-hover-bg: light-dark(#818b981a, #656c7633),
+    --menu-item-active-color: var(--fg-body),
+    --menu-item-active-bg: light-dark(#818b9826, #656c7633),
+  ),
+
+  // Overlay
+  $popover-tokens: (
+    --popover-bg: light-dark(#fff, #010409),
+    --popover-border-color: light-dark(#d1d9e080, #3d444db3),
+    --popover-border-radius: var(--radius-9),
+    --popover-inner-border-radius: calc(var(--radius-9) - 1px),
+    --popover-header-bg: transparent,
+  ),
+
+  // Tooltip: --tooltip-bgColor, --tooltip-fgColor, 12px, --borderRadius-medium
+  $tooltip-tokens: (
+    --tooltip-font-size: .75rem,
+    --tooltip-padding-x: .75rem,
+    --tooltip-padding-y: .5rem,
+    --tooltip-color: #fff,
+    --tooltip-bg: light-dark(#25292e, #3d444d),
+    --tooltip-border-radius: var(--radius-5),
+    --tooltip-opacity: 1,
+  ),
+
+  // Dialog: --overlay-bgColor, --borderRadius-large, --shadow-floating-large,
+  // --overlay-backdrop-bgColor without blur
+  $dialog-tokens: (
+    --dialog-bg: light-dark(#fff, #010409),
+    --dialog-border-color: light-dark(#d1d9e080, #3d444db3),
+    --dialog-border-radius: var(--radius-9),
+    // light-dark() only takes colors, so dark keeps light's 40px/80px offsets
+    // instead of its own 24px/48px
+    --dialog-box-shadow: "0 0 0 1px light-dark(#d1d9e000, #3d444d), 0 40px 80px 0 light-dark(#25292e3d, #010409)",
+    --dialog-backdrop-bg: light-dark(#c8d1da66, #21283066),
+    --dialog-backdrop-blur: 0,
+    --dialog-header-border-color: light-dark(#d1d9e0, #3d444d),
+    --dialog-footer-border-color: light-dark(#d1d9e0, #3d444d),
+  ),
+);
+
+// Your own Sass, with access to Bootstrap's mixins and functions.
+@use "custom";
