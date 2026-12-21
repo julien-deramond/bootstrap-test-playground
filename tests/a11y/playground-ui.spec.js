@@ -9,7 +9,8 @@
 // - on a kitchen sink page, the toolbar alone: its pill, its first-visit hint,
 //   its settings panel open, with a config's "What it changes" list open too,
 //   the tab order overlay, the token inspector's panel, the page switcher
-//   open, and the token editor open with its first group and one edited token.
+//   open, the token editor open with its first group and one edited token,
+//   and its Component tab on the button rule, with one edited token.
 //
 // axe pierces open shadow roots, so `include('#playground-toolbar')` reaches
 // the toolbar's markup. A violation here is the playground's to fix: none of
@@ -73,6 +74,15 @@ const STATES = {
     await expect(editor).toHaveAttribute('open', '')
     await editor.locator('details[data-group="body"] > summary').click()
     await editor.locator('[data-token="body-font-size"] [data-part="raw"]').fill('1.125rem')
+  },
+  async 'token editor component'(page) {
+    await page.keyboard.press('Alt+Shift+KeyE')
+    const editor = page.locator('#playground-token-editor dialog')
+    await editor.getByRole('tab', { name: /^Component/ }).click()
+    await editor.getByRole('combobox', { name: 'Rule' }).fill('.btn, .btn-link, .btn-icon, .btn-solid, .btn-outline, .btn-subtle, .btn-text')
+    await editor.getByRole('button', { name: 'Open', exact: true }).click()
+    await editor.locator('[data-component-token] [data-part="raw"]').first().fill('2rem')
+    await editor.locator('.also').first().locator('summary').click()
   }
 }
 
@@ -82,7 +92,8 @@ const SCOPES = {
   'tab order': ['#playground-toolbar', '#playground-tab-order'],
   'token inspector': ['#playground-toolbar', '#playground-token-inspector'],
   palette: ['#playground-toolbar', '#playground-palette'],
-  'token editor': ['#playground-toolbar', '#playground-token-editor']
+  'token editor': ['#playground-toolbar', '#playground-token-editor'],
+  'token editor component': ['#playground-toolbar', '#playground-token-editor']
 }
 
 // The compare and matrix views frame the pages under test, which the page

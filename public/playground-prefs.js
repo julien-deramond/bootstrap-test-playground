@@ -31,6 +31,18 @@
 // properties on <html>, after the primary hue, so they win over it and are
 // there before first paint. Embedded and chromeless views don't apply them.
 //
+// Component token edits, made on the rule that declares them (`.btn, .btn-link,
+// …`), are stored in the same entry as `rules: [{ selector, conditions, tokens,
+// from? }]` and written to a `<style id="playground-token-edits">` as
+// `@layer custom { … }`, the convention of src/styles/tokens.css. Layer order
+// is set by the first time a name appears, and this style is created before
+// Bootstrap's stylesheets: alone, `custom` would become the first layer, the
+// weakest. So the style starts with the page's layer order, read by the
+// editor from the loaded CSS and stored with the edits like the prefix, or
+// Bootstrap's own statement when there's none.
+// It's also kept last in <head>, so it wins over a config's own
+// `@layer custom` rules of the same specificity.
+//
 // A page marked `<html data-playground-fixed>`, like the home page, keeps
 // Bootstrap's defaults: none of the preferences apply to it, but it can still
 // read and save them for the example pages.
@@ -143,10 +155,44 @@
     }
   }
 
-  // `{ prefix, tokens: { 'radius-5': '0' } }` for the page as it is now.
+  // `{ prefix, tokens: { 'radius-5': '0' }, rules: [{ selector, conditions,
+  // tokens, from? }], layers }` for the page as it is now. `layers` is the
+  // layer statement of the stylesheets the edits were made on.
   const readEdits = (key = editKey(effective())) => {
     const entry = readAllEdits()[key]
-    return { prefix: entry?.prefix ?? 'bs-', tokens: { ...entry?.tokens } }
+    return {
+      prefix: entry?.prefix ?? 'bs-',
+      tokens: { ...entry?.tokens },
+      rules: Array.isArray(entry?.rules) ? entry.rules.map(rule => ({ ...rule, conditions: [...(rule.conditions ?? [])], tokens: { ...rule.tokens } })) : [],
+      layers: entry?.layers ?? null
+    }
+  }
+
+  // How many tokens an entry edits, root and component ones, for the pill.
+  const countEdits = ({ tokens, rules }) => Object.keys(tokens).length + rules.reduce((sum, rule) => sum + Object.keys(rule.tokens).length, 0)
+
+  const LAYER_STATEMENT = '@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;'
+  const editsStyle = document.createElement('style')
+  editsStyle.id = 'playground-token-edits'
+
+  // Keeps the edits' style last in <head>, past the stylesheets a config
+  // switch or Vite adds.
+  const keepLast = () => {
+    if (editsStyle.textContent && document.head.lastElementChild !== editsStyle) {
+      document.head.append(editsStyle)
+    }
+  }
+
+  new MutationObserver(keepLast).observe(document.head, { childList: true })
+  document.addEventListener('DOMContentLoaded', keepLast)
+
+  // The component edits as CSS, with the page's prefix.
+  const editsCss = ({ rules, layers }, prefix) => {
+    const blocks = rules.filter(rule => Object.keys(rule.tokens).length > 0).map(rule => {
+      const lines = Object.entries(rule.tokens).map(([name, value]) => `--${prefix}${name}: ${prefix ? value.replace(/var\(\s*--/g, `var(--${prefix}`) : value};`)
+      return rule.conditions.reduceRight((css, condition) => `${condition} { ${css} }`, `${rule.selector} { ${lines.join(' ')} }`)
+    })
+    return blocks.length > 0 ? `${layers || LAYER_STATEMENT}\n@layer custom {\n${blocks.join('\n')}\n}` : ''
   }
 
   // Inline custom properties set by the last apply(), removed by the next one.
@@ -228,15 +274,27 @@
 
     // Token edits, after the hue so they win over it. Names and the var()
     // references in values take the page's prefix; the dist stylesheet keeps `--bs-`.
+    // Component edits go in their own style, in `@layer custom`.
+    editsStyle.textContent = ''
     if (!embedded) {
-      const { prefix: stored, tokens } = readEdits(editKey(prefs))
-      const prefix = prefs.css === 'dist' ? 'bs-' : stored
-      for (const [name, value] of Object.entries(tokens)) {
+      const edits = readEdits(editKey(prefs))
+      const prefix = prefs.css === 'dist' ? 'bs-' : edits.prefix
+      for (const [name, value] of Object.entries(edits.tokens)) {
         const property = `--${prefix}${name}`
         html.style.setProperty(property, prefix ? value.replace(/var\(\s*--/g, `var(--${prefix}`) : value)
         appliedEdits.push(property)
       }
+
+      editsStyle.textContent = editsCss(edits, prefix)
     }
+
+    if (editsStyle.textContent && !editsStyle.isConnected) {
+      document.head.append(editsStyle)
+    } else if (!editsStyle.textContent) {
+      editsStyle.remove()
+    }
+
+    keepLast()
 
     configHandler?.(prefs)
   }
@@ -263,12 +321,17 @@
     return effective()
   }
 
-  // Saves the token edits of the page as it is now (see readEdits). No
-  // tokens left removes the entry.
-  const saveEdits = ({ prefix, tokens }, key = editKey(effective())) => {
+  // Saves the token edits of the page as it is now (see readEdits). A rule
+  // with no tokens left is dropped, and no tokens left removes the entry.
+  const saveEdits = ({
+    prefix, tokens, rules = [], layers = null
+  }, key = editKey(effective())) => {
     const all = readAllEdits()
-    if (Object.keys(tokens).length > 0) {
-      all[key] = { prefix, tokens }
+    const kept = rules.filter(rule => Object.keys(rule.tokens).length > 0)
+    if (Object.keys(tokens).length > 0 || kept.length > 0) {
+      all[key] = kept.length > 0 ? {
+        prefix, tokens, rules: kept, layers
+      } : { prefix, tokens }
     } else {
       delete all[key]
     }
@@ -373,7 +436,8 @@
     themeTokens,
     editKey,
     readEdits,
-    saveEdits
+    saveEdits,
+    countEdits
   }
 
   apply(effective())

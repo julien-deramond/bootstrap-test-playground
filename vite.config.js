@@ -17,6 +17,7 @@ import { collectPages, findHtmlFiles, PAGE_GROUPS } from './scripts/lib/pages.mj
 import knownThemes from './scripts/known-themes.mjs'
 import { themePartials } from './scripts/lib/themes.mjs'
 import { readsIn } from './scripts/lib/token-audit.mjs'
+import { readTokenMaps, tokenMapIndex } from './scripts/lib/token-maps.mjs'
 import { tokenSources } from './scripts/lib/token-sources.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
@@ -313,8 +314,20 @@ function saveConfigEndpoint() {
 //   the only page that imports it: with PostCSS, that page's script is about
 //   700 KB, 75 KB gzipped. Compiled from the Sass like `npm run audit-tokens`,
 //   not read from dist, which can lag behind with BOOTSTRAP_PATH.
+// - `virtual:playground-token-maps`: Bootstrap's component token maps and the
+//   rules of configs/default that each one writes (scripts/lib/token-maps.mjs),
+//   from the same compile, for the token editor's Component tab, which loads it
+//   when it exports.
 function playgroundData(base, distDir, bootstrap) {
   const bootstrapDir = bootstrap.dir ?? path.join(root, 'node_modules/bootstrap')
+  // One compile of configs/default for both token modules, until a source changes.
+  let defaultTokens
+  const collectDefault = () => {
+    const folder = path.join(root, 'configs/default')
+    defaultTokens ??= tokenSources({ bootstrapDir, folders: [folder] }).collect(folder)
+    return defaultTokens
+  }
+
   const modules = {
     'virtual:playground-pages'() {
       const { classes, tokens } = readBootstrapIndex(distDir)
@@ -345,8 +358,7 @@ function playgroundData(base, distDir, bootstrap) {
       return `export default ${JSON.stringify(partials)}`
     },
     async 'virtual:playground-tokens'() {
-      const folder = path.join(root, 'configs/default')
-      const { records, prefix } = await tokenSources({ bootstrapDir, folders: [folder] }).collect(folder)
+      const { records, prefix } = await collectDefault()
       // `[prop, value, selector, where, definedWhere, layer, context]`. A
       // declaration that only reads tokens keeps only its `var()` calls.
       const rows = records.map(({
@@ -361,6 +373,12 @@ function playgroundData(base, distDir, bootstrap) {
         context
       ])
       return `export const prefix = ${JSON.stringify(prefix)}\nexport const bootstrap = ${JSON.stringify(bootstrap.label)}\nexport default ${JSON.stringify(rows)}`
+    },
+    async 'virtual:playground-token-maps'() {
+      const { records, unprefix } = await collectDefault()
+      const maps = readTokenMaps(bootstrapDir)
+      const rules = tokenMapIndex(records, { maps, unprefix })
+      return `export default ${JSON.stringify({ maps: Object.fromEntries(Object.entries(maps).map(([name, { at, keys }]) => [name, { at, keys }])), rules })}`
     }
   }
 
@@ -370,6 +388,7 @@ function playgroundData(base, distDir, bootstrap) {
     load: id => (id.startsWith('\0') ? modules[id.slice(1)]?.() ?? null : null),
     configureServer(server) {
       const invalidate = () => {
+        defaultTokens = undefined
         for (const id of Object.keys(modules)) {
           const mod = server.moduleGraph.getModuleById(`\0${id}`)
           if (mod) {
