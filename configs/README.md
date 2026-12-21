@@ -183,6 +183,7 @@ Complete looks that combine all of the above.
 | Config | Description | Known gaps | Tokens only |
 | --- | --- | --- | --- |
 | [`high-contrast`](high-contrast/) | Toward WCAG AAA, as accessibility teams customize Bootstrap: black and white body text, every text token at 7:1 or more, 2px borders at 3:1, a 4px focus ring in the text color with a 2px offset, darker theme fills, solid disabled controls and no translucent borders. All 152 token pairings it sets reach AAA in both modes, against 75 below AAA with the defaults. What still falls short is hard-coded in Bootstrap. | [#208](https://github.com/julien-deramond/bootstrap-test-playground/issues/208), [#210](https://github.com/julien-deramond/bootstrap-test-playground/issues/210), [#183](https://github.com/julien-deramond/bootstrap-test-playground/issues/183) | No |
+| [`material`](material/) | Material Design 3's baseline look (seed `#6750A4`), light and dark. It has tonal roles for primary, secondary, tertiary and error, and surfaces that step up in tone instead of casting shadows. Roboto, pill buttons, 56px text fields, 4px to 28px corners and state layers complete it. Use it to see how far v6 tokens carry a design system that isn't built like Bootstrap. | – | No |
 | [`shadcn`](shadcn/) | shadcn/ui's default look (new-york style, neutral base color): near-black primary, neutral grays, .625rem radius, Geist, 36px controls, flat buttons and outer focus rings. Use it with the screens ported from shadcn/ui to compare them with the originals. | – | No |
 
 <!-- configs-table:end -->

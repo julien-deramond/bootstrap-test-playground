@@ -11,6 +11,7 @@ Each font is a variable font, copied from its [Fontsource](https://fontsource.or
 | `inter/` | Inter | wght 100–900, opsz 14–32 | `web-font` | `@fontsource-variable/inter` 5.3.0 | SIL OFL 1.1 |
 | `jetbrains-mono/` | JetBrains Mono | wght 100–800 | `web-font` | `@fontsource-variable/jetbrains-mono` 5.3.0 | SIL OFL 1.1 |
 | `noto-serif/` | Noto Serif | wght 100–900 | Font switch | `@fontsource-variable/noto-serif` 5.3.0 | SIL OFL 1.1 |
+| `roboto/` | Roboto | wght 100–900 | `material` | `@fontsource-variable/roboto` 5.3.1 | SIL OFL 1.1 |
 | `roboto-condensed/` | Roboto Condensed | wght 100–900 | Font switch | `@fontsource-variable/roboto-condensed` 5.3.0 | SIL OFL 1.1 |
 | `noto-sans-arabic/` | Noto Sans Arabic | wght 100–900 | Font switch | `@fontsource-variable/noto-sans-arabic` 5.3.0 | SIL OFL 1.1 |
 | `noto-sans-jp/` | Noto Sans JP | wght 100–900 | Font switch | `@fontsource-variable/noto-sans-jp` 5.3.0 | SIL OFL 1.1 |
