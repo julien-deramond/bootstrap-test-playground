@@ -4,9 +4,9 @@
 // its subtle red 3.4:1), a `#909294` tertiary text, a 16px checkbox and small
 // pagination links. Imported by known-issues.js; every entry applies to `v5` only.
 const reason = {
-  'color-contrast': 'Bootstrap 5\u2019s own colors, which configs/v5 reproduces: v5 draws this text and surface pair below 4.5:1',
-  'pairing-contrast': 'Bootstrap 5\u2019s own colors, which configs/v5 reproduces: v5 draws this pairing below 4.5:1 (the light and dark themes are meant for the opposite surface)',
-  'target-size': 'Bootstrap 5\u2019s own sizes, which configs/v5 reproduces: its checkbox is 16px and its small pagination links are shorter than 24px'
+  'color-contrast': 'Bootstrap 5’s own colors, which configs/v5 reproduces: v5 draws this text and surface pair below 4.5:1',
+  'pairing-contrast': 'Bootstrap 5’s own colors, which configs/v5 reproduces: v5 draws this pairing below 4.5:1 (the light and dark themes are meant for the opposite surface)',
+  'target-size': 'Bootstrap 5’s own sizes, which configs/v5 reproduces: its checkbox is 16px and its small pagination links are shorter than 24px'
 }
 
 const names = list => new RegExp(`^(${list.join('|')})$`)
