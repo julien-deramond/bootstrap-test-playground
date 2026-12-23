@@ -25,6 +25,7 @@ export const CATEGORIES = [
   { id: 'options', label: 'Options', description: 'The `$enable-*` flags for shadows, motion, pointers and scrolling.' },
   { id: 'sass', label: 'Sass API and build', description: 'The custom property prefix, the utility API, mixins and functions, and partial imports.' },
   { id: 'themes', label: 'Themes', description: 'Complete looks that combine all of the above.' },
+  { id: 'combos', label: 'Combinations', description: 'Combinations of the configs above, written by `npm run compose-config`.' },
   { id: 'other', label: 'Other', description: 'Configs without a `Category:` line in their README.md.' }
 ]
 
@@ -74,9 +75,9 @@ function readReadme(dir) {
   return fs.existsSync(readme) ? fs.readFileSync(readme, 'utf8') : ''
 }
 
-// A README block that isn't the description: a heading, a comment or the
-// `Category:` line.
-export const isMetaBlock = block => /^(#|<!--|Category:)/.test(block.trim())
+// A README block that isn't the description: a heading, a comment, the
+// `Category:` line or the `Composed from:` line of compose-config.
+export const isMetaBlock = block => /^(#|<!--|Category:|Composed from:)/.test(block.trim())
 
 // First paragraph of the config's README.md, if any.
 export function readDescription(dir) {
@@ -118,6 +119,11 @@ export function writeCategory(readme, id) {
   const index = parts.findIndex((part, i) => i % 2 === 0 && part.trim() && !isMetaBlock(part))
   parts.splice(index === -1 ? 1 : index + 1, 0, '\n\n', `Category: ${id}`)
   fs.writeFileSync(readme, parts.join(''))
+}
+
+// The configs a composed config was written from (compose-config), or none.
+export function readComposedFrom(dir) {
+  return readReadme(dir).match(/^Composed from:(.*)$/m)?.[1].split(',').map(name => name.trim()).filter(Boolean) ?? []
 }
 
 // Body of a `## <heading>` section of the config's README.md, comments removed.
@@ -174,11 +180,16 @@ export function isTokensOnly(dir) {
     return false
   }
 
-  const code = file => (fs.existsSync(file) ?
-    fs.readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s+/g, ' ').trim() :
+  return ['main.scss', '_custom.scss'].every(file => sameAsDefault(dir, file))
+}
+
+// Whether a config's style file does what the default's does, comments aside.
+export function sameAsDefault(dir, file) {
+  const code = source => (fs.existsSync(source) ?
+    fs.readFileSync(source, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s+/g, ' ').trim() :
     '')
 
-  return ['main.scss', '_custom.scss'].every(file => code(path.join(dir, file)) === code(path.join(configDir('default'), file)))
+  return code(path.join(dir, file)) === code(path.join(configDir('default'), file))
 }
 
 // The table of configs in configs/README.md, generated from their READMEs.

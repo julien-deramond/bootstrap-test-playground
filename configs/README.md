@@ -27,6 +27,10 @@ npm run configs-table
 # Stack tokens-only configs on a base: square's Sass and tokens, then dark-first's tokens.css
 # (the toolbar's "Layer" checkbox does the same): ?config=square+dark-first
 
+# Combine any configs, Sass options included, as a new config: a later one wins over an earlier one
+# (see docs/customizing.md, "Combining configs")
+npm run compose-config square compact -- --as square-compact
+
 # Start an issue reproduction from a config (default: `default`)
 npm run new-issue 42928 -- --config rounded-dark
 
@@ -100,7 +104,7 @@ The candidates to port next are in [`PORTING.md`](PORTING.md#candidates).
 
 ## Saved configs
 
-Configs are grouped by the `Category:` line of their README, one of the ids in `CATEGORIES` in [`scripts/lib/configs.mjs`](../scripts/lib/configs.mjs): `baseline`, `shape`, `color`, `typography`, `layout`, `options`, `sass` or `themes`. A config without one lands in *Other*, and an unknown id fails `npm run configs-table`. `save-config` asks for the category of a new config, or takes `--category <id>`, which also changes an existing config's. The toolbar and the home page group the configs the same way.
+Configs are grouped by the `Category:` line of their README, one of the ids in `CATEGORIES` in [`scripts/lib/configs.mjs`](../scripts/lib/configs.mjs): `baseline`, `shape`, `color`, `typography`, `layout`, `options`, `sass`, `themes`, or `combos` for what `compose-config` writes. A config without one lands in *Other*, and an unknown id fails `npm run configs-table`. `save-config` asks for the category of a new config, or takes `--category <id>`, which also changes an existing config's. The toolbar and the home page group the configs the same way.
 
 *Known gaps* lists the tracking issues linked from each README's section of that name. A *tokens only* config leaves `main.scss` and `_custom.scss` as in `default`, comments aside: it only changes `tokens.css`, so it also applies on top of the prebuilt dist (`?css=dist`), and on top of another config as a layer (`?config=square+dark-first`). The *Configs* workflow fails when this table is stale.
 
