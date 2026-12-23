@@ -29,8 +29,19 @@ The default matrix is light and dark, LTR, with the working copy. Widen it with 
 | --- | --- | --- |
 | `VISUAL_THEMES` | `light,dark` | `VISUAL_THEMES=light` for a quicker run |
 | `VISUAL_DIRS` | `ltr` | `VISUAL_DIRS=ltr,rtl` |
-| `VISUAL_CONFIGS` | `working` | `VISUAL_CONFIGS=working,shadcn`, or `all` for every folder in `configs/` |
+| `VISUAL_CONFIGS` | `working` | `VISUAL_CONFIGS=working,square+dark-first`, or `all` for every folder in `configs/` |
+| `VISUAL_COMBOS` | none | `VISUAL_COMBOS=pairwise` adds every pair of the tokens-only configs |
 | `VISUAL_FONT_SIZES` | `200` | `VISUAL_FONT_SIZES=125,200`, for `text-size.spec.js` only |
+
+A config name can be a composition, as in [`?config=square+dark-first`](customizing.md): the first config is the base and the others add their `tokens.css`. `VISUAL_COMBOS=pairwise` adds every pair of the [tokens-only](../configs/README.md) configs other than `default` to the matrix, to find what breaks only when two customizations meet. A tokens-only config you add joins on its own. In each pair the first name alphabetically is the base, so the other one wins where both set a token.
+
+Only the working copy has committed baselines, so record a pair's baselines before a change and compare after it. Each pair is a full run of the pages, so pick pages with `-g`:
+
+```sh
+VISUAL_COMBOS=pairwise npm run test:visual -- -u -g dashboard   # record
+# change something
+VISUAL_COMBOS=pairwise npm run test:visual -- -g dashboard      # compare
+```
 
 [`text-size.spec.js`](../tests/visual/text-size.spec.js) captures [`pages/forms-matrix`](../pages/forms-matrix.html) and the real screens in `screens/` with the root font size raised (`?fs=200`, the toolbar's *Text size*), full page, as a user who enlarged their default text sees them (WCAG 1.4.4). `VISUAL_FONT_SIZES` picks the sizes (default `200`; 125, 150 and 62.5 also work), and the matrix variables and `VISUAL_SCOPE` apply as usual. Baselines are `<variant>/<page>/text-<size>.png`, next to the 100% ones. The toolbar's *Zoom* is CSS `zoom`, which keeps the viewport's width, so the suite doesn't use it: narrow viewports are covered by `narrow.spec.js`. [`tests/smoke/playground-prefs.spec.js`](../tests/smoke/playground-prefs.spec.js) checks both controls: the URL overrides, the panel, the pill, Reset, and that the toolbar keeps its size when the page zooms.
 
@@ -38,7 +49,7 @@ The default matrix is light and dark, LTR, with the working copy. Widen it with 
 
 [`narrow.spec.js`](../tests/visual/narrow.spec.js) captures [`pages/stress-text`](../pages/stress-text.html) and [`pages/stress-narrow`](../pages/stress-narrow.html) full page at 320px, the narrowest width WCAG 1.4.10 asks for, next to their 1280px capture. `stress-narrow` shows the dashboard and checkout pages in 320px frames, so their media queries answer as on a small phone, and passes its own `theme`, `dir` and `config` on to them. The same matrix variables apply. Baselines are `<variant>/pages/<name>/narrow.png` ([#69](https://github.com/julien-deramond/bootstrap-test-playground/issues/69)).
 
-[`focus.spec.js`](../tests/visual/focus.spec.js) captures [`pages/focus.html`](../pages/focus.html) focused, with the same matrix, so `VISUAL_CONFIGS=all` shows what each config does to the rings. Only one element can have focus at a time, so each component is focused alone and screenshotted, and the pixels its focus changes are pasted onto the unfocused surface: one image (and one test) per surface, `focused-<surface>.png`, shows every ring at once. A component that doesn't match `:focus-visible` once focused fails the test.
+[`focus.spec.js`](../tests/visual/focus.spec.js) captures [`pages/focus.html`](../pages/focus.html) focused, with the same matrix, so `VISUAL_CONFIGS=all` shows what each config does to the rings, and `VISUAL_COMBOS=pairwise` what pairs do. Only one element can have focus at a time, so each component is focused alone and screenshotted, and the pixels its focus changes are pasted onto the unfocused surface: one image (and one test) per surface, `focused-<surface>.png`, shows every ring at once. A component that doesn't match `:focus-visible` once focused fails the test.
 
 [`states.spec.js`](../tests/visual/states.spec.js) captures interactive components in every state, since most state bugs don't show at rest ([#63](https://github.com/julien-deramond/bootstrap-test-playground/issues/63)). It takes the kitchen sink examples of the components that have states (accordion, breadcrumb, buttons and button groups, cards, close button, list group, menu, nav, navbar, pagination, tabs) and of every form page, and each table of [`pages/states.html`](../pages/states.html). Each state is applied to a whole example at once:
 

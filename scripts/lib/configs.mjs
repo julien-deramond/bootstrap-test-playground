@@ -56,6 +56,28 @@ export function listConfigs() {
     .sort((a, b) => (a.name === 'default' ? -1 : (b.name === 'default' ? 1 : a.name.localeCompare(b.name))))
 }
 
+// The configs the visual suite screenshots: VISUAL_CONFIGS (names or
+// compositions like `square+dark-first`, or `all`; default `working`), plus,
+// with VISUAL_COMBOS=pairwise, every pair of the tokens-only configs other
+// than `default`, the first name alphabetically as the base.
+export function visualConfigs({ VISUAL_CONFIGS: value, VISUAL_COMBOS: combos } = {}) {
+  if (combos && combos !== 'pairwise') {
+    throw new Error(`Unknown VISUAL_COMBOS \`${combos}\`: the only value is \`pairwise\``)
+  }
+
+  const selected = value === 'all' ?
+    ['working', ...listConfigs().map(({ name }) => name)] :
+    (value || 'working').split(',').map(name => name.trim()).filter(Boolean)
+
+  if (!combos) {
+    return selected
+  }
+
+  const layers = listConfigs().filter(({ name, tokensOnly }) => tokensOnly && name !== 'default')
+  const pairs = layers.flatMap((base, i) => layers.slice(i + 1).map(layer => `${base.name}+${layer.name}`))
+  return [...new Set([...selected, ...pairs])]
+}
+
 // Every folder that compiles its own copy of Bootstrap: the working copy,
 // then configs/<name>/ and issues/<name>/.
 export function styleFolders() {
