@@ -25,6 +25,9 @@ export default [
     kind: 'needs', partial: 'card', needs: 'nav', reason: '`.card-header-tabs` is a nav, so it only appears with the nav partial'
   },
   {
+    kind: 'needs', partial: 'card', needs: 'helpers/theme-colors', reason: 'the links of a card header or footer only follow a `.theme-*` class, which helpers generates: without one, they keep their own color'
+  },
+  {
     kind: 'needs', partial: 'badge', needs: 'helpers/theme-colors', reason: 'theme colors come from a `.theme-*` class, which helpers generates'
   },
   {
@@ -62,5 +65,8 @@ export default [
 
   {
     kind: 'needs', partial: 'buttons/button-group', needs: 'forms/form-adorn', reason: 'form-adorn sets the button tokens on its own `.btn-icon`; a button group gets them from buttons/button'
+  },
+  {
+    kind: 'needs', partial: 'card', needs: 'navbar', reason: 'navbar sets `--nav-link-color` for the links it holds; the tabs of a card header get it from nav'
   }
 ]

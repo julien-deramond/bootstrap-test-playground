@@ -13,7 +13,7 @@ Category: sass
   | --- | --- | --- |
   | `forms` (`forms/validation`, `forms/form-range`) | `tooltip` | Validation tooltips and the range bubble are `.tooltip` elements |
   | `card` | `nav` | `.card-header-tabs` is a nav |
-  | `buttons`, `badge`, `utilities/api` | `helpers` (`helpers/theme-colors`) | Theme colors come from a `.theme-*` class |
+  | `buttons`, `badge`, `card`, `utilities/api` | `helpers` (`helpers/theme-colors`) | Theme colors come from a `.theme-*` class |
   | `buttons/button-group` | `buttons/button` | Loaded together by `buttons` |
   | `forms/combobox`, `forms/floating-labels` | `forms/form-control` | Loaded together by `forms` |
 

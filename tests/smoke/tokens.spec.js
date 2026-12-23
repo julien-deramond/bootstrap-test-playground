@@ -28,8 +28,8 @@ test.describe('token reference', () => {
     expect(padding.values.light.value).toMatch(/rem$/)
     expect(padding.example).toMatch(/^\/kitchen-sink\/components-button\.html/)
 
-    // Read without a fallback, never defined: flagged with its tracking issue.
-    expect(tokens['--nav-link-font-weight']).toMatchObject({ status: 'undefined', flags: [{ kind: 'undefined', issue: 521, known: true }] })
+    // Read without a fallback, never defined, and known with a reason.
+    expect(tokens['--nav-link-font-weight']).toMatchObject({ status: 'undefined', flags: [{ kind: 'undefined', known: true }] })
     // Defined, never read, and known with a reason.
     expect(tokens['--radius-1']).toMatchObject({ scope: 'global', status: 'unread', flags: [{ kind: 'unread', known: true }] })
 
@@ -74,10 +74,11 @@ test.describe('token reference', () => {
   })
 
   test('keeps filters in the URL and opens the row of the hash', async ({ page }) => {
-    await open(page, 'config=default&status=undefined#nav-link-font-weight')
+    await open(page, 'config=brand&status=undefined#info-bg')
     await expect(page.locator('#tokens-status')).toHaveValue('undefined')
-    await expect(page.locator('tr#nav-link-font-weight')).toBeVisible()
-    await expect(page.locator('tr#nav-link-font-weight [data-flag="undefined"] a')).toHaveAttribute('href', /\/issues\/521$/)
+    await expect(page.locator('tr#info-bg')).toBeVisible()
+    // Flagged with its tracking issue.
+    await expect(page.locator('tr#info-bg [data-flag="undefined"] a')).toHaveAttribute('href', /\/issues\/182$/)
 
     await page.locator('#tokens-scope').selectOption('component')
     await expect(page).toHaveURL(/[?&]scope=component/)
