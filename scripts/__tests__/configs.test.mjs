@@ -40,6 +40,13 @@ describe('categories', () => {
     assert.equal(configs.readCategory(readme('# cat\n\nText\n\nCategory: color\n')), 'color')
   })
 
+  test('readComposedFrom reads the names, and the line is not the description', () => {
+    const dir = readme('# cat\n\nComposed from: a, b\n\nText\n')
+    assert.deepEqual(configs.readComposedFrom(dir), ['a', 'b'])
+    assert.equal(configs.readDescription(dir), 'Text')
+    assert.deepEqual(configs.readComposedFrom(readme('# cat\n\nText\n')), [])
+  })
+
   test('readCategory falls back to other for no line or an unknown id', () => {
     assert.equal(configs.readCategory(readme('# cat\n\nText\n')), 'other')
     assert.equal(configs.readCategory(readme('Text\n\nCategory: nope\n')), 'other')

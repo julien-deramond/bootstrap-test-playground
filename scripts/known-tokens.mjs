@@ -4,7 +4,8 @@
 // every config or only in the ones `configs` names. A reproduction copied from
 // a config (`npm run new-issue pg-173 -- --config no-shadows`) records it in
 // its page's `<meta name="playground-config">`, so the entries of that config
-// apply to it too: don't add reproductions to `configs`.
+// apply to it too, like those of its sources to a config written by
+// compose-config: don't add either to `configs`.
 // Tokens are named like in the Sass source, without the `bs-` prefix.
 //
 // When an upstream fix lands, remove its tokens here: the audit fails on an

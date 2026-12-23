@@ -27,7 +27,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { loadEnv } from 'vite'
 import { bootstrapSource } from './lib/bootstrap.mjs'
-import { root, styleFolders } from './lib/configs.mjs'
+import { readComposedFrom, root, styleFolders } from './lib/configs.mjs'
 import { renderTokens } from './lib/render-tokens.mjs'
 import { GLOBAL_SELECTOR, KINDS, matchesKnown } from './lib/token-audit.mjs'
 import { tokenSources } from './lib/token-sources.mjs'
@@ -69,8 +69,9 @@ function sourceConfig(folder) {
 // `configs` limits an entry to some folders, by name: `no-transitions`. A
 // reproduction answers to its own name and to the config it was copied from
 // (`new-issue pg-173 -- --config no-shadows`), so the entries of that config
-// apply to it without naming it.
-const namesOf = folder => [path.basename(folder), sourceConfig(folder)].filter(Boolean)
+// apply to it without naming it. So does a composed config to the configs on
+// its README's `Composed from:` line.
+const namesOf = folder => [path.basename(folder), sourceConfig(folder), ...readComposedFrom(folder)].filter(Boolean)
 
 function printFinding({ token, places, definedOn }, reason) {
   console.log(`    ${token}${reason ? `  (${reason})` : ''}`)
