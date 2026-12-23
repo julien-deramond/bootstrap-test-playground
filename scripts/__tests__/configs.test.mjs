@@ -30,6 +30,30 @@ describe('listConfigs', () => {
   })
 })
 
+describe('visualConfigs', () => {
+  test('defaults to the working copy and keeps compositions as written', () => {
+    assert.deepEqual(configs.visualConfigs({}), ['working'])
+    assert.deepEqual(configs.visualConfigs({ VISUAL_CONFIGS: 'working, square+dark-first' }), ['working', 'square+dark-first'])
+  })
+
+  test('adds every pair of the tokens-only configs but default with VISUAL_COMBOS=pairwise', () => {
+    for (const name of ['pair-c', 'pair-a', 'pair-b']) {
+      fs.cpSync(path.join(tree, 'configs/default'), path.join(tree, 'configs', name), { recursive: true })
+    }
+
+    const main = fs.readFileSync(path.join(tree, 'configs/default/main.scss'), 'utf8')
+    write('configs/pair-sass/main.scss', `${main}$radius: 0;\n`)
+    assert.deepEqual(configs.visualConfigs({ VISUAL_COMBOS: 'pairwise' }), ['working', 'pair-a+pair-b', 'pair-a+pair-c', 'pair-b+pair-c'])
+    for (const name of ['pair-a', 'pair-b', 'pair-c', 'pair-sass']) {
+      fs.rmSync(path.join(tree, 'configs', name), { recursive: true })
+    }
+  })
+
+  test('refuses another VISUAL_COMBOS value', () => {
+    assert.throws(() => configs.visualConfigs({ VISUAL_COMBOS: 'triples' }), /VISUAL_COMBOS/)
+  })
+})
+
 describe('categories', () => {
   const readme = content => {
     write('configs/cat/README.md', content)

@@ -4,6 +4,8 @@
 //   VISUAL_THEMES=light,dark   (default: light,dark)
 //   VISUAL_DIRS=ltr,rtl        (default: ltr)
 //   VISUAL_CONFIGS=working,shadcn, or `all` for every config (default: working)
+//     Names can be compositions, like square+dark-first
+//   VISUAL_COMBOS=pairwise: adds every pair of the tokens-only configs
 //   VISUAL_SCOPE, which `npm run test-scope` prints: only the pages a pull
 //     request changes (default: every page)
 //   VISUAL_BASELINES_USED=reports/baselines-used.txt: where to list them, for
@@ -11,15 +13,13 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { test } from '@playwright/test'
-import { listConfigs, root } from '../../scripts/lib/configs.mjs'
+import { root, visualConfigs } from '../../scripts/lib/configs.mjs'
 
 const list = (name, fallback) => (process.env[name] || fallback).split(',').map(value => value.trim()).filter(Boolean)
 
 const THEMES = list('VISUAL_THEMES', 'light,dark')
 const DIRS = list('VISUAL_DIRS', 'ltr')
-const CONFIGS = process.env.VISUAL_CONFIGS === 'all' ?
-  ['working', ...listConfigs().map(({ name }) => name)] :
-  list('VISUAL_CONFIGS', 'working')
+const CONFIGS = visualConfigs(process.env)
 
 // Every combination, named like the baselines' first folder: light-ltr-working.
 export const VARIANTS = THEMES.flatMap(theme => DIRS.flatMap(dir => CONFIGS.map(config => ({
