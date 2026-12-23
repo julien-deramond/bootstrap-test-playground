@@ -71,6 +71,14 @@ export async function openPage(page, url, { theme, dir, config }, extra = {}) {
   // color modes), mark <html> until they're done.
   await page.waitForFunction(() => !('playgroundBusy' in document.documentElement.dataset), null, { timeout: 30_000 })
 
+  // A `loading="lazy"` image below the viewport may not have loaded when a
+  // full-page screenshot reaches it. Load them all first; a broken one rejects
+  // `decode()` and is captured as it renders.
+  await page.evaluate(() => Promise.all([...document.querySelectorAll('img[loading="lazy"]')].map(image => {
+    image.loading = 'eager'
+    return image.decode().catch(() => {})
+  })))
+
   // WebKit draws today's date, from the system clock that `page.clock` doesn't
   // reach, in an empty date or time input, so its baseline would only match
   // on the day it was recorded. Hide the empty fields' text.
