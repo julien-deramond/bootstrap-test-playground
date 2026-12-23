@@ -196,18 +196,13 @@ const run = async bootstrap => {
 
     await Dialog.getOrCreateInstance(dialog).show()
     const viaCode = await until(() => dialog.open, 800)
-    // The backdrop fades in: wait for its color to stop moving, so the page
-    // shows the same value on a slow runner as on a fast one.
-    let backdrop = style(dialog, '::backdrop').backgroundColor
-    for (let i = 0; i < 20; i++) {
-      await sleep(100)
-      const next = style(dialog, '::backdrop').backgroundColor
-      if (next === backdrop) {
-        break
-      }
-
-      backdrop = next
+    // The backdrop fades in: jump to the end of its transition, so the page
+    // shows the final color however fast the runner draws frames.
+    for (const animation of dialog.getAnimations({ subtree: true })) {
+      animation.finish()
     }
+
+    const backdrop = style(dialog, '::backdrop').backgroundColor
 
     record(`dialog-code-${name}`, `Dialog.show() opens in the ${name} root`, viaCode ? 'pass' : 'fail', viaCode ? 'open' : 'closed')
     record(`dialog-backdrop-${name}`, `The ${name} root's ::backdrop is styled`, backdrop === 'rgba(0, 0, 0, 0)' ? 'info' : 'pass', backdrop)
