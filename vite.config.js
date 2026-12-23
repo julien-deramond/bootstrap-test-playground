@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, loadEnv } from 'vite'
+import { DEFAULT_PREFIX, readPrefix } from './postcss.config.js'
 import { bootstrapSource, gitDir } from './scripts/lib/bootstrap.mjs'
 import { readBootstrapIndex } from './scripts/lib/class-index.mjs'
 import { compileStyles, configChanges } from './scripts/lib/config-diff.mjs'
@@ -303,7 +304,8 @@ function saveConfigEndpoint() {
 //   description, category, known gaps and whether it's tokens only (from its
 //   README.md and files), and the URLs of its compiled `main.scss` and
 //   `tokens.css` (hashed assets in builds). `categories` lists the categories
-//   in order.
+//   in order, and `workingPrefix` is the custom property prefix of the working
+//   copy, as each config has its `prefix`.
 // - `virtual:theme-partials`: every component partial of the Bootstrap under
 //   test, with whether it reads a `--theme-*` token (scripts/lib/themes.mjs),
 //   for pages/theme-matrix.html. Computed here rather than committed, so a
@@ -346,7 +348,8 @@ function playgroundData(base, distDir, bootstrap) {
       ].join('\n')).join('\n')
       const entries = configs.map(({ name, ...data }, index) =>
         `{ ...${JSON.stringify({ name, ...data, gaps: readKnownGaps(path.join(root, 'configs', name)) })}, main: main${index}, tokens: tokens${index} }`)
-      return `${imports}\nexport const categories = ${JSON.stringify(CATEGORIES)}\nexport default [${entries.join(', ')}]`
+      const workingPrefix = readPrefix(fs.readFileSync(path.join(root, 'src/styles/main.scss'), 'utf8')) ?? DEFAULT_PREFIX
+      return `${imports}\nexport const categories = ${JSON.stringify(CATEGORIES)}\nexport const workingPrefix = ${JSON.stringify(workingPrefix)}\nexport default [${entries.join(', ')}]`
     },
     'virtual:theme-partials'() {
       // Each partial that reads no theme token carries its scripts/known-themes.mjs

@@ -5,7 +5,8 @@
 // Bootstrap's. This scan runs axe on them, with the default config, in light
 // and dark:
 //
-// - the home page and the compare view, whole;
+// - the home page and the compare view, whole, and the compare view again
+//   with its Diff tokens panel open;
 // - on a kitchen sink page, the toolbar alone: its pill, its first-visit hint,
 //   its settings panel open, with a config's "What it changes" list open too,
 //   the tab order overlay, the token inspector's panel, the page switcher
@@ -122,6 +123,15 @@ for (const theme of THEMES) {
         expect(failures(nodes), `${url} has accessibility violations: fix them, they are the playground's`).toEqual([])
       })
     }
+
+    test('/compare.html diff tokens', async ({ page }, testInfo) => {
+      await open(page, '/compare.html', theme)
+      await page.getByRole('checkbox', { name: 'Diff tokens' }).check()
+      await expect(page.locator('#compare-tokens li').first()).toBeVisible()
+      const nodes = await analyze(page)
+      await testInfo.attach('violations.json', { body: JSON.stringify(nodes, null, 2), contentType: 'application/json' })
+      expect(failures(nodes), 'The Diff tokens panel has accessibility violations: fix them, they are the playground\'s').toEqual([])
+    })
 
     for (const [state, setUp] of Object.entries(STATES)) {
       test(`toolbar ${state}`, async ({ page }, testInfo) => {

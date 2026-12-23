@@ -348,6 +348,11 @@ The *View* select puts the second pane's frame over the first one's, in the same
 
 These views compare the first two panes. A third or fourth pane stays in the URL, hidden, and comes back with *Side by side*. Scroll sync is always on in these views, since both frames must stay at the same position. Interactions aren't mirrored: an open menu or a hovered button only shows in the frame you used. Both frames keep their scrollbar, so on a system with classic scrollbars a theme change also shows up on the scrollbar in *Difference*.
 
+*Diff tokens* opens a panel above the panes that lists the global tokens, the custom properties set on `:root`, whose value differs between the first two panes: `--radius-1: 0.125rem → 0.5rem` for `default` next to `pill`. Tokens that only one pane has come last. The list follows the panes, including <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> pressed inside one. It works on what each page resolved, so it also covers *Primary*, custom color modes, the dist files and the two commits of `diff-bootstrap --serve`, which `npm run diff-config` doesn't see.
+
+- Values are computed values: each `var()` is replaced, but `light-dark()`, `color-mix()` and `calc()` stay as written. Light / Dark therefore lists the tokens a color mode sets itself, like `--shadow-strength`, and not the colors.
+- Names leave out each pane's custom property prefix, so `default` and `prefix-x` list no difference. A name with another prefix stays whole: *Font* always sets `--bs-body-font-family`, which does nothing on `prefix-x` and shows up there under that name. *Primary* sets `--bs-primary-*` from `--bs-*` colors that `prefix-x` doesn't have, so these tokens resolve to nothing and aren't listed.
+
 The whole setup lives in the URL, so a comparison can be shared as a link:
 
 | Parameter | Value |
@@ -357,6 +362,7 @@ The whole setup lives in the URL, so a comparison can be shared as a link:
 | `mode` | `overlay`, `slider` or `difference`. Absent or unknown: side by side |
 | `opacity` | The overlay's opacity, 0 to 100, 50 by default |
 | `split` | The slider's position from the start side, 0 to 100, 50 by default |
+| `tokens` | `1` opens the *Diff tokens* panel |
 
 For example, [`/compare.html?page=/pages/dashboard.html&a=theme%3Dlight&b=theme%3Dlight%26config%3Ddefault&mode=difference`](../compare.html?page=/pages/dashboard.html&a=theme%3Dlight&b=theme%3Dlight%26config%3Ddefault&mode=difference) shows where the working copy's styles differ from Bootstrap's defaults on the dashboard.
 

@@ -1016,6 +1016,54 @@ test.describe('playground', () => {
     expect(query()).not.toMatch(/mode=|opacity=|split=/)
   })
 
+  // Diff tokens lists the root tokens that differ between the first two panes
+  // (src/js/token-diff.js). Names rather than counts, so a Bootstrap update
+  // that adds or changes a token doesn't fail it.
+  test('compare view diff tokens', async ({ page }) => {
+    const panel = page.getByRole('region', { name: 'Token differences' })
+    const status = panel.getByRole('status')
+    const token = name => panel.getByRole('listitem').filter({ has: page.getByText(name, { exact: true }) })
+    const compare = (a, b) => page.goto(`/compare.html?${new URLSearchParams({
+      page: '/pages/dashboard.html', a, b, tokens: '1'
+    })}`)
+
+    await page.goto('/compare.html?page=/pages/dashboard.html&a=config%3Ddefault&b=config%3Dpill')
+    await expect(panel).toBeHidden()
+    await page.getByRole('checkbox', { name: 'Diff tokens' }).check()
+    // The minified build drops the leading zeros.
+    await expect(token('--radius-1')).toHaveText(/^--radius-1: 0?\.125rem → 0?\.5rem$/)
+    expect(new URL(page.url()).searchParams.get('tokens')).toBe('1')
+
+    // A preset reloads both panes. The colors keep the same light-dark().
+    await page.getByRole('button', { name: 'Light / Dark', exact: true }).click()
+    await expect(token('--shadow-strength')).toBeVisible()
+    await expect(token('--radius-1')).toHaveCount(0)
+    await expect(token('--bg-body')).toHaveCount(0)
+
+    // Alt+Shift+T in a pane changes its color mode without a reload: dark to auto, light here.
+    const second = page.locator('#compare-panes iframe').nth(1).contentFrame()
+    // The shortcut comes with the toolbar, which mounts after the pane's load event.
+    await expect.poll(() => second.locator('html').evaluate(() => Boolean(window.bootstrap) && !window.playgroundStarting)).toBe(true)
+    await second.getByRole('link').first().press('Alt+Shift+T')
+    await expect(status).toHaveText('No token differs')
+
+    // Each pane's own prefix is left out of the names.
+    for (const config of ['prefix-x', 'prefix-none']) {
+      await compare('config=default', `config=${config}`)
+      await expect(status).toHaveText('No token differs')
+    }
+
+    // The dist files keep `--bs-`, whatever the config.
+    await compare('config=default&css=src', 'config=prefix-x&css=dist')
+    await expect(status).toHaveText('No token differs')
+
+    // `brand` removes theme colors and adds others.
+    await compare('config=default', 'config=brand')
+    await expect(panel.getByRole('heading', { name: 'Only in left' })).toBeVisible()
+    await expect(panel.getByRole('heading', { name: 'Only in right' })).toBeVisible()
+    await expect(token('--brand-base')).toBeVisible()
+  })
+
   // The first-visit hint hides under automation: pretend to be a person.
   test('toolbar hint', async ({ page }) => {
     await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }))

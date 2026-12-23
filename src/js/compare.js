@@ -3,7 +3,8 @@
 // URL: /compare.html?page=/pages/cheatsheet.html&a=theme%3Dlight&b=theme%3Ddark
 // Panes `c` and `d` add a third and a fourth pane. `mode` stacks the first two
 // panes instead (`overlay`, with `opacity`; `slider`, with `split`;
-// `difference`), each 0 to 100.
+// `difference`), each 0 to 100. `tokens=1` lists the root tokens that differ
+// between the first two panes.
 //
 // A pane's Styles can be a composition, a base config and tokens-only layers
 // on top (`config=square+dark-first`, see config-composition.js): the Styles
@@ -11,13 +12,14 @@
 //
 // Under `npm run diff-bootstrap -- <from> <to> --serve`, a second Bootstrap
 // commit is served under /b/, and a pane's `bootstrap` field picks A or B.
-import configs from 'virtual:playground-configs'
+import configs, { workingPrefix } from 'virtual:playground-configs'
 import groups from 'virtual:playground-pages'
 import {
   joinConfig, parseConfig, splitConfig, WORKING
 } from './config-composition.js'
 import { FONT_OPTIONS } from './fonts.js'
 import { LANGUAGE_OPTIONS } from './languages.js'
+import { diffTokens, readRootTokens } from './token-diff.js'
 
 // Set by `diff-bootstrap --serve`: labels of the two commits being served.
 const COMMITS = import.meta.env.VITE_BOOTSTRAP_B ? { a: import.meta.env.VITE_BOOTSTRAP_A, b: import.meta.env.VITE_BOOTSTRAP_B } : null
@@ -79,7 +81,8 @@ for (const [index, key] of PANES.slice(0, Math.max(PANES.findLastIndex(key => st
 const view = {
   mode: MODES.has(state.get('mode')) ? state.get('mode') : 'side',
   opacity: toPercent(state.get('opacity'), 50),
-  split: toPercent(state.get('split'), 50)
+  split: toPercent(state.get('split'), 50),
+  tokens: state.get('tokens') === '1'
 }
 
 // Only same-origin paths: `page` ends up in a link's href and the iframes' src.
@@ -104,6 +107,10 @@ const handle = document.getElementById('compare-handle')
 const modeSelect = document.getElementById('compare-mode')
 const addButton = document.getElementById('compare-add')
 const syncInput = document.getElementById('compare-sync')
+const diffInput = document.getElementById('compare-diff')
+const tokensPanel = document.getElementById('compare-tokens')
+const tokensStatus = document.getElementById('compare-tokens-status')
+const tokensList = document.getElementById('compare-tokens-list')
 const ranges = { opacity: document.getElementById('compare-opacity'), split: document.getElementById('compare-split') }
 // What the checkbox says in the side-by-side view: the stacked views always sync.
 let syncChosen = syncInput.checked
@@ -161,6 +168,86 @@ function syncScroll(from) {
   })
 }
 
+// --- Diff tokens --------------------------------------------------------------
+
+// Frames whose `src` changed and that haven't loaded it yet: until then they
+// still show the page they had before.
+const loadingFrames = new WeakSet()
+// The custom property prefix of each loaded frame's stylesheets.
+const prefixes = new WeakMap()
+
+// Read from what the frame applied rather than from the pane's fields, which
+// may leave the config to the saved preference. The dist files keep `--bs-`
+// whatever the config, and so do pages that take no config, like reproductions.
+function framePrefix(frame) {
+  const prefs = frame.contentWindow.playgroundPrefs
+  const { config, css } = prefs?.effective() ?? {}
+  if (!prefs || prefs.fixed || css === 'dist' || !frame.contentDocument.querySelector('link[data-playground-styles="main"]')) {
+    return 'bs-'
+  }
+
+  const { base } = parseConfig(config, configs)
+  return configs.find(({ name }) => name === base)?.prefix ?? workingPrefix
+}
+
+const tokenGroup = (title, items) => (items.length > 0 ? `
+  <h2 class="h6 mt-2 mb-1">${escapeHtml(title)}</h2>
+  <ul>${items.map(({
+    name, value, from, to
+  }) => `
+    <li><code class="fw-bold">${escapeHtml(name)}</code>: ${value === undefined ? `<code>${escapeHtml(from)}</code> → <code>${escapeHtml(to)}</code>` : `<code>${escapeHtml(value)}</code>`}</li>`).join('')}
+  </ul>` : '')
+
+function renderTokens() {
+  diffInput.checked = view.tokens
+  tokensPanel.hidden = !view.tokens
+  if (!view.tokens) {
+    return
+  }
+
+  const pair = frames().slice(0, 2)
+  const updating = pair.some(frame => loadingFrames.has(frame) || !showsPage(frame))
+  tokensPanel.setAttribute('aria-busy', updating)
+  if (updating) {
+    tokensStatus.textContent = 'Updating…'
+    return
+  }
+
+  const [a, b] = pair.map(frame => frame.title.toLowerCase())
+  const { changed, onlyA, onlyB } = diffTokens(...pair.map(frame => readRootTokens(frame.contentDocument, prefixes.get(frame))))
+  tokensStatus.textContent = changed.length + onlyA.length + onlyB.length === 0 ?
+    'No token differs' :
+    `${changed.length} changed, ${onlyA.length} only in ${a}, ${onlyB.length} only in ${b}`
+  tokensList.innerHTML = tokenGroup(`Changed, ${a} → ${b}`, changed) + tokenGroup(`Only in ${a}`, onlyA) + tokenGroup(`Only in ${b}`, onlyB)
+}
+
+// After the listeners of the frame itself, which may still have to apply the
+// change, and once for several events in a row.
+let tokensTimer
+function updateTokens() {
+  clearTimeout(tokensTimer)
+  tokensTimer = setTimeout(renderTokens)
+}
+
+// What changes a frame's tokens without reloading it: its own shortcuts, like
+// Alt+Shift+T, a preference saved in another frame or tab, and the stylesheets
+// that either one swaps.
+function watchTokens(frame) {
+  const update = () => {
+    prefixes.set(frame, framePrefix(frame))
+    updateTokens()
+  }
+
+  frame.contentWindow.addEventListener('playground-prefs', update)
+  frame.contentWindow.addEventListener('storage', update)
+  frame.contentDocument.addEventListener('load', event => {
+    if (event.target.localName === 'link') {
+      update()
+    }
+  }, true)
+  update()
+}
+
 // The configs a Layers field suggests: the tokens-only ones.
 const layerList = document.createElement('datalist')
 layerList.id = 'compare-layers'
@@ -197,12 +284,15 @@ function createPane() {
       return
     }
 
+    loadingFrames.delete(frame)
+
     if (path !== new URL(page, location.origin).pathname) {
       page = path
       render()
       return
     }
 
+    watchTokens(frame)
     frame.contentWindow.addEventListener('scroll', () => syncScroll(frame))
     // A frame that reloads (new settings) catches up with the others.
     const other = frames().find(candidate => candidate !== frame && showsPage(candidate))
@@ -239,6 +329,10 @@ function writeUrl() {
     if (view[name] !== 50) {
       params.set(name, view[name])
     }
+  }
+
+  if (view.tokens) {
+    params.set('tokens', '1')
   }
 
   history.replaceState(null, '', `?${params}`)
@@ -296,6 +390,7 @@ function render() {
 
     const url = frameUrl(panes[index])
     if (frame.getAttribute('src') !== url) {
+      loadingFrames.add(frame)
       frame.setAttribute('src', url)
     }
   }
@@ -308,6 +403,7 @@ function render() {
   syncInput.disabled = stacked
   syncInput.checked = stacked || syncChosen
   renderView()
+  renderTokens()
 
   document.getElementById('compare-open').href = page
   writeUrl()
@@ -330,6 +426,15 @@ modeSelect.addEventListener('change', () => {
 syncInput.addEventListener('change', () => {
   syncChosen = syncInput.checked
 })
+
+diffInput.addEventListener('change', () => {
+  view.tokens = diffInput.checked
+  renderTokens()
+  writeUrl()
+})
+
+// A pane on the auto theme follows the system.
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateTokens)
 
 for (const [name, input] of Object.entries(ranges)) {
   input.addEventListener('input', () => {
