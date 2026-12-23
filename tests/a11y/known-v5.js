@@ -381,7 +381,7 @@ export default [
   },
   {
     rule: 'color-contrast',
-    colors: '#dedede on #6e5f63',
+    colors: '#dedede on #5b656e',
     themes: ['dark'],
     configs: ['v5'],
     pages: [
@@ -392,7 +392,7 @@ export default [
   },
   {
     rule: 'color-contrast',
-    colors: '#dedede on #6e5f63',
+    colors: '#dedede on #5b656e',
     themes: ['light'],
     configs: ['v5'],
     pages: [
