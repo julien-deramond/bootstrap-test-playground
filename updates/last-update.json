@@ -1,73 +1,68 @@
 {
-  "date": "2026-12-19T05:39:24.447Z",
-  "from": "6258ed42f4e6cead9ab50631f35c8c5132552412",
-  "to": "023c3c530b82f61f8da007352afa0806a9f118db",
+  "date": "2026-12-23T05:38:54.886Z",
+  "from": "023c3c530b82f61f8da007352afa0806a9f118db",
+  "to": "bdf3be469541fe72d20264b6b2fdff07a8e80959",
   "commits": [
     {
-      "sha": "6f43e616ead04865af09f315d02614e1664508a1",
-      "subject": "Docs: Menu: Align checkbox label in menu component (#43595)"
+      "sha": "bcdd6f214aa8081ab89d57d6c721519ff6bc81c0",
+      "subject": "Docs: let the keyboard reach the overflow stepper example and name it (#43709)"
     },
     {
-      "sha": "2d8c393c42a0c6129c86b4050fabf408f3ff22f4",
-      "subject": "Disabled List Group color lighter (#43700)"
+      "sha": "b87c05a08ff37526df7e08ac12c8e7a92b84d96f",
+      "subject": "Prose: stop nested headings from overlapping the next block (#43641)"
     },
     {
-      "sha": "b4412a204038faa491c0c00eb4b93b5b0ab13710",
-      "subject": "Hide the header divider when table rows stack (#43677)"
+      "sha": "c0ccacfea607fcb5258dbc013b3b35219c42b861",
+      "subject": "Bump Sass to v2.2.0 (#43730)"
     },
     {
-      "sha": "8b420bfb196696c7b072a3684494ddb349a9407c",
-      "subject": "Fix clipped focus ring for adorned input groups (#43668)"
+      "sha": "8d9ee6c2fe5588d64be36acc3689d1a0862b3b00",
+      "subject": "Declare --nav-link-font-weight in the nav tokens (#43731)"
     },
     {
-      "sha": "6c231fd660de676da6c26f7f1152d7c719a3782a",
-      "subject": "Card: let .card-row > .card-body shrink so long words wrap instead of overflowing (#43582)"
+      "sha": "daff8e7fca574b194eeae84488955a9ee578a79b",
+      "subject": "Docs: bump @twbs/bui to 0.1.20 (#43739)"
     },
     {
-      "sha": "546fadc1f858a0330707aab8f9a81b6f3da0cb7e",
-      "subject": "Docs: Remove the removed $font-size-root variable from Reboot (#43590)"
+      "sha": "354b8bf7e060f7db8a23dc1526fa325b3d06719f",
+      "subject": "Docs: remove BootstrapVue from the JavaScript frameworks list (#43736)"
     },
     {
-      "sha": "40a2d24115c7d7acd63794a91d0abf443d4db39d",
-      "subject": "Card: use the theme contrast color for .card-footer text, keep translucent caps on the card color (#43707)"
+      "sha": "0290ad1daf1835b384d059d386d4ba37ecc79c16",
+      "subject": "Docs: update outdated Bootstrap 4 references (#43740)"
     },
     {
-      "sha": "d5bd28e40728695599c463fdcf0f42390fb3d881",
-      "subject": "Fix invisible unchecked switch thumb under dark themes (#43694)"
+      "sha": "11bd392027c0091b70c7335d854e49905255b6b0",
+      "subject": "Docs: add a gap between the dialog size example buttons (#43723)"
     },
     {
-      "sha": "023c3c530b82f61f8da007352afa0806a9f118db",
-      "subject": "Docs: name the navbar's icon-only search buttons and the shake demo's input (#43708)"
+      "sha": "674b9acdf5232d8156ef1ac0462fd3caa3f3e8db",
+      "subject": "Build(deps): Bump the GitHub dependencies with 5 updates (#43742)"
+    },
+    {
+      "sha": "17eb6365ec5100b0005f8a85716ee4ca10d2421f",
+      "subject": "Build(deps-dev): Bump the dependencies with 14 updates (#43743)"
+    },
+    {
+      "sha": "21505adff2131b279d8ebff3b91fc1f9d5ba7350",
+      "subject": "Remove the Datepicker's workaround for cleared ranges (#43748)"
+    },
+    {
+      "sha": "db04b62511cae4205f5cfb7d857f21580781f7a1",
+      "subject": "Keep the neutral background and border on unchecked themed checks and radios (#43655)"
+    },
+    {
+      "sha": "bdf3be469541fe72d20264b6b2fdff07a8e80959",
+      "subject": "Card: keep links and tabs readable in a themed header or footer (#43754)"
     }
   ],
   "rendering": true,
   "examples": [
     {
-      "url": "/kitchen-sink/components-menu.html",
-      "id": "forms",
-      "page": "Menu",
-      "example": "Forms",
-      "markup": "changed"
-    },
-    {
-      "url": "/kitchen-sink/components-navbar.html",
-      "id": "example",
-      "page": "Navbar",
-      "example": "Example",
-      "markup": "changed"
-    },
-    {
-      "url": "/kitchen-sink/components-navbar.html",
-      "id": "dark-navbar",
-      "page": "Navbar",
-      "example": "Dark navbar",
-      "markup": "changed"
-    },
-    {
-      "url": "/kitchen-sink/utilities-motion.html",
-      "id": "shake",
-      "page": "Motion",
-      "example": "Shake",
+      "url": "/kitchen-sink/components-dialog.html",
+      "id": "optional-sizes",
+      "page": "Dialog",
+      "example": "Optional sizes",
       "markup": "changed"
     }
   ]
