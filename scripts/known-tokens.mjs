@@ -14,7 +14,6 @@
 export default [
   // Read without a fallback, never defined
 
-  { kind: 'undefined', issue: 521, tokens: ['--nav-link-font-weight'] },
   {
     kind: 'undefined', issue: 182, configs: ['brand'], tokens: ['--info-bg', '--info-fg-emphasis', '--secondary-fg']
   },
@@ -25,12 +24,12 @@ export default [
     kind: 'undefined', issue: 216, configs: ['partial'], tokens: ['--tooltip-arrow-height', '--tooltip-border-radius', '--tooltip-padding-x', '--tooltip-padding-y']
   },
   {
-    kind: 'undefined', configs: ['partial'], reason: '`.card-header-tabs` is a nav, and the config leaves the nav partial out', tokens: ['--nav-tabs-border-width']
+    kind: 'undefined', configs: ['partial'], reason: '`.card-header-tabs` is a nav, and the config leaves the nav partial out', tokens: ['--nav-link-color', '--nav-tabs-border-width']
   },
   {
     kind: 'undefined',
     reason: 'opt-in hook: while it’s unset, the property falls back to its inherited or initial value',
-    tokens: ['--body-text-align', '--heading-font-family', '--heading-font-style', '--legend-font-weight', '--form-text-font-style', '--form-text-font-weight']
+    tokens: ['--body-text-align', '--heading-font-family', '--heading-font-style', '--legend-font-weight', '--form-text-font-style', '--form-text-font-weight', '--nav-link-font-weight']
   },
 
   // Read with a fallback, never defined
