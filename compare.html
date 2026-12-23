@@ -40,8 +40,15 @@
       .compare-dragging iframe { pointer-events: none; }
       .compare-panes > .compare-pane[hidden] { display: none; }
 
+      /* Diff tokens: scrolls on its own, so the panes keep their room. */
+      .compare-tokens { flex: none; max-block-size: 40vh; padding: .5rem; overflow: auto; border-block-end: 1px solid var(--bs-border-color); }
+      .compare-tokens ul { padding: 0; margin: 0; list-style: none; }
+      .compare-tokens li { padding-block: .125rem; overflow-wrap: anywhere; }
+      .compare-tokens code { color: inherit; }
+
       @media (width < 768px) {
         .compare-panes, .compare-panes[data-count="3"] { grid-template-columns: 1fr; }
+        .compare-tokens { max-block-size: 25vh; }
         .compare-panes.compare-stacked { grid-template-areas: "a" "b" "stack"; grid-template-columns: 1fr; grid-template-rows: auto auto minmax(0, 1fr); }
         .compare-stacked > [data-pane="0"] .compare-side { border-inline-end: 0; }
       }
@@ -83,8 +90,14 @@
         </label>
       </span>
       <label class="d-flex gap-2 align-items-center"><input type="checkbox" class="check" id="compare-sync" checked> Sync scroll</label>
+      <label class="d-flex gap-2 align-items-center"><input type="checkbox" class="check" id="compare-diff"> Diff tokens</label>
       <a id="compare-open" href="#" class="ms-auto">Open page</a>
     </header>
+    <section class="compare-tokens" id="compare-tokens" aria-label="Token differences" tabindex="0" hidden>
+      <p class="mb-1 fw-bold" id="compare-tokens-status" role="status"></p>
+      <p class="mb-2 small">Computed values of the custom properties on <code>:root</code>, without their prefix: each <code>var()</code> is replaced, but <code>light-dark()</code> keeps both of its values. So between light and dark, only the tokens a color mode sets itself are listed, not the colors.</p>
+      <div id="compare-tokens-list"></div>
+    </section>
     <main class="compare-panes" id="compare-panes">
       <div class="compare-handle" id="compare-handle" aria-hidden="true"></div>
     </main>

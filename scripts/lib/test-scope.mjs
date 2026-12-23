@@ -49,6 +49,7 @@ const ROOT_PAGES = {
   'index.html': '/',
   'compare.html': '/compare.html',
   'src/js/compare.js': '/compare.html',
+  'src/js/token-diff.js': '/compare.html',
   'matrix.html': '/matrix.html',
   'src/js/matrix.js': '/matrix.html',
   'sizes.html': '/sizes.html',
