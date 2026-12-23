@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-playground-busy>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -76,8 +76,12 @@
     <script type="module">
       import { assert } from './assert.js'
 
+      // assert() clicks through the datepicker's views: the visual suite waits
+      // for data-playground-busy to go before its screenshot.
       assert().then(({ details }) => {
         document.getElementById('measured').textContent = details
+      }).finally(() => {
+        delete document.documentElement.dataset.playgroundBusy
       })
     </script>
   </body>
