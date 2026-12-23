@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-playground-busy>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -102,10 +102,16 @@
     <script type="module">
       import { assert } from './assert.js'
 
+      // assert() opens the calendar and closes it again: the visual suite waits
+      // for data-playground-busy to go before its screenshot.
       const show = async () => {
         // Bootstrap loads after this page's modules (top-level await in main.js).
         for (let i = 0; i < 100 && !window.bootstrap; i++) await new Promise((resolve) => setTimeout(resolve, 50))
-        document.getElementById('measured').textContent = (await assert()).details
+        try {
+          document.getElementById('measured').textContent = (await assert()).details
+        } finally {
+          delete document.documentElement.dataset.playgroundBusy
+        }
       }
 
       if (document.readyState === 'complete') {
