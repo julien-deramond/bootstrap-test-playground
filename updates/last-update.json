@@ -1,69 +1,21 @@
 {
-  "date": "2026-12-23T05:38:54.886Z",
-  "from": "023c3c530b82f61f8da007352afa0806a9f118db",
-  "to": "bdf3be469541fe72d20264b6b2fdff07a8e80959",
+  "date": "2026-12-24T05:35:33.618Z",
+  "from": "bdf3be469541fe72d20264b6b2fdff07a8e80959",
+  "to": "47b59d6a50f7a8623a2c7abf479cd343f52bf99c",
   "commits": [
     {
-      "sha": "bcdd6f214aa8081ab89d57d6c721519ff6bc81c0",
-      "subject": "Docs: let the keyboard reach the overflow stepper example and name it (#43709)"
+      "sha": "e2193f78643c8d5d8ed6b394132454c048423d19",
+      "subject": "Improve toast header contrast (#43705)"
     },
     {
-      "sha": "b87c05a08ff37526df7e08ac12c8e7a92b84d96f",
-      "subject": "Prose: stop nested headings from overlapping the next block (#43641)"
+      "sha": "ad6718ee1e621cf752607504a075d05e912f970c",
+      "subject": "Use closest() to match delegated events (#43755)"
     },
     {
-      "sha": "c0ccacfea607fcb5258dbc013b3b35219c42b861",
-      "subject": "Bump Sass to v2.2.0 (#43730)"
-    },
-    {
-      "sha": "8d9ee6c2fe5588d64be36acc3689d1a0862b3b00",
-      "subject": "Declare --nav-link-font-weight in the nav tokens (#43731)"
-    },
-    {
-      "sha": "daff8e7fca574b194eeae84488955a9ee578a79b",
-      "subject": "Docs: bump @twbs/bui to 0.1.20 (#43739)"
-    },
-    {
-      "sha": "354b8bf7e060f7db8a23dc1526fa325b3d06719f",
-      "subject": "Docs: remove BootstrapVue from the JavaScript frameworks list (#43736)"
-    },
-    {
-      "sha": "0290ad1daf1835b384d059d386d4ba37ecc79c16",
-      "subject": "Docs: update outdated Bootstrap 4 references (#43740)"
-    },
-    {
-      "sha": "11bd392027c0091b70c7335d854e49905255b6b0",
-      "subject": "Docs: add a gap between the dialog size example buttons (#43723)"
-    },
-    {
-      "sha": "674b9acdf5232d8156ef1ac0462fd3caa3f3e8db",
-      "subject": "Build(deps): Bump the GitHub dependencies with 5 updates (#43742)"
-    },
-    {
-      "sha": "17eb6365ec5100b0005f8a85716ee4ca10d2421f",
-      "subject": "Build(deps-dev): Bump the dependencies with 14 updates (#43743)"
-    },
-    {
-      "sha": "21505adff2131b279d8ebff3b91fc1f9d5ba7350",
-      "subject": "Remove the Datepicker's workaround for cleared ranges (#43748)"
-    },
-    {
-      "sha": "db04b62511cae4205f5cfb7d857f21580781f7a1",
-      "subject": "Keep the neutral background and border on unchecked themed checks and radios (#43655)"
-    },
-    {
-      "sha": "bdf3be469541fe72d20264b6b2fdff07a8e80959",
-      "subject": "Card: keep links and tabs readable in a themed header or footer (#43754)"
+      "sha": "47b59d6a50f7a8623a2c7abf479cd343f52bf99c",
+      "subject": "fix(breadcrumb): remove the default container radius (#43706)"
     }
   ],
   "rendering": true,
-  "examples": [
-    {
-      "url": "/kitchen-sink/components-dialog.html",
-      "id": "optional-sizes",
-      "page": "Dialog",
-      "example": "Optional sizes",
-      "markup": "changed"
-    }
-  ]
+  "examples": []
 }
