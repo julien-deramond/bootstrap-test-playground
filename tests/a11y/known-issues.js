@@ -904,13 +904,9 @@ export default [
     themes: ['dark'],
     configs: ['gray-cool'],
     pages: [
-      '/kitchen-sink/components-toasts.html',
       '/kitchen-sink/customize-theme.html',
       '/pages/breadcrumbs.html',
-      '/pages/cheatsheet.html',
       '/pages/compositions.html',
-      '/pages/icons.html',
-      '/pages/theme-matrix.html',
       '/screens/cards.html',
       '/screens/dashboard.html'
     ],
@@ -996,25 +992,13 @@ export default [
   },
   {
     rule: 'color-contrast',
-    colors: '#657383 on #0b0f12',
-    themes: ['light'],
-    configs: ['gray-cool'],
-    pages: ['/kitchen-sink/components-toasts.html'],
-    reason: 'gray-cool config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose, here on the dark toasts of the light page'
-  },
-  {
-    rule: 'color-contrast',
     colors: '#7f6e60 on #110d0a',
     themes: ['dark'],
     configs: ['gray-warm'],
     pages: [
-      '/kitchen-sink/components-toasts.html',
       '/kitchen-sink/customize-theme.html',
       '/pages/breadcrumbs.html',
-      '/pages/cheatsheet.html',
       '/pages/compositions.html',
-      '/pages/icons.html',
-      '/pages/theme-matrix.html',
       '/screens/cards.html',
       '/screens/dashboard.html'
     ],
@@ -1317,8 +1301,6 @@ export default [
       '/kitchen-sink/customize-theme.html',
       '/kitchen-sink/forms-field.html',
       '/pages/breadcrumbs.html',
-      '/pages/cheatsheet.html',
-      '/pages/icons.html',
       '/screens/dashboard.html'
     ],
     reason: 'shadcn config: shadcn/ui\'s own neutral and destructive colors, under 4.5:1 in these pairings'
@@ -2193,47 +2175,11 @@ export default [
   },
   {
     rule: 'color-contrast',
-    colors: '#657383 on #0b0f12',
-    themes: ['dark'],
-    configs: ['gray-cool'],
-    pages: ['/pages/stress-text.html'],
-    reason: 'gray-cool config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
-  },
-  {
-    rule: 'color-contrast',
     colors: '#7f6e60 on #0a0705',
     themes: ['dark'],
     configs: ['gray-warm'],
     pages: ['/pages/stress-text.html'],
     reason: 'gray-warm config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
-  },
-  {
-    rule: 'color-contrast',
-    colors: '#7f6e60 on #110d0a',
-    themes: ['dark'],
-    configs: ['gray-warm'],
-    pages: ['/pages/stress-text.html'],
-    reason: 'gray-warm config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose'
-  },
-  {
-    rule: 'color-contrast',
-    colors: '#7f6e60 on #110d0a',
-    themes: ['light'],
-    configs: ['gray-warm'],
-    pages: ['/kitchen-sink/components-toasts.html'],
-    reason: 'gray-warm config: its `$gray` moves the muted text (`fg-3`) and subtle secondary steps, which drop under 4.5:1 in dark on purpose, here on the dark toasts of the light page'
-  },
-  {
-    rule: 'color-contrast',
-    colors: '#737373 on #f5f5f5',
-    themes: ['light'],
-    configs: ['shadcn'],
-    pages: [
-      '/kitchen-sink/components-toasts.html',
-      '/pages/stress-text.html',
-      '/pages/theme-matrix.html'
-    ],
-    reason: 'shadcn config: shadcn/ui\'s own muted text color, under 4.5:1 on the toast header\'s background in light'
   },
   {
     rule: 'target-size',
