@@ -1,19 +1,11 @@
 {
-  "date": "2026-12-24T05:35:33.618Z",
-  "from": "bdf3be469541fe72d20264b6b2fdff07a8e80959",
-  "to": "47b59d6a50f7a8623a2c7abf479cd343f52bf99c",
+  "date": "2026-12-25T05:36:29.023Z",
+  "from": "47b59d6a50f7a8623a2c7abf479cd343f52bf99c",
+  "to": "1ad03a13b2e7d34cee40289282ddbfe941108d06",
   "commits": [
     {
-      "sha": "e2193f78643c8d5d8ed6b394132454c048423d19",
-      "subject": "Improve toast header contrast (#43705)"
-    },
-    {
-      "sha": "ad6718ee1e621cf752607504a075d05e912f970c",
-      "subject": "Use closest() to match delegated events (#43755)"
-    },
-    {
-      "sha": "47b59d6a50f7a8623a2c7abf479cd343f52bf99c",
-      "subject": "fix(breadcrumb): remove the default container radius (#43706)"
+      "sha": "1ad03a13b2e7d34cee40289282ddbfe941108d06",
+      "subject": "Build(deps): Bump postcss-selector-parser (#43765)"
     }
   ],
   "rendering": true,
