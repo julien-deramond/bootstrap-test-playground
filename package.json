@@ -79,9 +79,9 @@
     "eslint-config-xo": "^9.0.0",
     "eslint-plugin-import-x": "^4.19.1",
     "eslint-plugin-unicorn": "^81.0.2",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "globby": "^17.0.0",
-    "html-validate": "^11.29.0",
+    "html-validate": "^11.30.0",
     "parse5": "^8.1.1",
     "postcss": "^8.5.35",
     "postcss-cli": "^12.0.0",
@@ -92,7 +92,7 @@
     "stylelint-config-twbs-bootstrap": "^16.1.0",
     "stylelint-order": "^9.0.0",
     "terser": "^5.51.4",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   },
   "overrides": {
     "katex": "^0.18.2"
